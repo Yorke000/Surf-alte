@@ -1,0 +1,84 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1d2330;
+  --muted: #6b7385;
+  --card: #f4f6fa;
+  --border: #dde2ea;
+  --accent: #2e8ae6;
+  --accent-fg: #ffffff;
+  --error: #c62828;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1e24;
+    --fg: #e6e9ef;
+    --muted: #9aa3b5;
+    --card: #252a33;
+    --border: #353c48;
+    --accent: #54a8ff;
+    --accent-fg: #0b1220;
+    --error: #ff7b7b;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  width: 380px;
+  margin: 0;
+  padding: 12px;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+h1 { font-size: 15px; margin: 0; flex: 1; }
+button {
+  font: inherit;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+
+#manual { display: flex; gap: 6px; margin-bottom: 10px; }
+#manual input {
+  flex: 1;
+  font: inherit;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+#status { color: var(--muted); margin: 6px 0; }
+#status.error { color: var(--error); }
+
+#videos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.video {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+}
+.video .top { display: flex; gap: 10px; }
+.video img {
+  width: 96px; height: 54px; object-fit: cover;
+  border-radius: 4px; background: var(--border); flex-shrink: 0;
+}
+.video .meta { min-width: 0; }
+.video .title { font-weight: 600; overflow-wrap: anywhere; }
+.video .sub { color: var(--muted); font-size: 12px; }
+.video .row { display: flex; gap: 6px; margin-top: 8px; }
+.video select {
+  flex: 1; min-width: 0;
+  font: inherit; padding: 4px 6px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); color: var(--fg);
+}
+.video .err { color: var(--error); margin-top: 6px; }
