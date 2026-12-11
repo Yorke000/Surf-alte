@@ -11,8 +11,14 @@ from surf_feel.web import make_server
 
 
 @pytest.fixture(scope="module")
-def server_url():
-    server = make_server(port=0, offline=True)  # port=0 で空きポートを取る
+def feedback_file(tmp_path_factory):
+    return tmp_path_factory.mktemp("fb") / "feedback.jsonl"
+
+
+@pytest.fixture(scope="module")
+def server_url(feedback_file):
+    # port=0 で空きポートを取る。フィードバックは一時ファイルへ
+    server = make_server(port=0, offline=True, feedback_path=feedback_file)
     port = server.server_address[1]
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -66,3 +72,29 @@ def test_propose_empty_text_returns_400(server_url):
 def test_unknown_path_404(server_url):
     status, data = _post(f"{server_url}/api/nope", {})
     assert status == 404
+
+
+def test_feedback_roundtrip(server_url, feedback_file):
+    status, data = _post(f"{server_url}/api/propose", {"text": "ノーズの先まで歩いてハングファイブ"})
+    assert status == 200
+    assert data["primary"]["id"] and data["boards"]
+    status, res = _post(f"{server_url}/api/feedback", {
+        "text": "ノーズの先まで歩いてハングファイブ",
+        "feel": data["feel"],
+        "primary": data["primary"]["id"],
+        "secondary": data["secondary"]["id"],
+        "verdict": "bad",
+        "actual_board": "log",
+        "comment": "テスト",
+    })
+    assert status == 200 and res["ok"]
+    rows = [json.loads(l) for l in feedback_file.read_text(encoding="utf-8").splitlines()]
+    assert rows[-1]["actual_board"] == "log"
+    assert rows[-1]["verdict"] == "bad"
+
+
+def test_feedback_rejects_bad_verdict(server_url):
+    status, data = _post(f"{server_url}/api/feedback", {
+        "text": "x", "primary": "log", "secondary": "glider", "verdict": "meh",
+    })
+    assert status == 400

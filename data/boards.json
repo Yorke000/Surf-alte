@@ -3,86 +3,468 @@
     {
       "id": "fish",
       "name": "フィッシュ",
-      "feel": {"glide": 0.6, "flow": 0.7, "hold": 0.35, "loose": 0.9, "response": 0.6, "stillness": 0.2},
+      "feel": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.35,
+        "loose": 0.9,
+        "response": 0.6,
+        "stillness": 0.2
+      },
       "fin_setup": "ツインキール",
       "fin_reason": "幅広のテールとキールフィンの組み合わせが、スピードを殺さずにテールを滑らせる遊びを生む",
       "volume_factor": 1.15,
       "character": "厚くて速い波の走破力と、テールが抜ける遊びを両立する板。小波でもスピードの原資に困らない",
       "dims": {
-        "light":  {"length": "5'4\"〜5'8\"",  "width": "20 1/2\"〜21 1/4\"", "thickness": "2 3/8\"〜2 5/8\""},
-        "mid":    {"length": "5'7\"〜5'11\"", "width": "20 3/4\"〜21 1/2\"", "thickness": "2 1/2\"〜2 3/4\""},
-        "heavy":  {"length": "5'10\"〜6'2\"", "width": "21\"〜22\"",          "thickness": "2 5/8\"〜3\""}
-      }
+        "light": {
+          "length": "5'4\"〜5'8\"",
+          "width": "20 1/2\"〜21 1/4\"",
+          "thickness": "2 3/8\"〜2 5/8\""
+        },
+        "mid": {
+          "length": "5'7\"〜5'11\"",
+          "width": "20 3/4\"〜21 1/2\"",
+          "thickness": "2 1/2\"〜2 3/4\""
+        },
+        "heavy": {
+          "length": "5'10\"〜6'2\"",
+          "width": "21\"〜22\"",
+          "thickness": "2 5/8\"〜3\""
+        }
+      },
+      "wave_fit": {
+        "small": 0.9,
+        "medium": 0.8,
+        "big": 0.3,
+        "hollow": 0.5
+      },
+      "skill_fit": {
+        "beginner": 0.9
+      },
+      "length_class": "short"
     },
     {
       "id": "twin",
       "name": "ツイン(パフォーマンスツイン)",
-      "feel": {"glide": 0.55, "flow": 0.9, "hold": 0.45, "loose": 0.75, "response": 0.65, "stillness": 0.25},
+      "feel": {
+        "glide": 0.55,
+        "flow": 0.9,
+        "hold": 0.45,
+        "loose": 0.75,
+        "response": 0.65,
+        "stillness": 0.25
+      },
       "fin_setup": "アップライトツイン(+小さなトレーラー可)",
       "fin_reason": "立ち気味のツインフィンがターンの立ち上がりを滑らかにし、ターン同士を途切れさせない",
       "volume_factor": 1.1,
       "character": "ターンとターンの間に切れ目がない、線でつながるサーフィンのための板。抜けすぎないルースさが持ち味",
       "dims": {
-        "light":  {"length": "5'6\"〜5'10\"", "width": "19 3/4\"〜20 1/2\"", "thickness": "2 3/8\"〜2 5/8\""},
-        "mid":    {"length": "5'9\"〜6'1\"",  "width": "20\"〜20 3/4\"",      "thickness": "2 1/2\"〜2 3/4\""},
-        "heavy":  {"length": "6'0\"〜6'4\"",  "width": "20 1/2\"〜21 1/4\"",  "thickness": "2 5/8\"〜2 7/8\""}
-      }
+        "light": {
+          "length": "5'6\"〜5'10\"",
+          "width": "19 3/4\"〜20 1/2\"",
+          "thickness": "2 3/8\"〜2 5/8\""
+        },
+        "mid": {
+          "length": "5'9\"〜6'1\"",
+          "width": "20\"〜20 3/4\"",
+          "thickness": "2 1/2\"〜2 3/4\""
+        },
+        "heavy": {
+          "length": "6'0\"〜6'4\"",
+          "width": "20 1/2\"〜21 1/4\"",
+          "thickness": "2 5/8\"〜2 7/8\""
+        }
+      },
+      "wave_fit": {
+        "small": 0.75,
+        "medium": 0.9,
+        "big": 0.4,
+        "hollow": 0.5
+      },
+      "skill_fit": {
+        "beginner": 0.8
+      },
+      "length_class": "short"
     },
     {
       "id": "midlength",
       "name": "ミッドレングス",
-      "feel": {"glide": 0.8, "flow": 0.75, "hold": 0.7, "loose": 0.35, "response": 0.35, "stillness": 0.6},
+      "feel": {
+        "glide": 0.8,
+        "flow": 0.75,
+        "hold": 0.7,
+        "loose": 0.35,
+        "response": 0.35,
+        "stillness": 0.6
+      },
       "fin_setup": "シングル または 2+1",
       "fin_reason": "大きめのシングルフィンが波面に線を描くようなロングターンを支え、レールを入れたときの安心感をつくる",
       "volume_factor": 1.45,
       "character": "浮力の余りをグライドの原資に変える板。パドル一掻きで滑り出し、ハイラインを張って走る時間そのものを楽しむ",
       "dims": {
-        "light":  {"length": "6'6\"〜7'0\"", "width": "20 1/2\"〜21\"",     "thickness": "2 5/8\"〜2 7/8\""},
-        "mid":    {"length": "6'10\"〜7'6\"", "width": "21\"〜21 1/2\"",    "thickness": "2 3/4\"〜3\""},
-        "heavy":  {"length": "7'2\"〜7'10\"", "width": "21 1/4\"〜22\"",    "thickness": "2 7/8\"〜3 1/4\""}
-      }
+        "light": {
+          "length": "6'6\"〜7'0\"",
+          "width": "20 1/2\"〜21\"",
+          "thickness": "2 5/8\"〜2 7/8\""
+        },
+        "mid": {
+          "length": "6'10\"〜7'6\"",
+          "width": "21\"〜21 1/2\"",
+          "thickness": "2 3/4\"〜3\""
+        },
+        "heavy": {
+          "length": "7'2\"〜7'10\"",
+          "width": "21 1/4\"〜22\"",
+          "thickness": "2 7/8\"〜3 1/4\""
+        }
+      },
+      "wave_fit": {
+        "small": 0.7,
+        "medium": 0.9,
+        "big": 0.6,
+        "hollow": 0.3
+      },
+      "skill_fit": {},
+      "length_class": "mid"
     },
     {
       "id": "performance",
       "name": "パフォーマンスショート",
-      "feel": {"glide": 0.25, "flow": 0.5, "hold": 0.6, "loose": 0.45, "response": 0.95, "stillness": 0.1},
+      "feel": {
+        "glide": 0.25,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.45,
+        "response": 0.95,
+        "stillness": 0.1
+      },
       "fin_setup": "スラスター",
       "fin_reason": "3本フィンのピボットが足元の入力に即座に反応し、縦への鋭い切り返しを可能にする",
       "volume_factor": 1.0,
       "character": "足元で即座に向きが変わるキレのための板。波のパワーゾーンを攻め続ける前提の道具",
       "dims": {
-        "light":  {"length": "5'8\"〜5'11\"", "width": "18 3/4\"〜19 1/4\"", "thickness": "2 1/4\"〜2 1/2\""},
-        "mid":    {"length": "5'11\"〜6'2\"", "width": "19\"〜19 1/2\"",      "thickness": "2 3/8\"〜2 5/8\""},
-        "heavy":  {"length": "6'1\"〜6'5\"",  "width": "19 1/2\"〜20 1/4\"",  "thickness": "2 1/2\"〜2 7/8\""}
-      }
+        "light": {
+          "length": "5'8\"〜5'11\"",
+          "width": "18 3/4\"〜19 1/4\"",
+          "thickness": "2 1/4\"〜2 1/2\""
+        },
+        "mid": {
+          "length": "5'11\"〜6'2\"",
+          "width": "19\"〜19 1/2\"",
+          "thickness": "2 3/8\"〜2 5/8\""
+        },
+        "heavy": {
+          "length": "6'1\"〜6'5\"",
+          "width": "19 1/2\"〜20 1/4\"",
+          "thickness": "2 1/2\"〜2 7/8\""
+        }
+      },
+      "wave_fit": {
+        "small": 0.35,
+        "medium": 0.9,
+        "big": 0.75,
+        "hollow": 0.9
+      },
+      "skill_fit": {
+        "beginner": 0.45,
+        "intermediate": 0.95
+      },
+      "length_class": "short"
     },
     {
       "id": "glider",
       "name": "グライダー",
-      "feel": {"glide": 0.98, "flow": 0.55, "hold": 0.65, "loose": 0.15, "response": 0.1, "stillness": 0.9},
+      "feel": {
+        "glide": 0.98,
+        "flow": 0.55,
+        "hold": 0.65,
+        "loose": 0.15,
+        "response": 0.1,
+        "stillness": 0.9
+      },
       "fin_setup": "シングル(フレックスフィン)",
       "fin_reason": "長いレールラインと大きなシングルフィンが、波のうねりの段階から滑り出す静かな推進力を生む",
       "volume_factor": 1.8,
       "character": "浮力の余りがそのままグライドになる板。誰よりも先に、誰よりも静かに滑り出す。何もしないことが技になる",
       "dims": {
-        "light":  {"length": "9'6\"〜10'6\"",  "width": "22\"〜22 3/4\"", "thickness": "2 7/8\"〜3 1/4\""},
-        "mid":    {"length": "10'0\"〜11'0\"", "width": "22 1/2\"〜23\"", "thickness": "3\"〜3 1/2\""},
-        "heavy":  {"length": "10'6\"〜11'6\"", "width": "23\"〜23 3/4\"", "thickness": "3 1/4\"〜3 3/4\""}
-      }
+        "light": {
+          "length": "9'6\"〜10'6\"",
+          "width": "22\"〜22 3/4\"",
+          "thickness": "2 7/8\"〜3 1/4\""
+        },
+        "mid": {
+          "length": "10'0\"〜11'0\"",
+          "width": "22 1/2\"〜23\"",
+          "thickness": "3\"〜3 1/2\""
+        },
+        "heavy": {
+          "length": "10'6\"〜11'6\"",
+          "width": "23\"〜23 3/4\"",
+          "thickness": "3 1/4\"〜3 3/4\""
+        }
+      },
+      "wave_fit": {
+        "small": 0.7,
+        "medium": 0.85,
+        "big": 0.3,
+        "hollow": 0.1
+      },
+      "skill_fit": {},
+      "length_class": "long"
     },
     {
       "id": "log",
       "name": "シングルフィンログ",
-      "feel": {"glide": 0.85, "flow": 0.5, "hold": 0.5, "loose": 0.3, "response": 0.15, "stillness": 0.95},
+      "feel": {
+        "glide": 0.85,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.15,
+        "stillness": 0.95
+      },
       "fin_setup": "シングル(ピボットフィン)",
       "fin_reason": "重心の据わったピボットフィンがノーズ寄りの荷重でも板を安定させ、板の上を歩く余白をつくる",
       "volume_factor": 1.9,
       "character": "板の上で何もしなくていい感覚の極致。トリムが決まれば、波と板が勝手に仕事をしてくれる",
       "dims": {
-        "light":  {"length": "9'0\"〜9'4\"", "width": "22 1/2\"〜23\"",     "thickness": "2 3/4\"〜3\""},
-        "mid":    {"length": "9'2\"〜9'6\"", "width": "22 3/4\"〜23 1/4\"", "thickness": "2 7/8\"〜3 1/4\""},
-        "heavy":  {"length": "9'4\"〜9'10\"", "width": "23\"〜23 1/2\"",    "thickness": "3\"〜3 1/2\""}
-      }
+        "light": {
+          "length": "9'0\"〜9'4\"",
+          "width": "22 1/2\"〜23\"",
+          "thickness": "2 3/4\"〜3\""
+        },
+        "mid": {
+          "length": "9'2\"〜9'6\"",
+          "width": "22 3/4\"〜23 1/4\"",
+          "thickness": "2 7/8\"〜3 1/4\""
+        },
+        "heavy": {
+          "length": "9'4\"〜9'10\"",
+          "width": "23\"〜23 1/2\"",
+          "thickness": "3\"〜3 1/2\""
+        }
+      },
+      "wave_fit": {
+        "small": 0.95,
+        "medium": 0.7,
+        "big": 0.2,
+        "hollow": 0.1
+      },
+      "skill_fit": {},
+      "length_class": "long"
+    },
+    {
+      "id": "egg",
+      "name": "エッグ",
+      "feel": {
+        "glide": 0.7,
+        "flow": 0.85,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.35,
+        "stillness": 0.5
+      },
+      "fin_setup": "2+1 または クアッド",
+      "fin_reason": "丸いアウトラインに合わせた控えめなフィン配置が、レールを寝かせたままの大きな弧を素直につないでくれる",
+      "volume_factor": 1.35,
+      "character": "丸いノーズとテールで、急がないカービングを丸くつなぐ板。ミッドより取り回しが軽く、浮力の余裕がそのまま気楽さになる",
+      "dims": {
+        "light": {
+          "length": "6'2\"〜6'8\"",
+          "width": "20 1/2\"〜21\"",
+          "thickness": "2 1/2\"〜2 3/4\""
+        },
+        "mid": {
+          "length": "6'6\"〜7'0\"",
+          "width": "21\"〜21 1/2\"",
+          "thickness": "2 5/8\"〜2 7/8\""
+        },
+        "heavy": {
+          "length": "6'10\"〜7'4\"",
+          "width": "21 1/4\"〜22\"",
+          "thickness": "2 3/4\"〜3\""
+        }
+      },
+      "wave_fit": {
+        "small": 0.8,
+        "medium": 0.9,
+        "big": 0.4,
+        "hollow": 0.3
+      },
+      "skill_fit": {},
+      "length_class": "mid"
+    },
+    {
+      "id": "groveler",
+      "name": "小波用ハイブリッド(グロベラー)",
+      "feel": {
+        "glide": 0.65,
+        "flow": 0.55,
+        "hold": 0.4,
+        "loose": 0.6,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "fin_setup": "クアッド または 5フィン(スラスター兼用)",
+      "fin_reason": "レール寄りに置いたクアッドが小波でもドライブを生み、パンプ一回ごとにスピードが乗る",
+      "volume_factor": 1.2,
+      "character": "短く幅広く、ローロッカーで平らな板。パワーのない波でもスピードを自分で作り出し、ショートの動きを小波に持ち込む",
+      "dims": {
+        "light": {
+          "length": "5'2\"〜5'6\"",
+          "width": "20\"〜20 3/4\"",
+          "thickness": "2 3/8\"〜2 1/2\""
+        },
+        "mid": {
+          "length": "5'5\"〜5'9\"",
+          "width": "20 1/4\"〜21\"",
+          "thickness": "2 1/2\"〜2 5/8\""
+        },
+        "heavy": {
+          "length": "5'8\"〜6'0\"",
+          "width": "20 3/4\"〜21 1/2\"",
+          "thickness": "2 5/8\"〜2 7/8\""
+        }
+      },
+      "wave_fit": {
+        "small": 1.0,
+        "medium": 0.6,
+        "big": 0.1,
+        "hollow": 0.3
+      },
+      "skill_fit": {
+        "beginner": 0.75
+      },
+      "length_class": "short"
+    },
+    {
+      "id": "stepup",
+      "name": "ステップアップ(大波用ショート)",
+      "feel": {
+        "glide": 0.45,
+        "flow": 0.4,
+        "hold": 0.95,
+        "loose": 0.1,
+        "response": 0.65,
+        "stillness": 0.15
+      },
+      "fin_setup": "スラスター(リーフならクアッドも)",
+      "fin_reason": "長めのレールとしっかり立ったフィンが、速いドロップの後でもレールを波面に噛ませ続ける",
+      "volume_factor": 1.05,
+      "character": "サイズのある日に、ラインを外さないための板。長く細めのアウトラインとピンテールで、速さの中の安心感を買う",
+      "dims": {
+        "light": {
+          "length": "6'2\"〜6'6\"",
+          "width": "18 1/2\"〜19\"",
+          "thickness": "2 3/8\"〜2 1/2\""
+        },
+        "mid": {
+          "length": "6'4\"〜6'10\"",
+          "width": "18 3/4\"〜19 1/4\"",
+          "thickness": "2 1/2\"〜2 5/8\""
+        },
+        "heavy": {
+          "length": "6'8\"〜7'2\"",
+          "width": "19\"〜19 3/4\"",
+          "thickness": "2 5/8\"〜2 7/8\""
+        }
+      },
+      "wave_fit": {
+        "small": 0.05,
+        "medium": 0.35,
+        "big": 1.0,
+        "hollow": 1.0
+      },
+      "skill_fit": {
+        "beginner": 0.15,
+        "intermediate": 0.75
+      },
+      "length_class": "short"
+    },
+    {
+      "id": "singlepin",
+      "name": "シングルフィン・ピンテール(70sスタイル)",
+      "feel": {
+        "glide": 0.7,
+        "flow": 0.8,
+        "hold": 0.85,
+        "loose": 0.15,
+        "response": 0.3,
+        "stillness": 0.45
+      },
+      "fin_setup": "シングル(ボックス、やや後ろ寄り)",
+      "fin_reason": "1本のフィンを軸にした長いピボットが、急な方向転換ではなく大きく伸びるラインを引かせる",
+      "volume_factor": 1.25,
+      "character": "細身のピンテールで、レールを入れて長いラインを描くための板。曲がるのではなく、波面を切って進む感覚",
+      "dims": {
+        "light": {
+          "length": "6'2\"〜6'8\"",
+          "width": "19 1/2\"〜20 1/4\"",
+          "thickness": "2 1/2\"〜2 3/4\""
+        },
+        "mid": {
+          "length": "6'6\"〜7'0\"",
+          "width": "19 3/4\"〜20 1/2\"",
+          "thickness": "2 5/8\"〜2 7/8\""
+        },
+        "heavy": {
+          "length": "6'10\"〜7'4\"",
+          "width": "20\"〜21\"",
+          "thickness": "2 3/4\"〜3\""
+        }
+      },
+      "wave_fit": {
+        "small": 0.35,
+        "medium": 0.85,
+        "big": 0.75,
+        "hollow": 0.6
+      },
+      "skill_fit": {
+        "beginner": 0.55
+      },
+      "length_class": "mid"
+    },
+    {
+      "id": "hplongboard",
+      "name": "パフォーマンスロング",
+      "feel": {
+        "glide": 0.8,
+        "flow": 0.75,
+        "hold": 0.55,
+        "loose": 0.45,
+        "response": 0.6,
+        "stillness": 0.4
+      },
+      "fin_setup": "2+1(サイドバイト付きシングル)",
+      "fin_reason": "センターフィンとサイドバイトの組み合わせが、ロングの滑走力を保ったままターンでの返しを効かせる",
+      "volume_factor": 1.75,
+      "character": "ロングのグライドを持ちながら、ボトムからトップへ板を返せる板。ノーズにも乗れて、ターンもできる二刀流",
+      "dims": {
+        "light": {
+          "length": "9'0\"〜9'2\"",
+          "width": "22\"〜22 1/2\"",
+          "thickness": "2 5/8\"〜2 7/8\""
+        },
+        "mid": {
+          "length": "9'1\"〜9'4\"",
+          "width": "22 1/4\"〜22 3/4\"",
+          "thickness": "2 3/4\"〜3\""
+        },
+        "heavy": {
+          "length": "9'3\"〜9'6\"",
+          "width": "22 1/2\"〜23\"",
+          "thickness": "2 7/8\"〜3 1/4\""
+        }
+      },
+      "wave_fit": {
+        "small": 0.9,
+        "medium": 0.8,
+        "big": 0.3,
+        "hollow": 0.2
+      },
+      "skill_fit": {},
+      "length_class": "long"
     }
-  ]
+  ],
+  "_note": "feel=ボード自体のフィールプロファイル / wave_fit=波質ごとの適性(0〜1) / skill_fit=スキル別の補正係数(省略時1.0) / length_class=short・mid・long(自由記述で板の長さに触れたときのガードレール)"
 }

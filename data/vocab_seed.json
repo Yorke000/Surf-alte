@@ -2,165 +2,1436 @@
   "entries": [
     {
       "expression": "パドル一掻きでもう滑っている",
-      "feel_axes": {"glide": 0.95, "flow": 0.3, "hold": 0.4, "loose": 0.1, "response": 0.1, "stillness": 0.7},
-      "board_traits": ["glider", "midlength", "log"],
+      "feel_axes": {
+        "glide": 0.95,
+        "flow": 0.3,
+        "hold": 0.4,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "glider",
+        "midlength",
+        "log"
+      ],
       "source": "seed: グライド系の基本語彙"
     },
     {
       "expression": "うねりの段階からテイクオフが始まっている",
-      "feel_axes": {"glide": 0.9, "flow": 0.25, "hold": 0.35, "loose": 0.1, "response": 0.05, "stillness": 0.8},
-      "board_traits": ["glider", "log"],
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.25,
+        "hold": 0.35,
+        "loose": 0.1,
+        "response": 0.05,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "glider",
+        "log"
+      ],
       "source": "seed: グライダー的な滑り出しの早さ"
     },
     {
       "expression": "ハイラインをただ走っているだけで満たされる",
-      "feel_axes": {"glide": 0.9, "flow": 0.4, "hold": 0.85, "loose": 0.1, "response": 0.15, "stillness": 0.7},
-      "board_traits": ["midlength", "glider"],
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.4,
+        "hold": 0.85,
+        "loose": 0.1,
+        "response": 0.15,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "midlength",
+        "glider"
+      ],
       "source": "seed: ハイライン+トリムの快感"
     },
     {
       "expression": "レールが波面に噛んでいる安心感の中で加速していく",
-      "feel_axes": {"glide": 0.7, "flow": 0.5, "hold": 0.95, "loose": 0.05, "response": 0.25, "stillness": 0.4},
-      "board_traits": ["midlength", "ピンテール", "シングルフィン"],
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.5,
+        "hold": 0.95,
+        "loose": 0.05,
+        "response": 0.25,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "ピンテール",
+        "シングルフィン"
+      ],
       "source": "seed: ホールド系の基本語彙"
     },
     {
       "expression": "波のポケットに板を置いておくだけで走り続ける",
-      "feel_axes": {"glide": 0.85, "flow": 0.45, "hold": 0.7, "loose": 0.1, "response": 0.1, "stillness": 0.85},
-      "board_traits": ["glider", "midlength", "log"],
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.45,
+        "hold": 0.7,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.85
+      },
+      "board_traits": [
+        "glider",
+        "midlength",
+        "log"
+      ],
       "source": "seed: トリム主体の波乗り"
     },
     {
       "expression": "ターンの終わりが次のターンの始まりになっている",
-      "feel_axes": {"glide": 0.4, "flow": 0.95, "hold": 0.4, "loose": 0.5, "response": 0.5, "stillness": 0.1},
-      "board_traits": ["twin", "fish"],
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.95,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.5,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin",
+        "fish"
+      ],
       "source": "seed: フロー系の基本語彙"
     },
     {
       "expression": "波の上に一本の線を描いていく感覚",
-      "feel_axes": {"glide": 0.6, "flow": 0.9, "hold": 0.6, "loose": 0.2, "response": 0.3, "stillness": 0.35},
-      "board_traits": ["twin", "midlength"],
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.9,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.35
+      },
+      "board_traits": [
+        "twin",
+        "midlength"
+      ],
       "source": "seed: ラインを引くサーフィン"
     },
     {
       "expression": "レールからレールへ体重が転がるように移っていく",
-      "feel_axes": {"glide": 0.45, "flow": 0.9, "hold": 0.5, "loose": 0.4, "response": 0.6, "stillness": 0.1},
-      "board_traits": ["twin"],
+      "feel_axes": {
+        "glide": 0.45,
+        "flow": 0.9,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.6,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin"
+      ],
       "source": "seed: レールトゥレールの滑らかさ"
     },
     {
       "expression": "テールがスッと抜けて、また戻ってくる",
-      "feel_axes": {"glide": 0.3, "flow": 0.5, "hold": 0.2, "loose": 0.95, "response": 0.55, "stillness": 0.05},
-      "board_traits": ["fish", "twin"],
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.2,
+        "loose": 0.95,
+        "response": 0.55,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "fish",
+        "twin"
+      ],
       "source": "seed: ルース系の基本語彙"
     },
     {
       "expression": "ドリフトしながらもスピードが死なない",
-      "feel_axes": {"glide": 0.55, "flow": 0.55, "hold": 0.25, "loose": 0.9, "response": 0.4, "stillness": 0.1},
-      "board_traits": ["fish", "ツインキール"],
+      "feel_axes": {
+        "glide": 0.55,
+        "flow": 0.55,
+        "hold": 0.25,
+        "loose": 0.9,
+        "response": 0.4,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "fish",
+        "ツインキール"
+      ],
       "source": "seed: キールフィンのドリフト"
     },
     {
       "expression": "小波なのに板が勝手に走ってくれる",
-      "feel_axes": {"glide": 0.8, "flow": 0.5, "hold": 0.3, "loose": 0.5, "response": 0.3, "stillness": 0.4},
-      "board_traits": ["fish", "midlength"],
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.5,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "midlength"
+      ],
       "source": "seed: 小波でのスピードの原資"
     },
     {
       "expression": "考えるより先に板が向きを変えている",
-      "feel_axes": {"glide": 0.15, "flow": 0.45, "hold": 0.4, "loose": 0.4, "response": 0.95, "stillness": 0.0},
-      "board_traits": ["performance", "スラスター"],
+      "feel_axes": {
+        "glide": 0.15,
+        "flow": 0.45,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.95,
+        "stillness": 0.0
+      },
+      "board_traits": [
+        "performance",
+        "スラスター"
+      ],
       "source": "seed: 反応性の基本語彙"
     },
     {
       "expression": "リップに向かって縦に板が伸びていく",
-      "feel_axes": {"glide": 0.2, "flow": 0.4, "hold": 0.5, "loose": 0.35, "response": 0.9, "stillness": 0.0},
-      "board_traits": ["performance"],
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.4,
+        "hold": 0.5,
+        "loose": 0.35,
+        "response": 0.9,
+        "stillness": 0.0
+      },
+      "board_traits": [
+        "performance"
+      ],
       "source": "seed: 縦の動き"
     },
     {
       "expression": "足元の小さな入力がそのままターンの深さになる",
-      "feel_axes": {"glide": 0.2, "flow": 0.55, "hold": 0.55, "loose": 0.3, "response": 0.9, "stillness": 0.05},
-      "board_traits": ["performance", "twin"],
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.55,
+        "hold": 0.55,
+        "loose": 0.3,
+        "response": 0.9,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "performance",
+        "twin"
+      ],
       "source": "seed: 入力への忠実さ"
     },
     {
       "expression": "板の上で何もしないことが一番気持ちいい",
-      "feel_axes": {"glide": 0.7, "flow": 0.2, "hold": 0.4, "loose": 0.1, "response": 0.05, "stillness": 0.98},
-      "board_traits": ["log", "glider"],
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.2,
+        "hold": 0.4,
+        "loose": 0.1,
+        "response": 0.05,
+        "stillness": 0.98
+      },
+      "board_traits": [
+        "log",
+        "glider"
+      ],
       "source": "seed: 静けさの基本語彙"
     },
     {
       "expression": "トリムが決まった瞬間、時間がゆっくりになる",
-      "feel_axes": {"glide": 0.8, "flow": 0.3, "hold": 0.55, "loose": 0.05, "response": 0.05, "stillness": 0.95},
-      "board_traits": ["log", "glider", "midlength"],
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.3,
+        "hold": 0.55,
+        "loose": 0.05,
+        "response": 0.05,
+        "stillness": 0.95
+      },
+      "board_traits": [
+        "log",
+        "glider",
+        "midlength"
+      ],
       "source": "seed: トリムと時間感覚"
     },
     {
       "expression": "波と板に仕事を任せて、自分はただ立っている",
-      "feel_axes": {"glide": 0.75, "flow": 0.2, "hold": 0.45, "loose": 0.1, "response": 0.05, "stillness": 0.95},
-      "board_traits": ["log"],
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.2,
+        "hold": 0.45,
+        "loose": 0.1,
+        "response": 0.05,
+        "stillness": 0.95
+      },
+      "board_traits": [
+        "log"
+      ],
       "source": "seed: ログ的な受動性"
     },
     {
       "expression": "厚くて掘れない波でも進む力が湧いてくる",
-      "feel_axes": {"glide": 0.85, "flow": 0.4, "hold": 0.4, "loose": 0.3, "response": 0.2, "stillness": 0.5},
-      "board_traits": ["fish", "midlength", "glider"],
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.4,
+        "hold": 0.4,
+        "loose": 0.3,
+        "response": 0.2,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "fish",
+        "midlength",
+        "glider"
+      ],
       "source": "seed: 厚い波での推進力"
     },
     {
       "expression": "セクションを迷わず一直線に走り抜ける",
-      "feel_axes": {"glide": 0.85, "flow": 0.45, "hold": 0.75, "loose": 0.15, "response": 0.2, "stillness": 0.5},
-      "board_traits": ["midlength", "fish"],
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.45,
+        "hold": 0.75,
+        "loose": 0.15,
+        "response": 0.2,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "midlength",
+        "fish"
+      ],
       "source": "seed: セクション攻略の直進性"
     },
     {
       "expression": "波のパワーを一度溜めてから解き放つ",
-      "feel_axes": {"glide": 0.75, "flow": 0.65, "hold": 0.6, "loose": 0.3, "response": 0.4, "stillness": 0.2},
-      "board_traits": ["twin", "midlength", "シングルフィン"],
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.65,
+        "hold": 0.6,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "midlength",
+        "シングルフィン"
+      ],
       "source": "seed: タメとリリース"
     },
     {
       "expression": "ボトムターンで板がしなって押し返してくる",
-      "feel_axes": {"glide": 0.4, "flow": 0.7, "hold": 0.75, "loose": 0.2, "response": 0.6, "stillness": 0.05},
-      "board_traits": ["performance", "twin", "フレックスフィン"],
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.7,
+        "hold": 0.75,
+        "loose": 0.2,
+        "response": 0.6,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "performance",
+        "twin",
+        "フレックスフィン"
+      ],
       "source": "seed: フィンと板のフレックス"
     },
     {
       "expression": "スピードに乗ったままレイバックで流す",
-      "feel_axes": {"glide": 0.5, "flow": 0.6, "hold": 0.3, "loose": 0.85, "response": 0.5, "stillness": 0.1},
-      "board_traits": ["fish", "twin"],
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.3,
+        "loose": 0.85,
+        "response": 0.5,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "fish",
+        "twin"
+      ],
       "source": "seed: 流す系マニューバ"
     },
     {
       "expression": "沖のうねりを一番遠くからつかまえる",
-      "feel_axes": {"glide": 0.95, "flow": 0.2, "hold": 0.4, "loose": 0.05, "response": 0.05, "stillness": 0.85},
-      "board_traits": ["glider"],
+      "feel_axes": {
+        "glide": 0.95,
+        "flow": 0.2,
+        "hold": 0.4,
+        "loose": 0.05,
+        "response": 0.05,
+        "stillness": 0.85
+      },
+      "board_traits": [
+        "glider"
+      ],
       "source": "seed: アウトサイドからの滑り出し"
     },
     {
       "expression": "混雑と関係のない場所で、自分の波を選べる",
-      "feel_axes": {"glide": 0.85, "flow": 0.2, "hold": 0.35, "loose": 0.05, "response": 0.05, "stillness": 0.9},
-      "board_traits": ["glider", "log"],
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.2,
+        "hold": 0.35,
+        "loose": 0.05,
+        "response": 0.05,
+        "stillness": 0.9
+      },
+      "board_traits": [
+        "glider",
+        "log"
+      ],
       "source": "seed: グライダーの実利"
     },
     {
       "expression": "掘れた波の中腹にレールを差し込んで走る",
-      "feel_axes": {"glide": 0.6, "flow": 0.5, "hold": 0.9, "loose": 0.1, "response": 0.45, "stillness": 0.2},
-      "board_traits": ["performance", "midlength", "ピンテール"],
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.9,
+        "loose": 0.1,
+        "response": 0.45,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "midlength",
+        "ピンテール"
+      ],
       "source": "seed: 掘れた波でのレールワーク"
     },
     {
       "expression": "テールを蹴った瞬間にスプレーが弾ける",
-      "feel_axes": {"glide": 0.15, "flow": 0.4, "hold": 0.35, "loose": 0.6, "response": 0.9, "stillness": 0.0},
-      "board_traits": ["performance"],
+      "feel_axes": {
+        "glide": 0.15,
+        "flow": 0.4,
+        "hold": 0.35,
+        "loose": 0.6,
+        "response": 0.9,
+        "stillness": 0.0
+      },
+      "board_traits": [
+        "performance"
+      ],
       "source": "seed: テールアクションの爽快感"
     },
     {
       "expression": "ひと掻きごとに板が前に出る手応えがある",
-      "feel_axes": {"glide": 0.85, "flow": 0.25, "hold": 0.3, "loose": 0.1, "response": 0.1, "stillness": 0.6},
-      "board_traits": ["midlength", "log", "glider"],
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.25,
+        "hold": 0.3,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "log",
+        "glider"
+      ],
       "source": "seed: パドルの推進感"
+    },
+    {
+      "expression": "急がないカーブを丸くつないでいく",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.9,
+        "hold": 0.45,
+        "loose": 0.35,
+        "response": 0.3,
+        "stillness": 0.55
+      },
+      "board_traits": [
+        "egg",
+        "midlength"
+      ],
+      "source": "seed v2: エッグの丸いターン"
+    },
+    {
+      "expression": "レールを寝かせたまま、ゆるやかに向きが変わっていく",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.85,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.25,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "egg",
+        "singlepin",
+        "midlength"
+      ],
+      "source": "seed v2: 低いレール角のカーブ"
+    },
+    {
+      "expression": "取り回しは軽いのに、テイクオフには余裕がある",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.7,
+        "hold": 0.45,
+        "loose": 0.4,
+        "response": 0.45,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "egg",
+        "midlength"
+      ],
+      "source": "seed v2: エッグの取り回しと浮力"
+    },
+    {
+      "expression": "どこにも角がない、丸いアウトラインの素直さ",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.45,
+        "loose": 0.4,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "egg"
+      ],
+      "source": "seed v2: 丸いアウトライン"
+    },
+    {
+      "expression": "肩の力を抜いたまま、大きな弧で波と遊ぶ",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.85,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.25,
+        "stillness": 0.65
+      },
+      "board_traits": [
+        "egg",
+        "midlength"
+      ],
+      "source": "seed v2: リラックスしたカービング"
+    },
+    {
+      "expression": "ターンの途中で板が自然に戻ってきてくれる",
+      "feel_axes": {
+        "glide": 0.55,
+        "flow": 0.85,
+        "hold": 0.5,
+        "loose": 0.35,
+        "response": 0.35,
+        "stillness": 0.55
+      },
+      "board_traits": [
+        "egg",
+        "twin"
+      ],
+      "source": "seed v2: 戻りの良さ"
+    },
+    {
+      "expression": "パンプするたびに板が前へ押し出される",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.55,
+        "hold": 0.35,
+        "loose": 0.5,
+        "response": 0.8,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "groveler",
+        "fish"
+      ],
+      "source": "seed v2: 小波でのパンプ加速"
+    },
+    {
+      "expression": "パワーのない波でもスピードを自分で作り出せる",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.5,
+        "hold": 0.35,
+        "loose": 0.5,
+        "response": 0.75,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "groveler",
+        "fish"
+      ],
+      "source": "seed v2: 自力のスピード生成"
+    },
+    {
+      "expression": "平らなロッカーが、たるいセクションでも失速させない",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.5,
+        "hold": 0.35,
+        "loose": 0.45,
+        "response": 0.6,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "midlength"
+      ],
+      "source": "seed v2: ローロッカーの走り"
+    },
+    {
+      "expression": "短い板なのに浮力があって、小波でもアクションに入れる",
+      "feel_axes": {
+        "glide": 0.65,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.85,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "groveler"
+      ],
+      "source": "seed v2: 短く幅広い板"
+    },
+    {
+      "expression": "小刻みにレールを切り替えて、細いセクションをつないでいく",
+      "feel_axes": {
+        "glide": 0.55,
+        "flow": 0.6,
+        "hold": 0.35,
+        "loose": 0.5,
+        "response": 0.85,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "groveler",
+        "performance"
+      ],
+      "source": "seed v2: 細かいレールワーク"
+    },
+    {
+      "expression": "膝腰の波を、ショートの動きで遊び倒す",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.85,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "groveler"
+      ],
+      "source": "seed v2: 小波でのショート的動き"
+    },
+    {
+      "expression": "幅のあるテールが、踏んだ分だけ加速に変わる",
+      "feel_axes": {
+        "glide": 0.65,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.55,
+        "response": 0.8,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "groveler",
+        "fish"
+      ],
+      "source": "seed v2: ワイドテールのドライブ"
+    },
+    {
+      "expression": "速いドロップのあとでもレールが外れない",
+      "feel_axes": {
+        "glide": 0.45,
+        "flow": 0.35,
+        "hold": 0.95,
+        "loose": 0.05,
+        "response": 0.6,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "stepup"
+      ],
+      "source": "seed v2: ドロップ後のレールホールド"
+    },
+    {
+      "expression": "サイズが上がるほど、長いレールが安心感をくれる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.35,
+        "hold": 0.95,
+        "loose": 0.05,
+        "response": 0.5,
+        "stillness": 0.25
+      },
+      "board_traits": [
+        "stepup",
+        "singlepin"
+      ],
+      "source": "seed v2: 大波での長いレール"
+    },
+    {
+      "expression": "ボトムでレールを入れてもバタつかずに耐えてくれる",
+      "feel_axes": {
+        "glide": 0.45,
+        "flow": 0.4,
+        "hold": 0.95,
+        "loose": 0.05,
+        "response": 0.6,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "stepup",
+        "performance"
+      ],
+      "source": "seed v2: 高速域の安定"
+    },
+    {
+      "expression": "ラインを一度決めたら、板がそのまま走り切ってくれる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.35,
+        "hold": 0.9,
+        "loose": 0.05,
+        "response": 0.45,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "stepup",
+        "singlepin",
+        "midlength"
+      ],
+      "source": "seed v2: ラインの直進安定"
+    },
+    {
+      "expression": "掘れた壁の高い位置をキープしたまま抜けてくる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.35,
+        "hold": 0.95,
+        "loose": 0.05,
+        "response": 0.65,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "stepup",
+        "performance"
+      ],
+      "source": "seed v2: チューブライディング"
+    },
+    {
+      "expression": "怖さのある波でも、板が先にコミットしてくれる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.3,
+        "hold": 0.9,
+        "loose": 0.05,
+        "response": 0.6,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "stepup"
+      ],
+      "source": "seed v2: 大波へのコミット"
+    },
+    {
+      "expression": "細いピンテールが、スピードの中でも暴れない",
+      "feel_axes": {
+        "glide": 0.45,
+        "flow": 0.4,
+        "hold": 0.9,
+        "loose": 0.1,
+        "response": 0.55,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "stepup",
+        "singlepin"
+      ],
+      "source": "seed v2: ピンテールの安定"
+    },
+    {
+      "expression": "1本のフィンを軸に、長く伸びる弧を描く",
+      "feel_axes": {
+        "glide": 0.65,
+        "flow": 0.85,
+        "hold": 0.8,
+        "loose": 0.1,
+        "response": 0.25,
+        "stillness": 0.45
+      },
+      "board_traits": [
+        "singlepin",
+        "midlength"
+      ],
+      "source": "seed v2: シングルフィンのロングターン"
+    },
+    {
+      "expression": "曲がるというより、波面を切って進んでいく",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.75,
+        "hold": 0.85,
+        "loose": 0.1,
+        "response": 0.25,
+        "stillness": 0.45
+      },
+      "board_traits": [
+        "singlepin"
+      ],
+      "source": "seed v2: 波面を切る感覚"
+    },
+    {
+      "expression": "レールを入れた分だけ、じわっとラインが変わる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.85,
+        "loose": 0.1,
+        "response": 0.25,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "singlepin",
+        "midlength"
+      ],
+      "source": "seed v2: レールで曲げる"
+    },
+    {
+      "expression": "細身のアウトラインが、フェイスの高いところで粘る",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.9,
+        "loose": 0.1,
+        "response": 0.35,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "singlepin",
+        "stepup"
+      ],
+      "source": "seed v2: 細身のホールド"
+    },
+    {
+      "expression": "急な方向転換をしない、昔ながらの大きなライン取り",
+      "feel_axes": {
+        "glide": 0.65,
+        "flow": 0.85,
+        "hold": 0.75,
+        "loose": 0.1,
+        "response": 0.15,
+        "stillness": 0.55
+      },
+      "board_traits": [
+        "singlepin",
+        "midlength",
+        "egg"
+      ],
+      "source": "seed v2: クラシックなライン"
+    },
+    {
+      "expression": "ボトムターンが長くて、その間ずっとレールが噛んでいる",
+      "feel_axes": {
+        "glide": 0.65,
+        "flow": 0.75,
+        "hold": 0.9,
+        "loose": 0.05,
+        "response": 0.25,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "singlepin",
+        "midlength"
+      ],
+      "source": "seed v2: 長いボトムターン"
+    },
+    {
+      "expression": "ロングなのに、ボトムからトップへ板を返せる",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.75,
+        "hold": 0.55,
+        "loose": 0.45,
+        "response": 0.65,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "hplongboard"
+      ],
+      "source": "seed v2: ロングでのアップダウン"
+    },
+    {
+      "expression": "ノーズにも乗れて、ターンでもちゃんと方向を変えられる",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.75,
+        "hold": 0.5,
+        "loose": 0.45,
+        "response": 0.55,
+        "stillness": 0.45
+      },
+      "board_traits": [
+        "hplongboard",
+        "log"
+      ],
+      "source": "seed v2: 二刀流ロング"
+    },
+    {
+      "expression": "長い板を振り切って、リップに当てにいく",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.65,
+        "hold": 0.55,
+        "loose": 0.5,
+        "response": 0.75,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "hplongboard"
+      ],
+      "source": "seed v2: ロングでのリップアクション"
+    },
+    {
+      "expression": "サイドフィンが効いて、ロングでも切り返しが軽い",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.65,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "hplongboard"
+      ],
+      "source": "seed v2: 2+1の返し"
+    },
+    {
+      "expression": "グライドの余力を、そのままカットバックに使う",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.75,
+        "hold": 0.55,
+        "loose": 0.45,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "hplongboard",
+        "midlength"
+      ],
+      "source": "seed v2: グライドからのターン"
+    },
+    {
+      "expression": "ノーズの先端まで歩いていって、そこで止まっていられる",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.35,
+        "hold": 0.45,
+        "loose": 0.15,
+        "response": 0.05,
+        "stillness": 0.95
+      },
+      "board_traits": [
+        "log"
+      ],
+      "source": "seed v2: ノーズライド"
+    },
+    {
+      "expression": "ハングファイブのまま、波と一緒に進んでいく",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.35,
+        "hold": 0.45,
+        "loose": 0.15,
+        "response": 0.05,
+        "stillness": 0.95
+      },
+      "board_traits": [
+        "log"
+      ],
+      "source": "seed v2: ハングファイブ"
+    },
+    {
+      "expression": "クロスステップで板の上を行き来する、その所作が気持ちいい",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.55,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.15,
+        "stillness": 0.85
+      },
+      "board_traits": [
+        "log",
+        "hplongboard"
+      ],
+      "source": "seed v2: クロスステップ"
+    },
+    {
+      "expression": "重い板が波に据わって、少々のことでは動じない",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.35,
+        "hold": 0.5,
+        "loose": 0.1,
+        "response": 0.05,
+        "stillness": 0.95
+      },
+      "board_traits": [
+        "log"
+      ],
+      "source": "seed v2: 重さの安定"
+    },
+    {
+      "expression": "テールを沈めて、ゆっくり向きを変える",
+      "feel_axes": {
+        "glide": 0.65,
+        "flow": 0.5,
+        "hold": 0.45,
+        "loose": 0.25,
+        "response": 0.15,
+        "stillness": 0.85
+      },
+      "board_traits": [
+        "log"
+      ],
+      "source": "seed v2: ドロップニーやピボット"
+    },
+    {
+      "expression": "小さな波でも、長い板がちゃんと仕事をしてくれる",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.35,
+        "hold": 0.4,
+        "loose": 0.15,
+        "response": 0.1,
+        "stillness": 0.85
+      },
+      "board_traits": [
+        "log",
+        "glider",
+        "hplongboard"
+      ],
+      "source": "seed v2: 小波のロング"
+    },
+    {
+      "expression": "沖のうねりが盛り上がる前から、もう板が走り始めている",
+      "feel_axes": {
+        "glide": 0.98,
+        "flow": 0.3,
+        "hold": 0.4,
+        "loose": 0.05,
+        "response": 0.05,
+        "stillness": 0.85
+      },
+      "board_traits": [
+        "glider"
+      ],
+      "source": "seed v2: グライダーの早い滑り出し"
+    },
+    {
+      "expression": "長いレールが、遠くまでスピードを運んでくれる",
+      "feel_axes": {
+        "glide": 0.95,
+        "flow": 0.4,
+        "hold": 0.6,
+        "loose": 0.05,
+        "response": 0.05,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "glider",
+        "midlength"
+      ],
+      "source": "seed v2: 長いレールの滑走"
+    },
+    {
+      "expression": "ほかの人が乗れないうねりまで自分の波になる",
+      "feel_axes": {
+        "glide": 0.95,
+        "flow": 0.3,
+        "hold": 0.45,
+        "loose": 0.05,
+        "response": 0.05,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "glider"
+      ],
+      "source": "seed v2: 波数の多さ"
+    },
+    {
+      "expression": "ひとつの波で、岸までずっと滑り続ける",
+      "feel_axes": {
+        "glide": 0.95,
+        "flow": 0.4,
+        "hold": 0.5,
+        "loose": 0.05,
+        "response": 0.05,
+        "stillness": 0.85
+      },
+      "board_traits": [
+        "glider",
+        "log"
+      ],
+      "source": "seed v2: ロングライド"
+    },
+    {
+      "expression": "浮力の余裕が、そのまま長いライディングになる",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.65
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "glider"
+      ],
+      "source": "seed v2: 浮力=グライドの原資"
+    },
+    {
+      "expression": "ショートよりずっと早く波に入れて、乗ってからは素直に曲がる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.25,
+        "response": 0.3,
+        "stillness": 0.55
+      },
+      "board_traits": [
+        "midlength",
+        "egg"
+      ],
+      "source": "seed v2: ミッドの早さと素直さ"
+    },
+    {
+      "expression": "ブランクが空いても、パドルと波待ちに余裕がある",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.55,
+        "hold": 0.5,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "log"
+      ],
+      "source": "seed v2: たまにしか入れない人の余裕"
+    },
+    {
+      "expression": "セクションが閉じる前に、スピードで先回りできる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.55,
+        "hold": 0.7,
+        "loose": 0.15,
+        "response": 0.35,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "fish"
+      ],
+      "source": "seed v2: スピードで抜ける"
+    },
+    {
+      "expression": "ハイラインで溜めたスピードを、大きなターンにつなぐ",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.8,
+        "hold": 0.75,
+        "loose": 0.15,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin"
+      ],
+      "source": "seed v2: ラインからターンへ"
+    },
+    {
+      "expression": "厚い波でも、幅のある板がどんどん前へ進む",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.5,
+        "hold": 0.35,
+        "loose": 0.55,
+        "response": 0.45,
+        "stillness": 0.25
+      },
+      "board_traits": [
+        "fish",
+        "groveler"
+      ],
+      "source": "seed v2: フィッシュの走破力"
+    },
+    {
+      "expression": "キールフィンが、ターン中でもスピードを逃がさない",
+      "feel_axes": {
+        "glide": 0.65,
+        "flow": 0.65,
+        "hold": 0.45,
+        "loose": 0.65,
+        "response": 0.45,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish"
+      ],
+      "source": "seed v2: キールのドライブ"
+    },
+    {
+      "expression": "スワローテールの先から、ふっと力が抜けていく",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.25,
+        "loose": 0.9,
+        "response": 0.45,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "fish",
+        "twin"
+      ],
+      "source": "seed v2: スワローテールの抜け"
+    },
+    {
+      "expression": "真っ直ぐ走るのが速くて、ターンは横に流れるように",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.55,
+        "hold": 0.3,
+        "loose": 0.75,
+        "response": 0.4,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish"
+      ],
+      "source": "seed v2: フィッシュの直進と流れ"
+    },
+    {
+      "expression": "小さめの波で、スピードを持ったまま遊べる",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.3,
+        "loose": 0.7,
+        "response": 0.5,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "twin"
+      ],
+      "source": "seed v2: 小波のフィッシュ"
+    },
+    {
+      "expression": "ツインが横にずれながら、またグリップを取り戻す",
+      "feel_axes": {
+        "glide": 0.45,
+        "flow": 0.75,
+        "hold": 0.3,
+        "loose": 0.85,
+        "response": 0.55,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin",
+        "fish"
+      ],
+      "source": "seed v2: ツインのずれと戻り"
+    },
+    {
+      "expression": "トップでくるっと回して、次のボトムへそのまま落ちていく",
+      "feel_axes": {
+        "glide": 0.45,
+        "flow": 0.85,
+        "hold": 0.3,
+        "loose": 0.75,
+        "response": 0.6,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin"
+      ],
+      "source": "seed v2: トップでのスピン的ターン"
+    },
+    {
+      "expression": "ターンの立ち上がりが軽くて、止まる瞬間がない",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.9,
+        "hold": 0.4,
+        "loose": 0.6,
+        "response": 0.6,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin"
+      ],
+      "source": "seed v2: 立ち上がりの軽さ"
+    },
+    {
+      "expression": "フィンの抵抗が少なくて、波の上を滑っていく",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.75,
+        "hold": 0.3,
+        "loose": 0.75,
+        "response": 0.45,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish"
+      ],
+      "source": "seed v2: 低抵抗の滑り"
+    },
+    {
+      "expression": "後ろ足で踏んだ瞬間に、板が縦に向く",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.45,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.95,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "performance"
+      ],
+      "source": "seed v2: 後ろ足での縦の動き"
+    },
+    {
+      "expression": "リップに当てて、板を空中で返す",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.45,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.95,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "performance"
+      ],
+      "source": "seed v2: リエントリー・エアー"
+    },
+    {
+      "expression": "スラスターのピボットで、狭いポケットでも鋭く返せる",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.5,
+        "hold": 0.65,
+        "loose": 0.4,
+        "response": 0.95,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "performance"
+      ],
+      "source": "seed v2: スラスターのピボット"
+    },
+    {
+      "expression": "パワーのある波ほど、板が反応して生き返る",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.7,
+        "loose": 0.35,
+        "response": 0.9,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "performance",
+        "stepup"
+      ],
+      "source": "seed v2: パワーゾーン"
+    },
+    {
+      "expression": "カットバックで波の力のある所に一瞬で戻れる",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.6,
+        "hold": 0.55,
+        "loose": 0.45,
+        "response": 0.85,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "performance",
+        "twin"
+      ],
+      "source": "seed v2: カットバック"
+    },
+    {
+      "expression": "キレは求めていない、ただ気持ちよく流したい",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.65,
+        "hold": 0.35,
+        "loose": 0.6,
+        "response": 0.05,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "fish",
+        "egg",
+        "midlength"
+      ],
+      "source": "seed v2: 反応性を求めない"
+    },
+    {
+      "expression": "ターンよりも、まっすぐ走っている時間が好き",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.3,
+        "hold": 0.7,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.75
+      },
+      "board_traits": [
+        "midlength",
+        "glider",
+        "log"
+      ],
+      "source": "seed v2: 直進の快感"
+    },
+    {
+      "expression": "全部を自分で動かすより、板に乗せてもらう方が好き",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.45,
+        "hold": 0.45,
+        "loose": 0.2,
+        "response": 0.1,
+        "stillness": 0.85
+      },
+      "board_traits": [
+        "log",
+        "glider",
+        "midlength"
+      ],
+      "source": "seed v2: 受け身の快感"
     }
   ]
 }

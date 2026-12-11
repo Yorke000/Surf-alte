@@ -17,6 +17,10 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 SEED_PATH = DATA_DIR / "vocab_seed.json"
 DISTILLED_PATH = DATA_DIR / "vocab_distilled.json"
 BOARDS_PATH = DATA_DIR / "boards.json"
+# surf-feel-learn がフィードバックから学習したボードのフィール補正(採用時のみ生成)
+LEARNED_PATH = DATA_DIR / "learned_boards.json"
+
+WAVE_KINDS = ("small", "medium", "big", "hollow")
 
 
 class Board:
@@ -29,11 +33,25 @@ class Board:
         self.volume_factor: float = raw["volume_factor"]
         self.character: str = raw["character"]
         self.dims: dict = raw["dims"]
+        # 波質ごとの適性(0〜1)。未指定の波質は 1.0 扱い
+        self.wave_fit: dict[str, float] = raw.get("wave_fit", {})
+        # スキル別の補正係数。未指定のスキルは 1.0 扱い
+        self.skill_fit: dict[str, float] = raw.get("skill_fit", {})
+        # short / mid / long
+        self.length_class: str = raw.get("length_class", "")
 
 
-def load_boards(path: Path = BOARDS_PATH) -> dict[str, Board]:
+def load_boards(
+    path: Path = BOARDS_PATH, learned_path: Path | None = LEARNED_PATH
+) -> dict[str, Board]:
     raw = json.loads(path.read_text(encoding="utf-8"))
-    return {b["id"]: Board(b) for b in raw["boards"]}
+    boards = {b["id"]: Board(b) for b in raw["boards"]}
+    if learned_path is not None and learned_path.exists():
+        learned = json.loads(learned_path.read_text(encoding="utf-8"))
+        for bid, feel in learned.get("feel", {}).items():
+            if bid in boards:
+                boards[bid].feel = FeelVector(**feel)
+    return boards
 
 
 def load_vocab(

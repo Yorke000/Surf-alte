@@ -81,6 +81,16 @@
   .dims dd { margin: 0 0 4px 9em; }
   .mode-note { font-size: 0.8rem; color: var(--sub); text-align: center; margin-top: 8px; }
   .error { color: #a33; margin-top: 16px; }
+
+  .fb-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 520px) { .fb-choices { grid-template-columns: 1fr; } }
+  .fb-choices button {
+    margin: 0; padding: 10px; font-weight: 500;
+    color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  }
+  .fb-choices button[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .fb-hint { font-size: 0.85rem; color: var(--sub); margin: 0 0 12px; }
+  .fb-thanks { color: var(--accent); font-weight: 600; margin: 12px 0 0; }
 </style>
 </head>
 <body>
@@ -154,12 +164,31 @@
       <h2>使い分け</h2>
       <p id="usage-note"></p>
     </div>
+    <div class="result-card" id="fb-card">
+      <h2>この提案、しっくりきましたか？</h2>
+      <p class="fb-hint">あなたの答えが次の提案の精度になります(このPCの data/feedback/ に保存されます)。</p>
+      <div class="fb-choices" role="group" aria-label="提案の評価">
+        <button type="button" data-verdict="good" aria-pressed="false">第1候補がしっくり</button>
+        <button type="button" data-verdict="partial" aria-pressed="false">第2候補の方が近い</button>
+        <button type="button" data-verdict="bad" aria-pressed="false">どちらも違う</button>
+      </div>
+      <label for="fb-actual">実際にその「気持ちよかった瞬間」を生んだ板は？(わかれば)</label>
+      <select id="fb-actual"><option value="">わからない / 該当なし</option></select>
+      <label for="fb-comment">ひとこと(任意): どこがズレていたか、など</label>
+      <input id="fb-comment" type="text" placeholder="例: ログじゃなくて、もっと動ける板が欲しかった">
+      <button type="button" id="fb-send" disabled>フィードバックを送る</button>
+      <p class="fb-thanks" id="fb-thanks" hidden>ありがとうございます。保存しました。</p>
+      <p class="error" id="fb-error" hidden></p>
+    </div>
     <p class="mode-note" id="mode-note"></p>
   </section>
 </main>
 
 <script>
 const $ = (id) => document.getElementById(id);
+let lastRequest = null;
+let lastResult = null;
+let verdict = null;
 
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -169,20 +198,24 @@ $("form").addEventListener("submit", async (e) => {
   $("error").hidden = true;
 
   try {
+    const request = {
+      text: $("text").value,
+      weight: $("weight").value,
+      skill: $("skill").value,
+      wave: $("wave").value,
+      freq: $("freq").value,
+    };
     const res = await fetch("/api/propose", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        text: $("text").value,
-        weight: $("weight").value,
-        skill: $("skill").value,
-        wave: $("wave").value,
-        freq: $("freq").value,
-      }),
+      body: JSON.stringify(request),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "サーバーエラー");
+    lastRequest = request;
+    lastResult = data;
     renderResult(data);
+    resetFeedback(data);
   } catch (err) {
     $("error").textContent = err.message;
     $("error").hidden = false;
@@ -229,6 +262,59 @@ function renderResult(data) {
   $("result").style.display = "block";
   $("result").scrollIntoView({ behavior: "smooth" });
 }
+
+function resetFeedback(data) {
+  verdict = null;
+  for (const b of document.querySelectorAll(".fb-choices button")) b.setAttribute("aria-pressed", "false");
+  const sel = $("fb-actual");
+  sel.length = 1;
+  for (const b of data.boards) sel.add(new Option(b.name, b.id));
+  $("fb-comment").value = "";
+  $("fb-send").disabled = true;
+  $("fb-send").hidden = false;
+  $("fb-thanks").hidden = true;
+  $("fb-error").hidden = true;
+}
+
+for (const btn of document.querySelectorAll(".fb-choices button")) {
+  btn.addEventListener("click", () => {
+    verdict = btn.dataset.verdict;
+    for (const b of document.querySelectorAll(".fb-choices button")) {
+      b.setAttribute("aria-pressed", String(b === btn));
+    }
+    $("fb-send").disabled = false;
+  });
+}
+
+$("fb-send").addEventListener("click", async () => {
+  if (!verdict || !lastResult) return;
+  $("fb-send").disabled = true;
+  $("fb-error").hidden = true;
+  try {
+    const res = await fetch("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...lastRequest,
+        feel: lastResult.feel,
+        primary: lastResult.primary.id,
+        secondary: lastResult.secondary.id,
+        offline: lastResult.offline,
+        verdict,
+        actual_board: $("fb-actual").value,
+        comment: $("fb-comment").value,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "保存に失敗しました");
+    $("fb-send").hidden = true;
+    $("fb-thanks").hidden = false;
+  } catch (err) {
+    $("fb-error").textContent = err.message;
+    $("fb-error").hidden = false;
+    $("fb-send").disabled = false;
+  }
+});
 </script>
 </body>
 </html>

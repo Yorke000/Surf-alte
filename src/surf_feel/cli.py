@@ -118,8 +118,8 @@ def main(argv: list[str] | None = None) -> int:
     boards = load_boards()
     vocab = load_vocab()
 
-    feel = translate(text, offline=offline)
-    ranked = rank_boards(feel, boards, vocab)
+    feel = translate(text, offline=offline, vocab=vocab)
+    ranked = rank_boards(feel, boards, vocab, profile=profile, text=text)
     proposal = build_proposal(
         text, feel, ranked, boards, profile, offline=offline
     )

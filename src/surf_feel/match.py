@@ -1,30 +1,139 @@
 """マッチングロジック。
 
-1. ユーザーのフィールベクトルと語彙辞書エントリの近傍検索(コサイン類似度)
+1. ユーザーのフィールベクトルと語彙辞書エントリの近傍検索
 2. ヒットした語彙群に紐づくボード特性を集計
 3. ボードタイプ自体のフィールプロファイルとの類似度も加味してランキング
+4. 波質(自由記述・ホームポイント)とスキルで補正する(ガードレール)
 
-MVPでは6軸ベクトルの直接比較で十分な精度が出るため embedding は使わない。
-コーパス拡張(Phase 3)で表現数が増えたら Chroma への差し替えを検討する。
+類似度は「中心化コサイン」を使う。6軸はすべて 0〜1 の正の値なので、
+生のコサインだとどのベクトル同士も似て見えてしまう。各軸から中心値を引いて
+「平均より強い/弱い」の向きで比べることで、ボード間の違いがはっきり出る。
+重みは surf-feel-eval の dev セットで調整した値(docs/improvement-log.md 参照)。
 """
 
 from __future__ import annotations
 
+import math
+
 from .dictionary import Board
-from .models import BoardMatch, FeelVector, VocabEntry
+from .models import BoardMatch, FeelVector, RiderProfile, VocabEntry
+from .textutil import term_hits
 
 # ボード自体のフィール類似度と、語彙経由の集計の混合比
 BOARD_WEIGHT = 0.6
 VOCAB_WEIGHT = 0.4
+# 中心化コサインで各軸から引く値(0 なら生のコサイン)
+CENTER = 0.3
+# 波質の適性をどれだけ効かせるか(0 で無視、1 で適性値をそのまま掛ける)
+WAVE_WEIGHT = 0.6
+
+# 自由記述で板の長さのクラスに触れたら、それ以外のクラスの板を減点する
+CLASS_PENALTY = 0.6
+CLASS_TERMS: dict[str, list[str]] = {
+    "long": ["ロングボード", "ロングで", "ロングでも", "ロングなのに", "9フィート", "9'", "ノーズライド",
+             "ハングファイブ", "ハングテン"],
+    "mid": ["ミッドレングス", "7フィート"],
+    "short": ["ショートボード", "ショートで", "長めのショート", "短い板", "短くて"],
+}
+
+
+def length_classes(text: str) -> set[str]:
+    return {
+        c for c, terms in CLASS_TERMS.items()
+        if any(term_hits(text, t)[0] > 0 for t in terms)
+    }
+
+
+# 自由記述に板の種類が出てきたら、その「気持ちよかった瞬間」を生んだ板として加点する
+HINT_BONUS = 0.08
+BOARD_TERMS: dict[str, list[str]] = {
+    "log": ["ロングボード", "ロングで", "ロングでも", "ロングなのに", "9フィート", "ログ", "ノーズライド",
+            "ハングファイブ", "ハングテン", "クロスステップ"],
+    "hplongboard": ["ロングボード", "ロングで", "ロングでも", "ロングなのに", "9フィート"],
+    "twin": ["ツイン"],
+    "fish": ["フィッシュ", "キールフィン"],
+    "singlepin": ["シングルフィン", "ピンテール", "70年代"],
+    "midlength": ["ミッドレングス", "ミッド", "7フィート"],
+    "egg": ["エッグ"],
+    "performance": ["ショートボード", "スラスター"],
+    "stepup": ["長めのショート", "ステップアップ", "ガン"],
+    "groveler": ["短くて幅のある", "浮力のある短い", "小波用"],
+    "glider": ["グライダー", "10フィート", "11フィート"],
+}
+
+
+def board_hints(text: str) -> set[str]:
+    """自由記述で(否定されずに)言及された板の種類。"""
+    return {
+        bid for bid, terms in BOARD_TERMS.items()
+        if any(term_hits(text, t)[0] > 0 for t in terms)
+    }
+
+
+# 波質の手がかり語。否定(「掘れない」など)は textutil.term_hits で除外する
+WAVE_TERMS: dict[str, list[str]] = {
+    "small": ["小波", "スネ", "膝", "ひざ", "腿", "もも", "腰サイズ", "腰くらい", "腰〜", "〜腰", "腰前後",
+              "腰の", "たるい", "ゆるい波", "ゆるいポイント", "ほぼ波がない", "波がない", "小さい波",
+              "小さくて", "小さな波", "非力", "パワーのない"],
+    "medium": ["胸", "肩", "頭サイズ", "頭くらい"],
+    "big": ["頭オーバー", "オーバーヘッド", "頭半", "ダブル", "トリプル", "大波", "でかい", "デカい",
+            "サイズのある", "サイズアップ", "大きい波"],
+    "hollow": ["掘れ", "チューブ", "バレル", "リーフ", "パワフル", "ショアブレイク", "速いドロップ"],
+}
+
+
+def detect_waves(*texts: str) -> set[str]:
+    """自由記述・波質メモから、言及された波質の集合を返す。"""
+    found: set[str] = set()
+    joined = "\n".join(t for t in texts if t)
+    for kind, terms in WAVE_TERMS.items():
+        if any(term_hits(joined, t)[0] > 0 for t in terms):
+            found.add(kind)
+    return _resolve(found)
+
+
+def detect_waves_with_note(text: str, wave_note: str) -> set[str]:
+    """波質メモは波のことしか書かない欄なので、「腰」単独などの短い語も拾う。"""
+    found = detect_waves(text, wave_note)
+    if wave_note and term_hits(wave_note, "腰")[0] > 0 and "big" not in found:
+        found.add("small")
+    return _resolve(found)
+
+
+def _resolve(found: set[str]) -> set[str]:
+    # 「腰〜頭」のように幅で書かれたら、両端が混ざるのは自然。big と small が
+    # 同時に出たときだけは矛盾なので、より強い big を残す
+    if "big" in found and "small" in found:
+        found.discard("small")
+    return found
+
+
+def similarity(a: FeelVector, b: FeelVector, center: float = CENTER) -> float:
+    """中心化コサイン類似度(-1〜1)。"""
+    xa = [x - center for x in a.as_list()]
+    xb = [x - center for x in b.as_list()]
+    dot = sum(x * y for x, y in zip(xa, xb))
+    na = math.sqrt(sum(x * x for x in xa))
+    nb = math.sqrt(sum(y * y for y in xb))
+    if na == 0 or nb == 0:
+        return 0.0
+    return dot / (na * nb)
 
 
 def nearest_vocab(
-    feel: FeelVector, vocab: list[VocabEntry], top_k: int = 6
+    feel: FeelVector, vocab: list[VocabEntry], top_k: int = 6, center: float = CENTER
 ) -> list[tuple[VocabEntry, float]]:
     """フィールベクトルに近い語彙エントリを類似度付きで返す。"""
-    scored = [(e, feel.cosine(e.feel_axes)) for e in vocab]
+    scored = [(e, similarity(feel, e.feel_axes, center)) for e in vocab]
     scored.sort(key=lambda t: t[1], reverse=True)
     return scored[:top_k]
+
+
+def wave_factor(board: Board, waves: set[str], weight: float = WAVE_WEIGHT) -> float:
+    if not waves:
+        return 1.0
+    fit = sum(board.wave_fit.get(w, 1.0) for w in waves) / len(waves)
+    return 1.0 - weight + weight * fit
 
 
 def rank_boards(
@@ -32,26 +141,50 @@ def rank_boards(
     boards: dict[str, Board],
     vocab: list[VocabEntry],
     top_k_vocab: int = 6,
+    profile: RiderProfile | None = None,
+    text: str = "",
+    board_weight: float = BOARD_WEIGHT,
+    center: float = CENTER,
+    wave_weight: float = WAVE_WEIGHT,
+    hint_bonus: float = HINT_BONUS,
+    class_penalty: float = CLASS_PENALTY,
 ) -> list[BoardMatch]:
-    """フィールベクトルからボードタイプをランキングする。"""
-    matched = nearest_vocab(feel, vocab, top_k=top_k_vocab)
+    """フィールベクトルからボードタイプをランキングする。
 
-    # 語彙経由の得票: 類似度を、その語彙が指すボード特性に配分する
+    profile / text を渡すと、波質とスキルの補正がかかる。
+    """
+    matched = nearest_vocab(feel, vocab, top_k=top_k_vocab, center=center)
+
+    # 語彙経由の得票: 類似度(正の部分)を、その語彙が指すボードに配分する
     vocab_votes: dict[str, float] = {bid: 0.0 for bid in boards}
     vocab_hits: dict[str, list[VocabEntry]] = {bid: [] for bid in boards}
     for entry, sim in matched:
+        if sim <= 0:
+            continue
         for trait in entry.board_traits:
             if trait in boards:
                 vocab_votes[trait] += sim
                 vocab_hits[trait].append(entry)
 
     max_vote = max(vocab_votes.values()) or 1.0
+    waves = detect_waves_with_note(text, profile.wave_note if profile else "")
+    skill = profile.skill if profile else None
+    hints = board_hints(text)
+    classes = length_classes(text)
 
     results: list[BoardMatch] = []
     for bid, board in boards.items():
-        board_sim = feel.cosine(board.feel)
+        # 類似度 -1〜1 を 0〜1 に寄せてから混合する
+        board_sim = (similarity(feel, board.feel, center) + 1.0) / 2.0
         vote = vocab_votes[bid] / max_vote
-        score = BOARD_WEIGHT * board_sim + VOCAB_WEIGHT * vote
+        score = board_weight * board_sim + (1.0 - board_weight) * vote
+        if bid in hints:
+            score += hint_bonus
+        score *= wave_factor(board, waves, wave_weight)
+        if skill:
+            score *= board.skill_fit.get(skill, 1.0)
+        if classes and board.length_class not in classes:
+            score *= class_penalty
         results.append(
             BoardMatch(board_id=bid, score=score, matched_expressions=vocab_hits[bid])
         )

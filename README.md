@@ -60,6 +60,39 @@ surf-feel-web --port 8000 --offline
 
 出力: フィール6軸の言語化 → 第1候補・第2候補のボードタイプ、フィンセットアップと選定理由、推奨ボリューム(L)・長さ・幅・厚みのレンジ、使い分けの提案。
 
+### ボードタイプ(11種)
+
+フィッシュ / ツイン / ミッドレングス / パフォーマンスショート / グライダー / シングルフィンログ /
+エッグ / 小波用ハイブリッド(グロベラー) / ステップアップ(大波用ショート) /
+シングルフィン・ピンテール(70sスタイル) / パフォーマンスロング
+
+各ボードは「フィールプロファイル(6軸)」に加えて、波質ごとの適性(`wave_fit`)、スキル別の補正(`skill_fit`)、
+長さのクラス(`length_class`)を持つ(`data/boards.json`)。自由記述やホームポイント欄に
+「膝腰」「頭オーバー」「掘れた」などが出ると波質で、「ロングボードで」「ツインで」などが出ると板の種類で補正する。
+「掘れない」「キレはいらない」「キレより流す」のような否定・比較も読み取る。
+
+## 自己改善ループ(評価 → チューニング → フィードバック学習)
+
+```
+ ┌─ surf-feel-web で提案 ──→ 「この提案、しっくりきましたか？」に回答
+ │                               ↓ data/feedback/feedback.jsonl に保存
+ │   surf-feel-learn ──→ 正解つきの評価ケース(eval_cases_feedback.json)を生成
+ │                    └→ ボードのフィールを利用者の傾向へ少し寄せた候補を作り、
+ │                       surf-feel-eval で悪化しないときだけ採用(learned_boards.json)
+ └─ surf-feel-eval --tune で重みを再調整(dev で選び、test で確認)
+```
+
+```bash
+surf-feel-eval              # 評価セット(dev 25件 / test 25件 + フィードバック)の top-1 / top-2 精度
+surf-feel-eval --failures   # 外したケースを表示
+surf-feel-eval --tune       # マッチングの重みを dev でグリッドサーチ
+surf-feel-learn --dry-run   # フィードバックから何を学ぶかを確認
+surf-feel-learn             # 学習して、精度が落ちなければ採用
+```
+
+学習結果は `data/learned_boards.json` に入る。消せば `boards.json` の初期値に戻る。
+改善の経緯と数値は [docs/improvement-log.md](docs/improvement-log.md)。
+
 ## 語彙の蒸留パイプライン(RAGではない)
 
 元記事をそのまま格納・引用するのではなく、**語彙の蒸留**方式を採用している。
@@ -110,13 +143,20 @@ src/surf_feel/
   match.py       近傍検索+ボード特性の集計ランキング
   volume.py      浮力・寸法のガードレール計算
   propose.py     提案文の生成(Claude API / テンプレート)
+  textutil.py    否定表現の判定・文字n-gram(オフライン翻訳と波質検出で共有)
   cli.py         CLIエントリポイント
-  web.py         Webフォームサーバー(標準ライブラリのみ)
+  web.py         Webフォームサーバー(標準ライブラリのみ)+フィードバック保存
+  evaluate.py    評価ハーネス・重みのチューニング(surf-feel-eval)
+  learn.py       フィードバックからの学習(surf-feel-learn)
   static/        フォームのHTML
 data/
   vocab_seed.json      シード語彙辞書
   vocab_distilled.json 蒸留パイプラインの出力(生成される)
-  boards.json          ボードタイプカタログ
+  boards.json          ボードタイプカタログ(11種)
+  eval_cases.json      評価セット(dev / test)
+  feedback/            Webフォームのフィードバック(feedback.jsonl)
+  eval_cases_feedback.json  フィードバック由来の評価ケース(surf-feel-learn が生成)
+  learned_boards.json  学習で補正したボードのフィール(採用時のみ生成)
 distill/
   fetch_subtitles.py   YouTube字幕収集(yt-dlp)
   prompts.py           抽出プロンプト+JSONスキーマ
@@ -129,3 +169,4 @@ distill/
 - [x] **Phase 2**: 自由記述→フィール軸翻訳→辞書マッチング→提案生成の一気通貫CLI
 - [ ] **Phase 3**: コーパス拡張(Stab、Surfer's Journal、Swaylock's)+ 語彙数増加時の embedding / Chroma 導入(蒸留の実走には `ANTHROPIC_API_KEY` が必要)
 - [x] **Phase 4**: Webフォーム化(`surf-feel-web`)、第2候補・使い分け提案
+- [x] **Phase 5**: 評価セット・自動チューニング・フィードバック学習の自己改善ループ、ボード11種・語彙90件に拡充

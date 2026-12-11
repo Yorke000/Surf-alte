@@ -22,7 +22,9 @@ EXTRACT_SYSTEM = """あなたはサーフボードのフィーリング語彙を
    - response: 足元で即座に向きが変わるキレ
    - stillness: 板の上で何もしなくていい感覚
 3. board_traits: その感覚を生むボード特性。次のボードタイプIDが該当すれば含める:
-   fish / twin / midlength / performance / glider / log
+   fish / twin / midlength / performance / glider / log /
+   egg / groveler(小波用ハイブリッド) / stepup(大波用ショート) /
+   singlepin(70sシングルフィン・ピンテール) / hplongboard(パフォーマンスロング)
    加えてロッカー・アウトライン・フィン等の特性語(例: ピンテール、シングルフィン、ローロッカー)も可
 4. source: 出典メモ(チャンクIDなど内部管理用)
 

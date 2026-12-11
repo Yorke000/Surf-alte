@@ -14,17 +14,21 @@ import argparse
 import json
 import os
 import sys
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .axes import AXIS_INFO, AXIS_KEYS
-from .dictionary import load_boards, load_vocab
+from .dictionary import DATA_DIR, load_boards, load_vocab
 from .match import rank_boards
 from .models import RiderProfile
 from .propose import build_proposal
 from .translate import translate
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+FEEDBACK_PATH = DATA_DIR / "feedback" / "feedback.jsonl"
+
+VERDICTS = {"good", "partial", "bad"}
 
 
 def run_pipeline(payload: dict, offline: bool) -> dict:
@@ -42,13 +46,15 @@ def run_pipeline(payload: dict, offline: bool) -> dict:
 
     boards = load_boards()
     vocab = load_vocab()
-    feel = translate(text, offline=offline)
-    ranked = rank_boards(feel, boards, vocab)
+    feel = translate(text, offline=offline, vocab=vocab)
+    ranked = rank_boards(feel, boards, vocab, profile=profile, text=text)
     proposal = build_proposal(text, feel, ranked, boards, profile, offline=offline)
 
     primary = boards[proposal.primary_board_id]
     secondary = boards[proposal.secondary_board_id]
     return {
+        "feel": proposal.feel_vector.model_dump(),
+        "boards": [{"id": b.id, "name": b.name} for b in boards.values()],
         "axes": [
             {
                 "key": k,
@@ -59,18 +65,58 @@ def run_pipeline(payload: dict, offline: bool) -> dict:
         ],
         "feel_summary": proposal.feel_summary,
         "primary": {
+            "id": primary.id,
             "name": primary.name,
             "reason": proposal.primary_reason,
             "fin_setup": proposal.fin_setup,
             "dimensions": proposal.dimensions.model_dump(),
         },
         "secondary": {
+            "id": secondary.id,
             "name": secondary.name,
             "reason": proposal.secondary_reason,
         },
         "usage_note": proposal.usage_note,
         "offline": offline,
     }
+
+
+def save_feedback(payload: dict, path: Path | None = None) -> dict:
+    """提案へのフィードバックを JSONL に1行追記する。surf-feel-learn が読む。"""
+    path = path or FEEDBACK_PATH
+    text = (payload.get("text") or "").strip()
+    verdict = payload.get("verdict")
+    if not text:
+        raise ValueError("フィードバックに自由記述(text)がありません")
+    if verdict not in VERDICTS:
+        raise ValueError(f"verdict は {sorted(VERDICTS)} のいずれかです")
+    boards = load_boards()
+    actual = payload.get("actual_board") or ""
+    if actual and actual not in boards:
+        raise ValueError(f"未知のボードID: {actual}")
+    for key in ("primary", "secondary"):
+        if payload.get(key) not in boards:
+            raise ValueError(f"{key} が不正です")
+
+    record = {
+        "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "text": text,
+        "wave": payload.get("wave") or "",
+        "skill": payload.get("skill") or "intermediate",
+        "weight": float(payload.get("weight") or 65),
+        "freq": payload.get("freq") or "weekly",
+        "feel": payload.get("feel") or {},
+        "primary": payload["primary"],
+        "secondary": payload["secondary"],
+        "verdict": verdict,
+        "actual_board": actual,
+        "comment": (payload.get("comment") or "").strip(),
+        "offline": bool(payload.get("offline")),
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    return record
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -94,13 +140,19 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self._send_json(404, {"error": "not found"})
 
+    feedback_path: Path | None = None
+
     def do_POST(self) -> None:  # noqa: N802
-        if self.path != "/api/propose":
+        if self.path not in ("/api/propose", "/api/feedback"):
             self._send_json(404, {"error": "not found"})
             return
         try:
             length = int(self.headers.get("Content-Length", 0))
             payload = json.loads(self.rfile.read(length) or b"{}")
+            if self.path == "/api/feedback":
+                save_feedback(payload, self.feedback_path)
+                self._send_json(200, {"ok": True})
+                return
             result = run_pipeline(payload, offline=self.offline)
             self._send_json(200, result)
         except ValueError as exc:
@@ -112,8 +164,12 @@ class Handler(BaseHTTPRequestHandler):
         print(f"[web] {fmt % args}", file=sys.stderr)
 
 
-def make_server(port: int, offline: bool) -> ThreadingHTTPServer:
-    handler = type("BoundHandler", (Handler,), {"offline": offline})
+def make_server(
+    port: int, offline: bool, feedback_path: Path | None = None
+) -> ThreadingHTTPServer:
+    handler = type(
+        "BoundHandler", (Handler,), {"offline": offline, "feedback_path": feedback_path}
+    )
     return ThreadingHTTPServer(("127.0.0.1", port), handler)
 
 
