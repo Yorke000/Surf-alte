@@ -1,0 +1,283 @@
+{
+  "entries": [
+    {
+      "expression": "ショートボードしか知らなかった足元に、見たことのない感覚が次々と流れ込み、サーフィンそのものの見え方が一日で塗り替わってしまう乗り味",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.3,
+        "stillness": 0.55
+      },
+      "board_traits": [
+        "midlength",
+        "twin",
+        "ツインフィン",
+        "7'9\"前後のレングス",
+        "ハンドシェイプ"
+      ],
+      "source": "e17lgX0vHTg-000"
+    },
+    {
+      "expression": "長く続くポイントの壁でこそ本領を発揮し、乗るたびにその時の走りがよみがえってきて、波から降りたくなくなるような心地よさ",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.8,
+        "hold": 0.6,
+        "loose": 0.35,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "twin",
+        "ツインフィン",
+        "ポイントブレイク向き"
+      ],
+      "source": "e17lgX0vHTg-000"
+    },
+    {
+      "expression": "波に身を委ねて流れの筋に乗り込むと、自分から操ろうとしなくても運ばれていき、抜けた後に「悪くなかった」と静かな満足が残る感覚",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.3,
+        "loose": 0.2,
+        "response": 0.1,
+        "stillness": 0.9
+      },
+      "board_traits": [],
+      "source": "DGEalCSqhVc-000"
+    },
+    {
+      "expression": "短く詰めた板なのに長いレールラインがそのまま残っていて、乗り慣れた長めの板の安心感を保ちながら、足元がぐっと軽くなる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.7,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "ミッドレングス由来のアウトラインをノーズで切り詰めた短尺",
+        "長いレールライン",
+        "コンケーブ",
+        "チャンネル"
+      ],
+      "source": "IJp0LW2xcSU-001"
+    },
+    {
+      "expression": "乗った瞬間に生き物のように弾み、踏んだ分だけすぐ向きが変わる。久しく忘れていた、板が跳ねて応えてくる楽しさがよみがえる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.9,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "チョップドノーズ",
+        "短めのレングス",
+        "コンケーブ",
+        "チャンネル"
+      ],
+      "source": "IJp0LW2xcSU-001"
+    },
+    {
+      "expression": "レールを入れるとそのまま水を切り裂くように抜けていき、カーヴィングの最中もしっかり食いついて離れない",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.7,
+        "hold": 0.85,
+        "loose": 0.2,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "長いレールライン",
+        "Vボトム",
+        "チャンネル"
+      ],
+      "source": "IJp0LW2xcSU-001"
+    },
+    {
+      "expression": "角ばったノーズの内側の角が、深く倒したときにほんの少し水に触れて引っかかりそうになる気配がある。刺さりはしないが、水がそこから剥がれていくのを感じる",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.3,
+        "hold": 0.5,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "チョップドノーズ(角ばったノーズコーナー)",
+        "ノーズ下のブレイクポイント"
+      ],
+      "source": "IJp0LW2xcSU-001"
+    },
+    {
+      "expression": "長めでアウトラインを絞った板は、パワーのある大きめの波でも早いタイミングでテイクオフでき、波の段差をかわしながら落ち着いて走り出せる",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.4,
+        "hold": 0.65,
+        "loose": 0.15,
+        "response": 0.3,
+        "stillness": 0.45
+      },
+      "board_traits": [
+        "stepup",
+        "絞ったアウトライン",
+        "長め(6'8〜6'10)",
+        "ツインフィン",
+        "チャンネルボトム"
+      ],
+      "source": "nWWZ-h9ZdGU-000"
+    },
+    {
+      "expression": "短く厚めの板だと、テイクオフ時の段差をポンと跳ねて越えていけるような軽快さがある",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.3,
+        "hold": 0.3,
+        "loose": 0.45,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "短め(6'2〜6'4)",
+        "厚め・高ボリューム"
+      ],
+      "source": "nWWZ-h9ZdGU-000"
+    },
+    {
+      "expression": "ターンの入口でぐっと力を溜め込み、抜けで体ごと息を吐き出すように解き放つ。身体を押し込むだけでなく、呼吸ごとターンに預ける感覚",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.85,
+        "hold": 0.4,
+        "loose": 0.35,
+        "response": 0.3,
+        "stillness": 0.45
+      },
+      "board_traits": [],
+      "source": "s_9G_f007oU-000"
+    },
+    {
+      "expression": "決まった正解ラインではなく、いちばん気持ちいいと感じる軌道を素直に追いかけていくと、自然と線がつながって楽しさが最大になる",
+      "feel_axes": {
+        "glide": 0.45,
+        "flow": 0.9,
+        "hold": 0.35,
+        "loose": 0.3,
+        "response": 0.25,
+        "stillness": 0.5
+      },
+      "board_traits": [],
+      "source": "s_9G_f007oU-000"
+    },
+    {
+      "expression": "何十年も使い続けてきた同じテンプレートのレールとロッカーが、乗る人を選ばず自然に体へ馴染み、理屈抜きにしっくりくる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.3,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "twin",
+        "midlength",
+        "定番テンプレートのアウトライン",
+        "レール形状",
+        "ロッカー"
+      ],
+      "source": "IJp0LW2xcSU-000"
+    },
+    {
+      "expression": "板そのものに重さと慣性があり、水の上でぬるりと滑らかに、どっしり座っている感触",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "midlength",
+        "トリプルストリンガー",
+        "重めの板",
+        "7'6"
+      ],
+      "source": "yc1PZmzz6Ng-000"
+    },
+    {
+      "expression": "重さに逆らわず身を任せると、溜まった勢いが波の上を最後まで運んでくれる",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "midlength",
+        "トリプルストリンガー",
+        "重めの板"
+      ],
+      "source": "yc1PZmzz6Ng-000"
+    },
+    {
+      "expression": "膝腰程度の小さな波でも、勢いが途切れず走り抜けて信じられないほど気持ちいい",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "7'6"
+      ],
+      "source": "yc1PZmzz6Ng-000"
+    },
+    {
+      "expression": "大きめの板から乗り換えると、足元が急に小さく感じるほど軽快で生き生きと反応する",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "stepup",
+        "6'9"
+      ],
+      "source": "yc1PZmzz6Ng-000"
+    },
+    {
+      "expression": "頭で乗り方を組み立てず、板にサーフィンを任せると動きが自然に出てくる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.7,
+        "hold": 0.4,
+        "loose": 0.3,
+        "response": 0.3,
+        "stillness": 0.9
+      },
+      "board_traits": [],
+      "source": "yc1PZmzz6Ng-000"
+    }
+  ]
+}
