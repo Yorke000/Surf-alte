@@ -106,7 +106,7 @@ pip install yt-dlp
 export ANTHROPIC_API_KEY=sk-ant-...
 
 # 1. 字幕収集(例: Needessentials — Phase 1 の単一ソース検証)
-python distill/fetch_subtitles.py --channel "https://www.youtube.com/@needessentials" --limit 20
+python distill/fetch_subtitles.py --channel "https://www.youtube.com/@needessentials./videos" --limit 20
 
 # 2. 投入前にチャンク数と概算コストを確認(API不要)
 python distill/distill.py estimate

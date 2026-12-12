@@ -5,7 +5,7 @@ raw/ は .gitignore 済み — 元ソースは蒸留後に破棄する設計。
 
 使い方:
     python distill/fetch_subtitles.py "https://www.youtube.com/watch?v=..."
-    python distill/fetch_subtitles.py --channel "https://www.youtube.com/@needessentials" --limit 20
+    python distill/fetch_subtitles.py --channel "https://www.youtube.com/@needessentials./videos" --limit 20
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ def fetch(url: str, limit: int | None = None, lang: str = "en") -> None:
     cmd = [
         "yt-dlp",
         "--skip-download",
+        "--ignore-errors",  # 1本失敗しても残りの動画は取りにいく
         "--write-auto-subs",
         "--write-subs",
         "--sub-langs", lang,
@@ -33,7 +34,12 @@ def fetch(url: str, limit: int | None = None, lang: str = "en") -> None:
     if limit:
         cmd += ["--playlist-end", str(limit)]
     cmd.append(url)
-    subprocess.run(cmd, check=True)
+    # --ignore-errors 時は一部失敗でも非0で終わるので、取れた分の変換に進む
+    result = subprocess.run(cmd)
+    if result.returncode != 0:
+        print("一部の動画で字幕を取得できませんでした(取得できた分は続けて処理します)。"
+              "「Sign in to confirm you're not a bot」が出る場合、クラウド環境のIPが"
+              "YouTubeに弾かれています。手元のMacで実行してください。", file=sys.stderr)
 
 
 def srt_to_text(srt_path: Path) -> str:
