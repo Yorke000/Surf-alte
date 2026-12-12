@@ -12,13 +12,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .axes import AXIS_INFO, AXIS_KEYS
+from .credentials import has_credentials
 from .dictionary import DATA_DIR, load_boards, load_vocab
 from .match import rank_boards
 from .models import RiderProfile
@@ -181,10 +181,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     offline = args.offline
-    if not offline and not (
-        os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")
-    ):
-        print("(APIキーが見つからないため --offline モードで起動します)", file=sys.stderr)
+    if not offline and not has_credentials():
+        print("(Claude API の認証情報(APIキー / ant auth login)が見つからないため --offline モードで起動します)", file=sys.stderr)
         offline = True
 
     server = make_server(args.port, offline)

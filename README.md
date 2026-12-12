@@ -32,7 +32,8 @@
 
 ```bash
 pip install -e .
-export ANTHROPIC_API_KEY=sk-ant-...   # 未設定でも --offline で動く
+ant auth login                       # ブラウザでサインイン(APIキー不要)。または export ANTHROPIC_API_KEY=sk-ant-...
+                                     # どちらも無ければ --offline で動く
 ```
 
 ## 使い方
