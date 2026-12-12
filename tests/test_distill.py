@@ -62,9 +62,9 @@ def test_merge_into_dictionary_dedupes(tmp_path, monkeypatch):
 
 
 def test_extract_schema_matches_vocab_entry():
-    """抽出スキーマの必須フィールドが VocabEntry と一致していること。"""
+    """抽出スキーマ = VocabEntry のフィールド + board_ids(取り込み時に board_traits へ合流)。"""
     props = prompts.EXTRACT_SCHEMA["properties"]["entries"]["items"]["properties"]
-    assert set(props) == {"expression", "feel_axes", "board_traits", "source"}
+    assert set(props) == {"expression", "feel_axes", "board_ids", "board_traits", "source"}
     axes = props["feel_axes"]["properties"]
     assert set(axes) == {"glide", "flow", "hold", "loose", "response", "stillness"}
 
@@ -91,3 +91,30 @@ def test_subs_to_text_handles_youtube_vtt(tmp_path):
     mod.RAW_DIR = tmp_path
     assert mod.convert_all() == 1
     assert (tmp_path / "abc.txt").read_text(encoding="utf-8") == "this board glides\nthrough flat sections"
+
+
+def test_to_entry_requires_board_id():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "distill"))
+    import distill
+
+    axes = {"glide": 0.5, "flow": 0.5, "hold": 0.5, "loose": 0.5, "response": 0.5, "stillness": 0.5}
+    ok = distill.to_entry({"expression": "x", "feel_axes": dict(axes), "board_ids": ["twin", "nope"],
+                           "board_traits": ["ツインフィン"], "source": ""}, "c1")
+    assert ok and ok.board_traits == ["twin", "ツインフィン"]
+    assert distill.to_entry({"expression": "y", "feel_axes": dict(axes), "board_ids": [],
+                             "board_traits": ["ツインフィン"], "source": ""}, "c1") is None
+
+
+def test_extract_schema_board_ids_match_catalog():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "distill"))
+    from prompts import BOARD_IDS
+
+    from surf_feel.dictionary import load_boards
+
+    assert set(BOARD_IDS) == set(load_boards())

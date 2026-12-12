@@ -7,6 +7,12 @@
 
 from __future__ import annotations
 
+# アプリのボードタイプID(data/boards.json と一致させる)
+BOARD_IDS = [
+    "fish", "twin", "midlength", "performance", "glider", "log",
+    "egg", "groveler", "stepup", "singlepin", "hplongboard",
+]
+
 EXTRACT_SYSTEM = """あなたはサーフボードのフィーリング語彙を蒸留する専門家です。
 与えられたテキスト(ボードレビュー、シェイパーの語り、字幕など)から、
 「乗り味・フィーリング」を表す表現を抽出してください。
@@ -21,16 +27,19 @@ EXTRACT_SYSTEM = """あなたはサーフボードのフィーリング語彙を
    - loose: テールが抜ける遊び、ドリフトの気持ちよさ
    - response: 足元で即座に向きが変わるキレ
    - stillness: 板の上で何もしなくていい感覚
-3. board_traits: その感覚を生むボード特性。次のボードタイプIDが該当すれば含める:
+3. board_ids: その感覚に最も合うボードタイプIDを1〜3個(必須)。動画で語られている板そのものではなく、
+   「その感覚を求める人に勧めるならどの板か」で選ぶ。ぴったりでなくても最も近いものを必ず選ぶ:
    fish / twin / midlength / performance / glider / log /
    egg / groveler(小波用ハイブリッド) / stepup(大波用ショート) /
    singlepin(70sシングルフィン・ピンテール) / hplongboard(パフォーマンスロング)
-   加えてロッカー・アウトライン・フィン等の特性語(例: ピンテール、シングルフィン、ローロッカー)も可
+   board_traits: ロッカー・アウトライン・フィン等の特性語(例: ピンテール、シングルフィン、ローロッカー)
 4. source: 出典メモ(チャンクIDなど内部管理用)
 
 対象外(抽出しない):
 - 旅行記、選手の経歴、大会結果などフィールと無関係な内容
 - 単なるスペックの列挙(フィーリングへの言及を伴わないもの)
+- 形状の細部の説明(例: ノーズの角が水に触れる)など、乗り手が「気持ちよかった瞬間」として語らないもの
+- expression は1文・60字以内を目安に。長い描写は感覚の核だけに絞る
 
 フィール表現が1つも見つからないチャンクでは entries を空配列にしてください。
 """
@@ -63,10 +72,14 @@ EXTRACT_SCHEMA = {
                         "required": ["glide", "flow", "hold", "loose", "response", "stillness"],
                         "additionalProperties": False,
                     },
+                    "board_ids": {
+                        "type": "array",
+                        "items": {"type": "string", "enum": BOARD_IDS},
+                    },
                     "board_traits": {"type": "array", "items": {"type": "string"}},
                     "source": {"type": "string"},
                 },
-                "required": ["expression", "feel_axes", "board_traits", "source"],
+                "required": ["expression", "feel_axes", "board_ids", "board_traits", "source"],
                 "additionalProperties": False,
             },
         }

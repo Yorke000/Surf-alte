@@ -30,7 +30,7 @@ from anthropic.types.messages.batch_create_params import Request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from prompts import EXTRACT_SCHEMA, EXTRACT_SYSTEM, extract_user_prompt  # noqa: E402
+from prompts import BOARD_IDS, EXTRACT_SCHEMA, EXTRACT_SYSTEM, extract_user_prompt  # noqa: E402
 from surf_feel.models import VocabEntry  # noqa: E402
 
 DISTILL_DIR = Path(__file__).resolve().parent
@@ -46,6 +46,17 @@ MAX_TOKENS = 16000
 EFFORT = os.environ.get("SURF_FEEL_EFFORT", "medium")
 CHUNK_CHARS = 6000
 CHUNK_OVERLAP = 400
+
+
+def to_entry(raw: dict, chunk_id: str) -> VocabEntry | None:
+    """抽出結果1件を VocabEntry に。ボードIDが1つもないものは捨てる(マッチングに効かないため)。"""
+    ids = [b for b in raw.pop("board_ids", []) if b in BOARD_IDS]
+    traits = ids + [t for t in raw.get("board_traits", []) if t not in ids]
+    if not ids:
+        return None
+    raw["board_traits"] = traits
+    raw.setdefault("source", chunk_id)
+    return VocabEntry(**raw)
 
 
 def chunk_text(text: str, size: int = CHUNK_CHARS, overlap: int = CHUNK_OVERLAP) -> list[str]:
@@ -152,9 +163,10 @@ def run_sync(purge_raw: bool = False) -> None:
             payload = json.loads(text)
             got = 0
             for e in payload.get("entries", []):
-                e.setdefault("source", chunk_id)
-                new_entries.append(VocabEntry(**e))
-                got += 1
+                entry = to_entry(e, chunk_id)
+                if entry:
+                    new_entries.append(entry)
+                    got += 1
             print(f"{got} 語彙")
         except Exception as exc:
             print(f"失敗 ({type(exc).__name__})")
@@ -225,8 +237,9 @@ def collect(batch_id: str | None, purge_raw: bool = False, wait: bool = True) ->
         try:
             payload = json.loads(text)
             for e in payload.get("entries", []):
-                e.setdefault("source", result.custom_id)
-                new_entries.append(VocabEntry(**e))
+                entry = to_entry(e, result.custom_id)
+                if entry:
+                    new_entries.append(entry)
         except (json.JSONDecodeError, ValueError) as exc:
             print(f"[warn] {result.custom_id}: パース失敗 ({exc})", file=sys.stderr)
             errors += 1
