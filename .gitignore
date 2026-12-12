@@ -11,4 +11,5 @@ venv/
 distill/raw/
 distill/chunks/
 distill/batch_results/
+distill/.last_batch
 .env

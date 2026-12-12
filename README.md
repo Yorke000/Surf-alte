@@ -114,7 +114,7 @@ python distill/distill.py estimate
 
 # 3a. バッチ処理で抽出(50%オフ、完了まで最大1時間程度)
 python distill/distill.py submit
-python distill/distill.py collect <batch_id> --purge-raw   # 回収→辞書マージ→元ソース破棄
+python distill/distill.py collect --purge-raw   # 直前のバッチを回収→辞書マージ→元ソース破棄
 
 # 3b. または少量なら逐次実行(通常価格、結果が即時)
 python distill/distill.py run --sync --purge-raw

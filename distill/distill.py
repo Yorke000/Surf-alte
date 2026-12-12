@@ -9,8 +9,9 @@ RAGではない: 元テキストは辞書に入らない。抽出時に言い換
 使い方:
     python distill/distill.py estimate        # チャンク数と概算コストを表示(API不要)
     python distill/distill.py submit          # バッチ投入(batch_id が表示される)
-    python distill/distill.py collect <batch_id>   # 結果回収→辞書へマージ
-    python distill/distill.py collect <batch_id> --purge-raw  # 回収後に元ソースを破棄
+    python distill/distill.py collect              # 直前に投入したバッチを回収→辞書へマージ
+    python distill/distill.py collect --purge-raw  # 回収後に元ソースを破棄
+    python distill/distill.py collect <batch_id>   # バッチを指定して回収
     python distill/distill.py run --sync      # バッチを使わず逐次実行(少量向け・即時)
 """
 
@@ -36,6 +37,8 @@ DISTILL_DIR = Path(__file__).resolve().parent
 RAW_DIR = DISTILL_DIR / "raw"
 DATA_DIR = DISTILL_DIR.parent / "data"
 DISTILLED_PATH = DATA_DIR / "vocab_distilled.json"
+# submit したバッチIDを覚えておき、collect で番号を省略できるようにする
+LAST_BATCH_PATH = DISTILL_DIR / ".last_batch"
 
 MODEL = os.environ.get("SURF_FEEL_MODEL", "claude-opus-5-5")
 # Opus 5.5 は常に思考してから答える(思考も max_tokens に含まれる)ので余裕を持たせる
@@ -173,12 +176,30 @@ def submit() -> None:
         sys.exit(1)
     client = anthropic.Anthropic()
     batch = client.messages.batches.create(requests=requests)
+    LAST_BATCH_PATH.write_text(batch.id, encoding="utf-8")
     print(f"バッチ投入完了: {batch.id}({len(requests)} チャンク)")
-    print(f"回収コマンド: python distill/distill.py collect {batch.id}")
+    print("回収コマンド: python distill/distill.py collect --purge-raw")
 
 
-def collect(batch_id: str, purge_raw: bool = False, wait: bool = True) -> None:
+def resolve_batch_id(client: anthropic.Anthropic, batch_id: str | None) -> str:
+    """番号の指定がなければ、直前に submit したバッチ(なければ最新のバッチ)を使う。"""
+    if batch_id:
+        return batch_id
+    if LAST_BATCH_PATH.exists():
+        found = LAST_BATCH_PATH.read_text(encoding="utf-8").strip()
+        print(f"直前に投入したバッチを回収します: {found}")
+        return found
+    latest = next(iter(client.messages.batches.list(limit=1)), None)
+    if latest is None:
+        print("回収できるバッチがありません。先に submit を実行してください。")
+        sys.exit(1)
+    print(f"最新のバッチを回収します: {latest.id}")
+    return latest.id
+
+
+def collect(batch_id: str | None, purge_raw: bool = False, wait: bool = True) -> None:
     client = anthropic.Anthropic()
+    batch_id = resolve_batch_id(client, batch_id)
 
     if wait:
         while True:
@@ -241,7 +262,8 @@ def main() -> int:
     sub.add_parser("estimate", help="チャンク数と概算コストを表示する(API不要)")
     sub.add_parser("submit", help="raw/*.txt をチャンク分割してバッチ投入する")
     p_collect = sub.add_parser("collect", help="バッチ結果を回収して辞書にマージする")
-    p_collect.add_argument("batch_id")
+    p_collect.add_argument("batch_id", nargs="?",
+                           help="省略すると直前に submit したバッチ")
     p_collect.add_argument("--purge-raw", action="store_true", help="回収後に元ソースを削除する")
     p_collect.add_argument("--no-wait", action="store_true", help="完了待ちをしない")
     p_run = sub.add_parser("run", help="バッチを使わず逐次実行する(少量向け・即時)")
