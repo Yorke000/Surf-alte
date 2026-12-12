@@ -19,7 +19,9 @@ from pathlib import Path
 RAW_DIR = Path(__file__).resolve().parent / "raw"
 
 
-def fetch(url: str, limit: int | None = None, lang: str = "en") -> None:
+def fetch(
+    url: str, limit: int | None = None, lang: str = "en", cookies_from_browser: str | None = None
+) -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     cmd = [
         "yt-dlp",
@@ -33,13 +35,18 @@ def fetch(url: str, limit: int | None = None, lang: str = "en") -> None:
     ]
     if limit:
         cmd += ["--playlist-end", str(limit)]
+    if cookies_from_browser:
+        # ブラウザでログイン中の YouTube のセッションを使う(ボット判定・再読み込みエラー対策)
+        cmd += ["--cookies-from-browser", cookies_from_browser]
     cmd.append(url)
     # --ignore-errors 時は一部失敗でも非0で終わるので、取れた分の変換に進む
     result = subprocess.run(cmd)
     if result.returncode != 0:
         print("一部の動画で字幕を取得できませんでした(取得できた分は続けて処理します)。\n"
               "  - 「Sign in to confirm you're not a bot」→ YouTube にボット扱いされています。"
-              "時間をおくか、--cookies-from-browser chrome などを付けて yt-dlp を直接実行してください\n"
+              "このスクリプトに --cookies-from-browser chrome などを付けて再実行してください\n"
+              "  - 「The page needs to be reloaded」→ yt-dlp が古い可能性。"
+              "pip install -U \"yt-dlp[default]\" で更新してください\n"
               "  - 「There are no subtitles」→ その動画には英語字幕がありません(スキップでOK)",
               file=sys.stderr)
 
@@ -90,6 +97,8 @@ def main() -> int:
     parser.add_argument("--channel", help="チャンネルURL(url の代わりに)")
     parser.add_argument("--limit", type=int, help="取得する動画数の上限")
     parser.add_argument("--lang", default="en", help="字幕言語 (default: en)")
+    parser.add_argument("--cookies-from-browser", metavar="BROWSER",
+                        help="chrome / safari / firefox など。YouTube に弾かれるときに使う")
     parser.add_argument("--convert-only", action="store_true", help="既存 .srt のテキスト化のみ行う")
     args = parser.parse_args()
 
@@ -97,7 +106,8 @@ def main() -> int:
         target = args.channel or args.url
         if not target:
             parser.error("URL か --channel を指定してください")
-        fetch(target, limit=args.limit, lang=args.lang)
+        fetch(target, limit=args.limit, lang=args.lang,
+              cookies_from_browser=args.cookies_from_browser)
     convert_all()
     return 0
 

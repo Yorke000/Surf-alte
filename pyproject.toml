@@ -10,7 +10,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]
-distill = ["yt-dlp"]
+distill = ["yt-dlp[default]"]
 
 [project.scripts]
 surf-feel = "surf_feel.cli:main"
