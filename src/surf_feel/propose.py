@@ -19,7 +19,7 @@ from .dictionary import Board
 from .models import BoardMatch, FeelVector, Proposal, RiderProfile
 from .volume import recommend_dimensions
 
-DEFAULT_MODEL = os.environ.get("SURF_FEEL_MODEL", "claude-opus-4-8")
+DEFAULT_MODEL = os.environ.get("SURF_FEEL_MODEL", "claude-opus-5-5")
 
 
 class _Narrative(BaseModel):
@@ -88,7 +88,7 @@ def _narrative_with_claude(context: str, user_text: str, model: str) -> _Narrati
     client = anthropic.Anthropic()
     response = client.messages.parse(
         model=model,
-        max_tokens=4096,
+        max_tokens=16000,
         system=PROPOSE_SYSTEM,
         messages=[
             {

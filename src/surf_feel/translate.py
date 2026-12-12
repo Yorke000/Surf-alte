@@ -14,7 +14,7 @@ from .axes import AXIS_INFO, AXIS_KEYS
 from .models import FeelVector, VocabEntry
 from .textutil import ngram_overlap, term_hits
 
-DEFAULT_MODEL = os.environ.get("SURF_FEEL_MODEL", "claude-opus-4-8")
+DEFAULT_MODEL = os.environ.get("SURF_FEEL_MODEL", "claude-opus-5-5")
 
 
 def _axes_rubric() -> str:
@@ -47,7 +47,7 @@ def translate_with_claude(text: str, model: str = DEFAULT_MODEL) -> FeelVector:
     client = anthropic.Anthropic()
     response = client.messages.parse(
         model=model,
-        max_tokens=2048,
+        max_tokens=16000,
         system=TRANSLATE_SYSTEM,
         messages=[{"role": "user", "content": text}],
         output_format=FeelVector,

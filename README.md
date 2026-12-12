@@ -120,7 +120,7 @@ python distill/distill.py collect <batch_id> --purge-raw   # 回収→辞書マ�
 python distill/distill.py run --sync --purge-raw
 ```
 
-目安コスト: 動画20本(≈30チャンク)で Opus 4.8 バッチなら $0.5 前後、Sonnet 5 なら半額以下。`SURF_FEEL_MODEL=claude-sonnet-5` で抽出モデルを切り替えられる。
+目安コスト: 動画20本(≈30チャンク)で Opus 5.5 バッチなら $0.5〜1 程度(思考込み)、Sonnet 5.5 なら半額。`SURF_FEEL_MODEL=claude-sonnet-5-5` で抽出モデルを切り替えられる。
 
 蒸留された語彙は次回の `surf-feel` 実行から自動的にマッチング対象になる。
 

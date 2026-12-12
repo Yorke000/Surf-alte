@@ -37,7 +37,10 @@ RAW_DIR = DISTILL_DIR / "raw"
 DATA_DIR = DISTILL_DIR.parent / "data"
 DISTILLED_PATH = DATA_DIR / "vocab_distilled.json"
 
-MODEL = os.environ.get("SURF_FEEL_MODEL", "claude-opus-4-8")
+MODEL = os.environ.get("SURF_FEEL_MODEL", "claude-opus-5-5")
+# Opus 5.5 は常に思考してから答える(思考も max_tokens に含まれる)ので余裕を持たせる
+MAX_TOKENS = 16000
+EFFORT = os.environ.get("SURF_FEEL_EFFORT", "medium")
 CHUNK_CHARS = 6000
 CHUNK_OVERLAP = 400
 
@@ -61,13 +64,14 @@ def build_requests() -> list[Request]:
                     custom_id=chunk_id,
                     params=MessageCreateParamsNonStreaming(
                         model=MODEL,
-                        max_tokens=4096,
+                        max_tokens=MAX_TOKENS,
                         system=EXTRACT_SYSTEM,
                         messages=[
                             {"role": "user", "content": extract_user_prompt(chunk_id, chunk)}
                         ],
                         output_config={
-                            "format": {"type": "json_schema", "schema": EXTRACT_SCHEMA}
+                            "effort": EFFORT,
+                            "format": {"type": "json_schema", "schema": EXTRACT_SCHEMA},
                         },
                     ),
                 )
@@ -77,10 +81,13 @@ def build_requests() -> list[Request]:
 
 # 概算用の価格 (USD per 1M tokens)。バッチAPIは50%オフ
 PRICES = {
+    "claude-opus-5-5": (4.0, 20.0),
+    "claude-sonnet-5-5": (2.0, 10.0),
+    "claude-haiku-5-5": (0.10, 0.50),
     "claude-opus-4-8": (5.0, 25.0),
-    "claude-sonnet-5": (3.0, 15.0),
-    "claude-haiku-4-5": (1.0, 5.0),
 }
+# 思考トークンの分だけ出力が増える目安(effort=medium)
+THINKING_OVERHEAD = 1.5
 
 
 def iter_chunks() -> list[tuple[str, str]]:
@@ -101,17 +108,17 @@ def estimate() -> None:
     # 英語テキストはおおむね 4 文字 ≈ 1 トークン
     system_tokens = len(EXTRACT_SYSTEM) // 3  # 日本語プロンプトは文字あたり重め
     in_tokens = sum(len(c) // 4 + system_tokens for _, c in chunks)
-    out_tokens = len(chunks) * 800  # 1チャンクあたりの抽出JSONの目安
+    out_tokens = int(len(chunks) * 800 * THINKING_OVERHEAD)  # 抽出JSON + 思考の目安
 
     files = len(set(cid.rsplit("-", 1)[0] for cid, _ in chunks))
     print(f"ソース: {files} ファイル / {len(chunks)} チャンク")
-    print(f"概算トークン: 入力 ≈ {in_tokens:,} / 出力 ≈ {out_tokens:,}")
+    print(f"概算トークン: 入力 ≈ {in_tokens:,} / 出力 ≈ {out_tokens:,}(思考込みの目安)")
     print()
     print(f"{'モデル':<20} {'バッチ(50%オフ)':>16} {'逐次(通常価格)':>16}")
     for model, (pin, pout) in PRICES.items():
         full = (in_tokens * pin + out_tokens * pout) / 1e6
         print(f"{model:<20} {'$%.2f' % (full / 2):>16} {'$%.2f' % full:>16}")
-    print(f"\n現在のモデル設定: {MODEL}(SURF_FEEL_MODEL で変更可)")
+    print(f"\n現在のモデル設定: {MODEL} / effort={EFFORT}(SURF_FEEL_MODEL / SURF_FEEL_EFFORT で変更可)")
 
 
 def run_sync(purge_raw: bool = False) -> None:
@@ -128,11 +135,16 @@ def run_sync(purge_raw: bool = False) -> None:
         try:
             response = client.messages.create(
                 model=MODEL,
-                max_tokens=4096,
+                max_tokens=MAX_TOKENS,
                 system=EXTRACT_SYSTEM,
                 messages=[{"role": "user", "content": extract_user_prompt(chunk_id, chunk)}],
-                output_config={"format": {"type": "json_schema", "schema": EXTRACT_SCHEMA}},
+                output_config={
+                    "effort": EFFORT,
+                    "format": {"type": "json_schema", "schema": EXTRACT_SCHEMA},
+                },
             )
+            if response.stop_reason in ("refusal", "max_tokens"):
+                raise RuntimeError(f"stop_reason={response.stop_reason}")
             text = next((b.text for b in response.content if b.type == "text"), "")
             payload = json.loads(text)
             got = 0
@@ -184,6 +196,10 @@ def collect(batch_id: str, purge_raw: bool = False, wait: bool = True) -> None:
             errors += 1
             continue
         msg = result.result.message
+        if msg.stop_reason in ("refusal", "max_tokens"):
+            print(f"[warn] {result.custom_id}: stop_reason={msg.stop_reason}", file=sys.stderr)
+            errors += 1
+            continue
         text = next((b.text for b in msg.content if b.type == "text"), "")
         try:
             payload = json.loads(text)

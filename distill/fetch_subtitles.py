@@ -77,15 +77,19 @@ srt_to_text = subs_to_text
 
 def convert_all() -> int:
     subs = sorted(list(RAW_DIR.glob("*.vtt")) + list(RAW_DIR.glob("*.srt")))
-    count = 0
+    # 1本の動画に en / en-US / en-orig など複数の字幕があるときは、一番長いものを使う
+    best: dict[str, str] = {}
     for sub in subs:
-        # 動画ID.en.vtt → 動画ID.txt
-        txt = RAW_DIR / (sub.name.split(".")[0] + ".txt")
+        vid = sub.name.split(".")[0]  # 動画ID.en.vtt → 動画ID
         text = subs_to_text(sub)
-        if text:
-            txt.write_text(text, encoding="utf-8")
-            count += 1
-            print(f"converted: {txt.name} ({len(text)} 文字)")
+        if len(text) > len(best.get(vid, "")):
+            best[vid] = text
+    count = 0
+    for vid, text in best.items():
+        txt = RAW_DIR / f"{vid}.txt"
+        txt.write_text(text, encoding="utf-8")
+        count += 1
+        print(f"converted: {txt.name} ({len(text)} 文字)")
     if not subs:
         print("字幕ファイル(.vtt / .srt)が1つもダウンロードされていません。"
               "字幕のない動画(音楽だけの映像など)ばかりだった可能性があります。"
