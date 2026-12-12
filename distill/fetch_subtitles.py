@@ -28,7 +28,7 @@ def fetch(url: str, limit: int | None = None, lang: str = "en") -> None:
         "--write-auto-subs",
         "--write-subs",
         "--sub-langs", lang,
-        "--convert-subs", "srt",
+        # 変換(--convert-subs)は ffmpeg が必要なので使わず、.vtt のまま保存して自前でテキスト化する
         "-o", str(RAW_DIR / "%(id)s.%(ext)s"),
     ]
     if limit:
@@ -37,31 +37,51 @@ def fetch(url: str, limit: int | None = None, lang: str = "en") -> None:
     # --ignore-errors 時は一部失敗でも非0で終わるので、取れた分の変換に進む
     result = subprocess.run(cmd)
     if result.returncode != 0:
-        print("一部の動画で字幕を取得できませんでした(取得できた分は続けて処理します)。"
-              "「Sign in to confirm you're not a bot」が出る場合、クラウド環境のIPが"
-              "YouTubeに弾かれています。手元のMacで実行してください。", file=sys.stderr)
+        print("一部の動画で字幕を取得できませんでした(取得できた分は続けて処理します)。\n"
+              "  - 「Sign in to confirm you're not a bot」→ YouTube にボット扱いされています。"
+              "時間をおくか、--cookies-from-browser chrome などを付けて yt-dlp を直接実行してください\n"
+              "  - 「There are no subtitles」→ その動画には英語字幕がありません(スキップでOK)",
+              file=sys.stderr)
 
 
-def srt_to_text(srt_path: Path) -> str:
-    """SRT からタイムスタンプ・番号・重複行を除去してプレーンテキスト化する。"""
+_VTT_HEADERS = ("WEBVTT", "Kind:", "Language:", "NOTE", "STYLE", "REGION")
+
+
+def subs_to_text(path: Path) -> str:
+    """SRT / VTT からタイムスタンプ・番号・タグ・重複行を除去してプレーンテキスト化する。"""
     lines: list[str] = []
-    prev = ""
-    for line in srt_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+    seen_recent: list[str] = []
+    for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
         line = line.strip()
-        if not line or line.isdigit() or "-->" in line:
+        if not line or line.isdigit() or "-->" in line or line.startswith(_VTT_HEADERS):
             continue
-        line = re.sub(r"<[^>]+>", "", line)  # 自動字幕のタグ除去
-        if line and line != prev:
+        line = re.sub(r"<[^>]+>", "", line)  # 自動字幕の単語タイミング・色タグを除去
+        line = re.sub(r"\s+", " ", line).strip()
+        # YouTube の自動字幕は直前の行を繰り返しながら流れるので、直近の行と同じなら捨てる
+        if line and line not in seen_recent:
             lines.append(line)
-            prev = line
+            seen_recent = (seen_recent + [line])[-3:]
     return "\n".join(lines)
 
 
-def convert_all() -> None:
-    for srt in sorted(RAW_DIR.glob("*.srt")):
-        txt = srt.with_suffix(".txt")
-        txt.write_text(srt_to_text(srt), encoding="utf-8")
-        print(f"converted: {txt.name}")
+# 旧名(互換のため残す)
+srt_to_text = subs_to_text
+
+
+def convert_all() -> int:
+    subs = sorted(list(RAW_DIR.glob("*.vtt")) + list(RAW_DIR.glob("*.srt")))
+    count = 0
+    for sub in subs:
+        # 動画ID.en.vtt → 動画ID.txt
+        txt = RAW_DIR / (sub.name.split(".")[0] + ".txt")
+        text = subs_to_text(sub)
+        if text:
+            txt.write_text(text, encoding="utf-8")
+            count += 1
+            print(f"converted: {txt.name} ({len(text)} 文字)")
+    if not subs:
+        print("字幕ファイル(.vtt / .srt)が1つもダウンロードされていません。", file=sys.stderr)
+    return count
 
 
 def main() -> int:

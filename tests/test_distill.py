@@ -67,3 +67,27 @@ def test_extract_schema_matches_vocab_entry():
     assert set(props) == {"expression", "feel_axes", "board_traits", "source"}
     axes = props["feel_axes"]["properties"]
     assert set(axes) == {"glide", "flow", "hold", "loose", "response", "stillness"}
+
+
+def test_subs_to_text_handles_youtube_vtt(tmp_path):
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location(
+        "fetch_subtitles", Path(__file__).resolve().parents[1] / "distill" / "fetch_subtitles.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    vtt = tmp_path / "abc.en.vtt"
+    vtt.write_text(
+        "WEBVTT\nKind: captions\nLanguage: en\n\n"
+        "00:00:00.000 --> 00:00:02.000 align:start position:0%\n"
+        "this<00:00:00.500><c> board</c><00:00:01.000><c> glides</c>\n\n"
+        "00:00:02.000 --> 00:00:04.000 align:start position:0%\n"
+        "this board glides\nthrough flat sections\n",
+        encoding="utf-8",
+    )
+    mod.RAW_DIR = tmp_path
+    assert mod.convert_all() == 1
+    assert (tmp_path / "abc.txt").read_text(encoding="utf-8") == "this board glides\nthrough flat sections"
