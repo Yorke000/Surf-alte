@@ -1,0 +1,41 @@
+{
+  "_note": "surf-feel-learn が feedback.jsonl から自動生成",
+  "cases": [
+    {
+      "id": "fb001",
+      "split": "feedback",
+      "text": "パスで人混みの中ショルダーから波をとれて１分間以上のロングライドができた板はそんなに動かさずハイラインをキープしながら浮遊感を味わえた時",
+      "accept": [
+        "midlength"
+      ],
+      "skill": "intermediate",
+      "weight": 58.0,
+      "freq": "weekly",
+      "wave": "肩くらいのビーチブレイクでグチャグチャ"
+    },
+    {
+      "id": "fb002",
+      "split": "feedback",
+      "text": "頭サイズ位の割と面のある波でピークからグーフィー方向に乗ってターンを繰り返しながら最終的にカットバックをして戻ったところでダンパーに飲まれて終わった。西野浜って言うポイントでの波映像には残ってないけど最高に気持ちよかった。ボードはワン+ 2-6の重めのミッドレングス。",
+      "accept": [
+        "midlength"
+      ],
+      "skill": "intermediate",
+      "weight": 58.0,
+      "freq": "weekly",
+      "wave": "肩くらいのビーチブレイクでグチャグチャ"
+    },
+    {
+      "id": "fb003",
+      "split": "feedback",
+      "text": "腰セットでショルダーがあり、遅く割れる波でカットバックを重ねながらリップを三発当てた時",
+      "accept": [
+        "performance"
+      ],
+      "skill": "intermediate",
+      "weight": 58.0,
+      "freq": "weekly",
+      "wave": "膝なみ面がある"
+    }
+  ]
+}
