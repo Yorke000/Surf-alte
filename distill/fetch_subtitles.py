@@ -20,7 +20,7 @@ RAW_DIR = Path(__file__).resolve().parent / "raw"
 
 
 def fetch(
-    url: str, limit: int | None = None, lang: str = "en", cookies_from_browser: str | None = None
+    url: str, limit: int | None = None, lang: str = "en.*", cookies_from_browser: str | None = None
 ) -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     cmd = [
@@ -87,7 +87,9 @@ def convert_all() -> int:
             count += 1
             print(f"converted: {txt.name} ({len(text)} 文字)")
     if not subs:
-        print("字幕ファイル(.vtt / .srt)が1つもダウンロードされていません。", file=sys.stderr)
+        print("字幕ファイル(.vtt / .srt)が1つもダウンロードされていません。"
+              "字幕のない動画(音楽だけの映像など)ばかりだった可能性があります。"
+              "--limit を増やしてください。", file=sys.stderr)
     return count
 
 
@@ -96,7 +98,8 @@ def main() -> int:
     parser.add_argument("url", nargs="?", help="動画またはチャンネル/プレイリストのURL")
     parser.add_argument("--channel", help="チャンネルURL(url の代わりに)")
     parser.add_argument("--limit", type=int, help="取得する動画数の上限")
-    parser.add_argument("--lang", default="en", help="字幕言語 (default: en)")
+    parser.add_argument("--lang", default="en.*",
+                        help="字幕言語(yt-dlp の指定。default: en.* = en / en-US / en-GB などすべて)")
     parser.add_argument("--cookies-from-browser", metavar="BROWSER",
                         help="chrome / safari / firefox など。YouTube に弾かれるときに使う")
     parser.add_argument("--convert-only", action="store_true", help="既存 .srt のテキスト化のみ行う")
