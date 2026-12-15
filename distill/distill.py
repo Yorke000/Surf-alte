@@ -113,15 +113,20 @@ def iter_chunks() -> list[tuple[str, str]]:
     return out
 
 
+def approx_tokens(text: str) -> int:
+    """英語はおおむね 4 文字 ≈ 1 トークン、日本語は 1 文字 ≈ 1 トークンとして概算する。"""
+    ascii_chars = sum(1 for ch in text if ord(ch) < 128)
+    return ascii_chars // 4 + (len(text) - ascii_chars)
+
+
 def estimate() -> None:
     """API を呼ばずにチャンク数・トークン量・コストの概算を表示する。"""
     chunks = iter_chunks()
     if not chunks:
         print("distill/raw/ に .txt がありません。先に fetch_subtitles.py を実行してください。")
         sys.exit(1)
-    # 英語テキストはおおむね 4 文字 ≈ 1 トークン
     system_tokens = len(EXTRACT_SYSTEM) // 3  # 日本語プロンプトは文字あたり重め
-    in_tokens = sum(len(c) // 4 + system_tokens for _, c in chunks)
+    in_tokens = sum(approx_tokens(c) + system_tokens for _, c in chunks)
     out_tokens = int(len(chunks) * 800 * THINKING_OVERHEAD)  # 抽出JSON + 思考の目安
 
     files = len(set(cid.rsplit("-", 1)[0] for cid, _ in chunks))

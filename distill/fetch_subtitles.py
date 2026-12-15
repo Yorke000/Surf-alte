@@ -6,6 +6,7 @@ raw/ は .gitignore 済み — 元ソースは蒸留後に破棄する設計。
 使い方:
     python distill/fetch_subtitles.py "https://www.youtube.com/watch?v=..."
     python distill/fetch_subtitles.py --channel "https://www.youtube.com/@needessentials./videos" --limit 20
+    python distill/fetch_subtitles.py --sources distill/sources.txt   # リストの検索ワード・URLを全部
 """
 
 from __future__ import annotations
@@ -16,7 +17,33 @@ import subprocess
 import sys
 from pathlib import Path
 
-RAW_DIR = Path(__file__).resolve().parent / "raw"
+DISTILL_DIR = Path(__file__).resolve().parent
+RAW_DIR = DISTILL_DIR / "raw"
+# 取得済みの動画ID(yt-dlp の download archive)。同じ動画を二度蒸留しないためにコミットしておく
+ARCHIVE_PATH = DISTILL_DIR / "archive.txt"
+# 短すぎる動画(Shorts)と長すぎる動画(配信・Vlog)はフィールの密度が低いので除く
+DURATION_FILTER = "duration >= 120 & duration <= 2400"
+
+
+def parse_sources(path: Path) -> list[tuple[str, int, str]]:
+    """sources.txt を (言語, 本数, URLまたは検索ワード) のリストにする。"""
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [p.strip() for p in line.split("|")]
+        if len(parts) != 3 or not parts[1].isdigit():
+            raise ValueError(f"sources の書式が不正です: {line}")
+        out.append((parts[0], int(parts[1]), parts[2]))
+    return out
+
+
+def to_target(query_or_url: str, limit: int) -> str:
+    """URL はそのまま、検索ワードは yt-dlp の ytsearchN: 形式にする。"""
+    if query_or_url.startswith(("http://", "https://")):
+        return query_or_url
+    return f"ytsearch{limit}:{query_or_url}"
 
 
 def fetch(
@@ -32,6 +59,9 @@ def fetch(
         "--sub-langs", lang,
         # 変換(--convert-subs)は ffmpeg が必要なので使わず、.vtt のまま保存して自前でテキスト化する
         "-o", str(RAW_DIR / "%(id)s.%(ext)s"),
+        "--download-archive", str(ARCHIVE_PATH),
+        "--force-write-archive",  # --skip-download でも取得済みとして記録する
+        "--match-filters", DURATION_FILTER,
     ]
     if limit:
         cmd += ["--playlist-end", str(limit)]
@@ -47,7 +77,7 @@ def fetch(
               "このスクリプトに --cookies-from-browser chrome などを付けて再実行してください\n"
               "  - 「The page needs to be reloaded」→ yt-dlp が古い可能性。"
               "pip install -U \"yt-dlp[default]\" で更新してください\n"
-              "  - 「There are no subtitles」→ その動画には英語字幕がありません(スキップでOK)",
+              "  - 「There are no subtitles」→ その動画には指定の言語の字幕がありません(スキップでOK)",
               file=sys.stderr)
 
 
@@ -101,6 +131,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="YouTube字幕を収集してテキスト化する")
     parser.add_argument("url", nargs="?", help="動画またはチャンネル/プレイリストのURL")
     parser.add_argument("--channel", help="チャンネルURL(url の代わりに)")
+    parser.add_argument("--sources", type=Path, help="収集元リスト(例: distill/sources.txt)")
     parser.add_argument("--limit", type=int, help="取得する動画数の上限")
     parser.add_argument("--lang", default="en.*",
                         help="字幕言語(yt-dlp の指定。default: en.* = en / en-US / en-GB などすべて)")
@@ -109,10 +140,16 @@ def main() -> int:
     parser.add_argument("--convert-only", action="store_true", help="既存 .srt のテキスト化のみ行う")
     args = parser.parse_args()
 
-    if not args.convert_only:
+    if args.sources and not args.convert_only:
+        sources = parse_sources(args.sources)
+        for i, (lang, limit, q) in enumerate(sources, 1):
+            print(f"\n━━━ [{i}/{len(sources)}] {q}({lang}, {limit}本) ━━━")
+            fetch(to_target(q, limit), limit=limit, lang=lang,
+                  cookies_from_browser=args.cookies_from_browser)
+    elif not args.convert_only:
         target = args.channel or args.url
         if not target:
-            parser.error("URL か --channel を指定してください")
+            parser.error("URL か --channel か --sources を指定してください")
         fetch(target, limit=args.limit, lang=args.lang,
               cookies_from_browser=args.cookies_from_browser)
     convert_all()

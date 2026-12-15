@@ -1,0 +1,23 @@
+# 蒸留の収集元リスト(fetch_subtitles.py --sources distill/sources.txt で全部取りにいく)
+#
+# 書式: 字幕の言語 | 取得する本数 | URL または 検索ワード
+#   - 検索ワードは YouTube 検索の上位から取る(チャンネル名を知らなくても集められる)
+#   - 一度取った動画は distill/archive.txt に記録され、次回からは飛ばす
+#   - フィールを語る密度が高いもの(ボードのインプレ、フィンの違い、シェイパーの話)を優先
+#   - 行頭に # を付ければその行は使わない。良いチャンネルを見つけたら URL を足していく
+
+# --- 日本語: アプリの入力と同じ言葉づかいのフィール語彙が取れる ---
+ja | 8 | サーフボード インプレ
+ja | 8 | ミッドレングス インプレ
+ja | 6 | ツインフィン インプレ
+ja | 6 | フィン 違い サーフィン
+ja | 6 | シングルフィン ログ 乗り方
+ja | 6 | シェイパー サーフボード こだわり
+
+# --- 英語: レビューと解説の量が多い ---
+en.* | 8 | midlength surfboard review
+en.* | 8 | twin fin vs thruster
+en.* | 6 | surfboard fin setup explained
+en.* | 6 | single fin log trim nose ride feel
+en.* | 6 | fish surfboard review
+en.* | 6 | shaper explains rocker outline rails

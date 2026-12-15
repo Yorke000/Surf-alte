@@ -118,3 +118,25 @@ def test_extract_schema_board_ids_match_catalog():
     from surf_feel.dictionary import load_boards
 
     assert set(BOARD_IDS) == set(load_boards())
+
+
+fetch = _load("fetch_subtitles")
+
+
+def test_sources_file_parses():
+    sources = fetch.parse_sources(REPO / "distill" / "sources.txt")
+    assert sources
+    assert any(lang == "ja" for lang, _, _ in sources)
+    for lang, limit, q in sources:
+        assert lang and limit > 0 and q
+
+
+def test_to_target():
+    assert fetch.to_target("twin fin vs thruster", 5) == "ytsearch5:twin fin vs thruster"
+    url = "https://www.youtube.com/@x/videos"
+    assert fetch.to_target(url, 5) == url
+
+
+def test_approx_tokens_japanese_is_heavier():
+    assert distill.approx_tokens("a" * 400) == 100
+    assert distill.approx_tokens("あ" * 400) == 400

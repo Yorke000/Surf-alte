@@ -115,7 +115,10 @@ surf-feel-learn             # 学習して、精度が落ちなければ採用
 pip install yt-dlp
 export ANTHROPIC_API_KEY=sk-ant-...
 
-# 1. 字幕収集(例: Needessentials — Phase 1 の単一ソース検証)
+# 1. 字幕収集
+#    収集元リスト(日本語・英語の検索ワードとURL)をまとめて取る。取得済みの動画は archive.txt で飛ばす
+python distill/fetch_subtitles.py --sources distill/sources.txt
+#    単一チャンネルだけ取る例(Phase 1 で使った Needessentials)
 python distill/fetch_subtitles.py --channel "https://www.youtube.com/@needessentials./videos" --limit 20
 
 # 2. 投入前にチャンク数と概算コストを確認(API不要)
@@ -128,6 +131,10 @@ python distill/distill.py collect --purge-raw   # 直前のバッチを回収→
 # 3b. または少量なら逐次実行(通常価格、結果が即時)
 python distill/distill.py run --sync --purge-raw
 ```
+
+収集元は `distill/sources.txt` に「字幕の言語 | 本数 | URL または検索ワード」で1行ずつ書く。
+日本語の動画からは、アプリの入力と同じ言葉づかいの語彙が取れる。取得済みの動画IDは
+`distill/archive.txt`(IDのみ、内容は含まない)に記録され、同じ動画を二度蒸留しない。
 
 目安コスト: 動画20本(≈30チャンク)で Opus 5.5 バッチなら $0.5〜1 程度(思考込み)、Sonnet 5.5 なら半額。`SURF_FEEL_MODEL=claude-sonnet-5-5` で抽出モデルを切り替えられる。
 
