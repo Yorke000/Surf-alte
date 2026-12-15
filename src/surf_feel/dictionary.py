@@ -39,6 +39,8 @@ class Board:
         self.skill_fit: dict[str, float] = raw.get("skill_fit", {})
         # short / mid / long
         self.length_class: str = raw.get("length_class", "")
+        # フィンの代替セッティング(「一捻り」提案で使う)
+        self.fin_options: list[dict] = raw.get("fin_options", [])
 
 
 def load_boards(

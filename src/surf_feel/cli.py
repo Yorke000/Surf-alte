@@ -6,6 +6,7 @@
 
     surf-feel            # 対話モード
     surf-feel --offline  # APIキーなしで動かす(簡易翻訳+テンプレート生成)
+    surf-feel --board midlength --fin 2+1   # いまの板とフィンを伝えると「一捻り」が具体的になる
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from .match import rank_boards
 from .models import Proposal, RiderProfile
 from .propose import build_proposal
 from .translate import translate
+from .twist import FIN_LABELS
 
 
 def _bar(value: float, width: int = 20) -> str:
@@ -56,6 +58,17 @@ def render(proposal: Proposal, boards) -> str:
     lines.append("━━━ 使い分け ━━━")
     lines.append(proposal.usage_note)
     lines.append("")
+    t = proposal.twist
+    if t:
+        lines.append("━━━ 一捻り ━━━")
+        lines.append(t.headline)
+        for idea in t.fin_ideas:
+            lean = f"(→ {'・'.join(idea.leans)})" if idea.leans else ""
+            lines.append(f"  フィン: {idea.setup} {lean}")
+            lines.append(f"    {idea.note}")
+        if t.next_board:
+            lines.append(f"  次の一本: {t.next_board.note}")
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -93,6 +106,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--freq", choices=["weekly", "monthly", "rarely"], default="weekly", help="入水頻度"
     )
+    parser.add_argument("--board", choices=sorted(load_boards()), help="いま乗っている板の種類(任意)")
+    parser.add_argument("--fin", choices=sorted(FIN_LABELS), help="いまのフィンセッティング(任意)")
     parser.add_argument(
         "--offline", action="store_true",
         help="Claude API を使わずに動かす(簡易翻訳+テンプレート生成)",
@@ -119,7 +134,8 @@ def main(argv: list[str] | None = None) -> int:
     feel = translate(text, offline=offline, vocab=vocab)
     ranked = rank_boards(feel, boards, vocab, profile=profile, text=text)
     proposal = build_proposal(
-        text, feel, ranked, boards, profile, offline=offline
+        text, feel, ranked, boards, profile, offline=offline,
+        current_board=args.board, current_fin=args.fin,
     )
     print(render(proposal, boards))
     return 0

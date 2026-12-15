@@ -98,3 +98,27 @@ def test_feedback_rejects_bad_verdict(server_url):
         "text": "x", "primary": "log", "secondary": "glider", "verdict": "meh",
     })
     assert status == 400
+
+
+def test_meta_endpoint(server_url):
+    with urllib.request.urlopen(f"{server_url}/api/meta") as res:
+        data = json.loads(res.read())
+    assert any(b["id"] == "midlength" for b in data["boards"])
+    assert any(f["id"] == "2+1" for f in data["fins"])
+
+
+def test_propose_with_current_board_returns_twist(server_url):
+    status, data = _post(f"{server_url}/api/propose", {
+        "text": "肩くらいの波でハイラインをキープしながら浮遊感を味わえた",
+        "current_board": "midlength",
+        "current_fin": "2+1",
+    })
+    assert status == 200
+    t = data["twist"]
+    assert t["base"]["id"] == "midlength"
+    assert t["fin_ideas"]
+
+
+def test_propose_rejects_unknown_fin(server_url):
+    status, data = _post(f"{server_url}/api/propose", {"text": "気持ちよかった", "current_fin": "x"})
+    assert status == 400

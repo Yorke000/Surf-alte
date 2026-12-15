@@ -41,7 +41,39 @@
       "skill_fit": {
         "beginner": 0.9
       },
-      "length_class": "short"
+      "length_class": "short",
+      "fin_options": [
+        {
+          "key": "twin_stab",
+          "setup": "キール+小さなスタビ(トレーラー)",
+          "shift": {
+            "hold": 0.15,
+            "loose": -0.1,
+            "response": 0.05
+          },
+          "note": "テールが抜けすぎる日に。キールのスピードはそのままに、トップでの抜けをひと呼吸遅らせて掴みやすくする"
+        },
+        {
+          "key": "quad",
+          "setup": "クアッド",
+          "shift": {
+            "hold": 0.1,
+            "glide": 0.1,
+            "loose": -0.05
+          },
+          "note": "幅広のテールのまま、前へ押し出すドライブが増える。厚い波でもスピードが落ちにくい"
+        },
+        {
+          "key": "twin",
+          "setup": "アップライトツイン(キールより小さめ)",
+          "shift": {
+            "response": 0.1,
+            "loose": 0.05,
+            "glide": -0.05
+          },
+          "note": "根元の短いフィンで切り返しがクイックになる。ポケットで細かく刻みたい人向け"
+        }
+      ]
     },
     {
       "id": "twin",
@@ -84,7 +116,40 @@
       "skill_fit": {
         "beginner": 0.8
       },
-      "length_class": "short"
+      "length_class": "short",
+      "fin_options": [
+        {
+          "key": "keel",
+          "setup": "ツインキール",
+          "shift": {
+            "glide": 0.1,
+            "loose": 0.05,
+            "response": -0.05,
+            "hold": -0.05
+          },
+          "note": "長い根元でスピードの伸びが出る。リップを狙うより、ラインの速さそのものを楽しむ方向"
+        },
+        {
+          "key": "thruster",
+          "setup": "トライ(スラスター)",
+          "shift": {
+            "hold": 0.15,
+            "response": 0.1,
+            "loose": -0.15
+          },
+          "note": "センターが軸になり、リップに当てる角度を深く取れる。ショートボードの感覚に寄せる"
+        },
+        {
+          "key": "quad",
+          "setup": "クアッド",
+          "shift": {
+            "glide": 0.1,
+            "hold": 0.1,
+            "loose": -0.05
+          },
+          "note": "前の2枚でドライブ、後ろの2枚で粘る。速い波のフェイスを長く走りたい日に"
+        }
+      ]
     },
     {
       "id": "midlength",
@@ -125,7 +190,61 @@
         "hollow": 0.3
       },
       "skill_fit": {},
-      "length_class": "mid"
+      "length_class": "mid",
+      "fin_options": [
+        {
+          "key": "single",
+          "setup": "シングル(センターを大きめに、サイドは外す)",
+          "shift": {
+            "glide": 0.1,
+            "stillness": 0.15,
+            "response": -0.1,
+            "loose": -0.05
+          },
+          "note": "ターンは一拍遅くなる代わりに、ハイラインで漂う浮遊感が深くなる。トリムで走る時間を伸ばしたい日に"
+        },
+        {
+          "key": "2+1",
+          "setup": "2+1(センター+サイドバイト)",
+          "shift": {
+            "hold": 0.1,
+            "response": 0.05
+          },
+          "note": "サイドバイトでレールが入り、ターンを重ねても抜けにくくなる"
+        },
+        {
+          "key": "twin_stab",
+          "setup": "ツイン+スタビ",
+          "shift": {
+            "loose": 0.15,
+            "flow": 0.1,
+            "hold": -0.1,
+            "stillness": -0.1
+          },
+          "note": "ミッドの長さのままテールが軽くなり、ショルダーでの切り返しやカットバックが小気味よくなる"
+        },
+        {
+          "key": "thruster",
+          "setup": "トライ(スラスター)",
+          "shift": {
+            "hold": 0.15,
+            "response": 0.1,
+            "stillness": -0.05
+          },
+          "note": "面のある頭サイズで、レールを入れてターンを重ねたい日に。カットバックの戻りで粘ってくれる"
+        },
+        {
+          "key": "bonzer",
+          "setup": "ボンザー(センター+ランナーフィン)",
+          "shift": {
+            "glide": 0.1,
+            "hold": 0.1,
+            "flow": 0.05,
+            "stillness": -0.05
+          },
+          "note": "サイドのランナーがボトムの水を整えて、グチャついた波でもスピードが途切れにくい"
+        }
+      ]
     },
     {
       "id": "performance",
@@ -169,7 +288,39 @@
         "beginner": 0.45,
         "intermediate": 0.95
       },
-      "length_class": "short"
+      "length_class": "short",
+      "fin_options": [
+        {
+          "key": "quad",
+          "setup": "クアッド",
+          "shift": {
+            "glide": 0.1,
+            "hold": 0.05,
+            "response": -0.05
+          },
+          "note": "フェイスを前へ走るスピードが増え、リップへ向かう助走が長く取れる。速い波・掘れた波向き"
+        },
+        {
+          "key": "twin_stab",
+          "setup": "ツイン+スタビ",
+          "shift": {
+            "loose": 0.15,
+            "flow": 0.1,
+            "hold": -0.1
+          },
+          "note": "いつものショートが急に軽くなる。カットバックを重ねるときに、テールを振るのが楽しくなる"
+        },
+        {
+          "key": "thruster_small",
+          "setup": "スラスター(リアを1サイズ小さく)",
+          "shift": {
+            "loose": 0.1,
+            "response": 0.05,
+            "hold": -0.05
+          },
+          "note": "板はそのままで、トップでのテールの抜けが早くなる。腰〜胸のゆるい波でリップを当てやすい"
+        }
+      ]
     },
     {
       "id": "glider",
@@ -210,7 +361,29 @@
         "hollow": 0.1
       },
       "skill_fit": {},
-      "length_class": "long"
+      "length_class": "long",
+      "fin_options": [
+        {
+          "key": "2+1",
+          "setup": "2+1(サイドバイトを足す)",
+          "shift": {
+            "hold": 0.1,
+            "response": 0.05,
+            "stillness": -0.05
+          },
+          "note": "横への粘りが出て、長い板でもセクションに合わせて少し動けるようになる"
+        },
+        {
+          "key": "single_pos",
+          "setup": "シングルをボックスの前寄りに差す",
+          "shift": {
+            "loose": 0.1,
+            "response": 0.05,
+            "hold": -0.05
+          },
+          "note": "同じフィンでも前に差すとピボットが軽くなる。買い足さずにできる一番手軽な変化"
+        }
+      ]
     },
     {
       "id": "log",
@@ -251,7 +424,29 @@
         "hollow": 0.1
       },
       "skill_fit": {},
-      "length_class": "long"
+      "length_class": "long",
+      "fin_options": [
+        {
+          "key": "2+1",
+          "setup": "2+1(サイドバイトを足す)",
+          "shift": {
+            "hold": 0.1,
+            "response": 0.1,
+            "stillness": -0.1
+          },
+          "note": "レールが入り、ノーズに乗っていない時間もターンで遊べるようになる"
+        },
+        {
+          "key": "single_pos",
+          "setup": "シングルをボックスの前寄りに差す",
+          "shift": {
+            "loose": 0.1,
+            "response": 0.05,
+            "hold": -0.05
+          },
+          "note": "ピボットターンが軽くなる。後ろ寄りに戻せばノーズでの安定が戻るので、波に合わせて動かせる"
+        }
+      ]
     },
     {
       "id": "egg",
@@ -292,7 +487,39 @@
         "hollow": 0.3
       },
       "skill_fit": {},
-      "length_class": "mid"
+      "length_class": "mid",
+      "fin_options": [
+        {
+          "key": "single",
+          "setup": "シングル",
+          "shift": {
+            "glide": 0.1,
+            "stillness": 0.15,
+            "loose": -0.05,
+            "response": -0.05
+          },
+          "note": "丸いアウトラインとシングルで、大きく弧を描くターンとトリムの静けさが際立つ"
+        },
+        {
+          "key": "twin_stab",
+          "setup": "ツイン+スタビ",
+          "shift": {
+            "loose": 0.15,
+            "flow": 0.05,
+            "hold": -0.1
+          },
+          "note": "テールが軽くなり、小さめの波でも板を振って遊べる"
+        },
+        {
+          "key": "thruster",
+          "setup": "トライ(スラスター)",
+          "shift": {
+            "hold": 0.1,
+            "response": 0.1
+          },
+          "note": "少しサイズのある日に。ボトムからの切り返しで板が暴れにくい"
+        }
+      ]
     },
     {
       "id": "groveler",
@@ -335,7 +562,29 @@
       "skill_fit": {
         "beginner": 0.75
       },
-      "length_class": "short"
+      "length_class": "short",
+      "fin_options": [
+        {
+          "key": "twin_stab",
+          "setup": "ツイン+スタビ",
+          "shift": {
+            "loose": 0.1,
+            "flow": 0.1,
+            "hold": -0.05
+          },
+          "note": "テールが軽く回り、スネ〜腰の波でもスピードを殺さずに遊べる"
+        },
+        {
+          "key": "keel",
+          "setup": "ツインキール",
+          "shift": {
+            "glide": 0.1,
+            "loose": 0.05,
+            "hold": -0.05
+          },
+          "note": "非力な波でのスピードの出だしが速い。フィッシュ寄りの走り"
+        }
+      ]
     },
     {
       "id": "stepup",
@@ -379,7 +628,28 @@
         "beginner": 0.15,
         "intermediate": 0.75
       },
-      "length_class": "short"
+      "length_class": "short",
+      "fin_options": [
+        {
+          "key": "thruster_big",
+          "setup": "スラスター(フィンを1サイズ大きく)",
+          "shift": {
+            "hold": 0.1,
+            "loose": -0.05
+          },
+          "note": "大きい波のボトムターンでテールが抜けにくくなる。サイズが上がる日の保険"
+        },
+        {
+          "key": "quad",
+          "setup": "クアッド",
+          "shift": {
+            "glide": 0.1,
+            "hold": 0.05,
+            "response": -0.05
+          },
+          "note": "チューブやフェイスの長い波で前へのスピードが出る"
+        }
+      ]
     },
     {
       "id": "singlepin",
@@ -422,7 +692,29 @@
       "skill_fit": {
         "beginner": 0.55
       },
-      "length_class": "mid"
+      "length_class": "mid",
+      "fin_options": [
+        {
+          "key": "single_pos",
+          "setup": "シングルをボックスの前寄りに差す",
+          "shift": {
+            "loose": 0.1,
+            "response": 0.05,
+            "hold": -0.05
+          },
+          "note": "ピンテールの粘りはそのままに、ターンの入りが軽くなる"
+        },
+        {
+          "key": "2+1",
+          "setup": "2+1(サイドプラグがある板なら)",
+          "shift": {
+            "hold": 0.05,
+            "response": 0.1,
+            "stillness": -0.05
+          },
+          "note": "サイドバイトで細かいラインの修正が効くようになる"
+        }
+      ]
     },
     {
       "id": "hplongboard",
@@ -463,8 +755,40 @@
         "hollow": 0.2
       },
       "skill_fit": {},
-      "length_class": "long"
+      "length_class": "long",
+      "fin_options": [
+        {
+          "key": "single",
+          "setup": "シングル(サイドを外す)",
+          "shift": {
+            "glide": 0.05,
+            "stillness": 0.15,
+            "response": -0.1
+          },
+          "note": "ノーズに乗っている時間が伸び、ログ寄りの落ち着いた乗り味になる"
+        },
+        {
+          "key": "thruster",
+          "setup": "トライ(スラスター)",
+          "shift": {
+            "hold": 0.1,
+            "response": 0.1,
+            "stillness": -0.1
+          },
+          "note": "ロングでもレールを入れてリップ方向へ行ける。動かす日のセッティング"
+        },
+        {
+          "key": "single_pos",
+          "setup": "センターをボックスの前寄りに差す",
+          "shift": {
+            "loose": 0.1,
+            "response": 0.05,
+            "hold": -0.05
+          },
+          "note": "ピボットが軽くなる。買い足さずにできる一番手軽な変化"
+        }
+      ]
     }
   ],
-  "_note": "feel=ボード自体のフィールプロファイル / wave_fit=波質ごとの適性(0〜1) / skill_fit=スキル別の補正係数(省略時1.0) / length_class=short・mid・long(自由記述で板の長さに触れたときのガードレール)"
+  "_note": "feel=ボード自体のフィールプロファイル / wave_fit=波質ごとの適性(0〜1) / skill_fit=スキル別の補正係数(省略時1.0) / length_class=short・mid・long(自由記述で板の長さに触れたときのガードレール) / fin_options=フィンの代替セッティング(shift=フィール軸がどちらに動くか。「一捻り」提案で使う)"
 }

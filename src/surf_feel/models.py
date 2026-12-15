@@ -79,6 +79,27 @@ class DimensionRange(BaseModel):
     thickness_range: str
 
 
+class FinIdea(BaseModel):
+    setup: str
+    note: str
+    leans: list[str] = Field(default_factory=list, description="寄せられるフィール軸(表示用ラベル)")
+
+
+class NextBoard(BaseModel):
+    board_id: str
+    note: str
+
+
+class Twist(BaseModel):
+    """一捻り: 提案がいまの板と同じだったときの次の一手。"""
+
+    base_board_id: str = Field(description="フィンの提案の対象にした板")
+    base_is_current: bool = Field(description="いま乗っている板に対する提案か")
+    headline: str
+    fin_ideas: list[FinIdea] = Field(default_factory=list)
+    next_board: NextBoard | None = None
+
+
 class Proposal(BaseModel):
     """最終出力。フィールの言語化 + ボード提案。"""
 
@@ -91,3 +112,4 @@ class Proposal(BaseModel):
     secondary_board_id: str
     secondary_reason: str
     usage_note: str = Field(default="", description="第2候補との使い分け")
+    twist: Twist | None = Field(default=None, description="一捻り(フィンの変更・次の一本)")

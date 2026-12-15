@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 from .axes import AXIS_INFO, AXIS_KEYS
 from .dictionary import Board
 from .models import BoardMatch, FeelVector, Proposal, RiderProfile
+from .twist import suggest_twist
 from .volume import recommend_dimensions
 
 DEFAULT_MODEL = os.environ.get("SURF_FEEL_MODEL", "claude-opus-5-5")
@@ -144,6 +145,8 @@ def build_proposal(
     profile: RiderProfile,
     offline: bool = False,
     model: str = DEFAULT_MODEL,
+    current_board: str | None = None,
+    current_fin: str | None = None,
 ) -> Proposal:
     primary, secondary = ranked[0], ranked[1]
     if offline:
@@ -163,4 +166,6 @@ def build_proposal(
         secondary_board_id=secondary.board_id,
         secondary_reason=narrative.secondary_reason,
         usage_note=narrative.usage_note,
+        twist=suggest_twist(feel, ranked, boards, text=user_text,
+                            current_board=current_board, current_fin=current_fin),
     )

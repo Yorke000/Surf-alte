@@ -24,11 +24,20 @@ from .match import rank_boards
 from .models import RiderProfile
 from .propose import build_proposal
 from .translate import translate
+from .twist import FIN_LABELS
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 FEEDBACK_PATH = DATA_DIR / "feedback" / "feedback.jsonl"
 
 VERDICTS = {"good", "partial", "bad"}
+
+
+def meta() -> dict:
+    """フォームの選択肢(板の種類・フィン)。"""
+    return {
+        "boards": [{"id": b.id, "name": b.name} for b in load_boards().values()],
+        "fins": [{"id": k, "name": v} for k, v in FIN_LABELS.items()],
+    }
 
 
 def run_pipeline(payload: dict, offline: bool) -> dict:
@@ -48,7 +57,14 @@ def run_pipeline(payload: dict, offline: bool) -> dict:
     vocab = load_vocab()
     feel = translate(text, offline=offline, vocab=vocab)
     ranked = rank_boards(feel, boards, vocab, profile=profile, text=text)
-    proposal = build_proposal(text, feel, ranked, boards, profile, offline=offline)
+    current_board = payload.get("current_board") or None
+    if current_board and current_board not in boards:
+        raise ValueError(f"未知のボードID: {current_board}")
+    current_fin = payload.get("current_fin") or None
+    if current_fin and current_fin not in FIN_LABELS:
+        raise ValueError(f"未知のフィン: {current_fin}")
+    proposal = build_proposal(text, feel, ranked, boards, profile, offline=offline,
+                              current_board=current_board, current_fin=current_fin)
 
     primary = boards[proposal.primary_board_id]
     secondary = boards[proposal.secondary_board_id]
@@ -77,7 +93,25 @@ def run_pipeline(payload: dict, offline: bool) -> dict:
             "reason": proposal.secondary_reason,
         },
         "usage_note": proposal.usage_note,
+        "twist": _twist_json(proposal, boards),
         "offline": offline,
+    }
+
+
+def _twist_json(proposal, boards) -> dict | None:
+    t = proposal.twist
+    if t is None:
+        return None
+    nxt = None
+    if t.next_board:
+        nxt = {"id": t.next_board.board_id, "name": boards[t.next_board.board_id].name,
+               "note": t.next_board.note}
+    return {
+        "base": {"id": t.base_board_id, "name": boards[t.base_board_id].name},
+        "base_is_current": t.base_is_current,
+        "headline": t.headline,
+        "fin_ideas": [i.model_dump() for i in t.fin_ideas],
+        "next": nxt,
     }
 
 
@@ -111,6 +145,8 @@ def save_feedback(payload: dict, path: Path | None = None) -> dict:
         "verdict": verdict,
         "actual_board": actual,
         "comment": (payload.get("comment") or "").strip(),
+        "current_board": payload.get("current_board") or "",
+        "current_fin": payload.get("current_fin") or "",
         "offline": bool(payload.get("offline")),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -137,6 +173,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in ("/", "/index.html"):
             html = (STATIC_DIR / "index.html").read_bytes()
             self._send(200, html, "text/html; charset=utf-8")
+        elif self.path == "/api/meta":
+            self._send_json(200, meta())
         else:
             self._send_json(404, {"error": "not found"})
 

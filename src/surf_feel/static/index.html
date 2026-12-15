@@ -91,6 +91,12 @@
   .fb-choices button[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
   .fb-hint { font-size: 0.85rem; color: var(--sub); margin: 0 0 12px; }
   .fb-thanks { color: var(--accent); font-weight: 600; margin: 12px 0 0; }
+
+  .twist-idea { margin: 12px 0 0; padding: 12px 14px; background: var(--bg); border-radius: 8px; }
+  .twist-idea strong { display: block; }
+  .twist-lean { font-size: 0.8rem; color: var(--accent); }
+  .twist-idea p { margin: 4px 0 0; font-size: 0.92rem; }
+  .twist-next { margin: 16px 0 0; }
 </style>
 </head>
 <body>
@@ -128,6 +134,14 @@
           <option value="rarely">それ以下</option>
         </select>
       </div>
+      <div>
+        <label for="current-board">いま乗っている板(任意)</label>
+        <select id="current-board"><option value="">選ばない</option></select>
+      </div>
+      <div>
+        <label for="current-fin">そのフィン(任意)</label>
+        <select id="current-fin"><option value="">選ばない</option></select>
+      </div>
     </div>
 
     <button id="submit" type="submit">フィールを言語化してボードを提案</button>
@@ -164,6 +178,13 @@
       <h2>使い分け</h2>
       <p id="usage-note"></p>
     </div>
+
+    <div class="result-card" id="twist-card" hidden>
+      <h2>一捻り</h2>
+      <p id="twist-headline"></p>
+      <div id="twist-ideas"></div>
+      <p class="twist-next" id="twist-next" hidden></p>
+    </div>
     <div class="result-card" id="fb-card">
       <h2>この提案、しっくりきましたか？</h2>
       <p class="fb-hint">あなたの答えが次の提案の精度になります(このPCの data/feedback/ に保存されます)。</p>
@@ -190,6 +211,12 @@ let lastRequest = null;
 let lastResult = null;
 let verdict = null;
 
+// 板の種類とフィンの選択肢をサーバーから読む
+fetch("/api/meta").then((r) => r.json()).then((m) => {
+  for (const b of m.boards) $("current-board").add(new Option(b.name, b.id));
+  for (const f of m.fins) $("current-fin").add(new Option(f.name, f.id));
+}).catch(() => {});
+
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = $("submit");
@@ -204,6 +231,8 @@ $("form").addEventListener("submit", async (e) => {
       skill: $("skill").value,
       wave: $("wave").value,
       freq: $("freq").value,
+      current_board: $("current-board").value,
+      current_fin: $("current-fin").value,
     };
     const res = await fetch("/api/propose", {
       method: "POST",
@@ -255,6 +284,7 @@ function renderResult(data) {
   $("secondary-name").textContent = data.secondary.name;
   $("secondary-reason").textContent = data.secondary.reason;
   $("usage-note").textContent = data.usage_note;
+  renderTwist(data.twist);
   $("mode-note").textContent = data.offline
     ? "オフラインモード(簡易翻訳+テンプレート生成)で実行しました"
     : "";
@@ -263,12 +293,33 @@ function renderResult(data) {
   $("result").scrollIntoView({ behavior: "smooth" });
 }
 
+function renderTwist(t) {
+  $("twist-card").hidden = !t;
+  if (!t) return;
+  $("twist-headline").textContent = t.headline;
+  const box = $("twist-ideas");
+  box.innerHTML = "";
+  for (const idea of t.fin_ideas) {
+    const div = document.createElement("div");
+    div.className = "twist-idea";
+    div.innerHTML = `<strong></strong><span class="twist-lean"></span><p></p>`;
+    div.querySelector("strong").textContent = `フィン: ${idea.setup}`;
+    div.querySelector(".twist-lean").textContent =
+      idea.leans.length ? `${idea.leans.join("・")}に寄る` : "";
+    div.querySelector("p").textContent = idea.note;
+    box.appendChild(div);
+  }
+  $("twist-next").hidden = !t.next;
+  $("twist-next").textContent = t.next ? `次の一本: ${t.next.note}` : "";
+}
+
 function resetFeedback(data) {
   verdict = null;
   for (const b of document.querySelectorAll(".fb-choices button")) b.setAttribute("aria-pressed", "false");
   const sel = $("fb-actual");
   sel.length = 1;
   for (const b of data.boards) sel.add(new Option(b.name, b.id));
+  sel.value = (lastRequest && lastRequest.current_board) || "";
   $("fb-comment").value = "";
   $("fb-send").disabled = true;
   $("fb-send").hidden = false;
