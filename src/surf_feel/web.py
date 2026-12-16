@@ -203,12 +203,27 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def make_server(
-    port: int, offline: bool, feedback_path: Path | None = None
+    port: int, offline: bool, feedback_path: Path | None = None, host: str = "127.0.0.1"
 ) -> ThreadingHTTPServer:
     handler = type(
         "BoundHandler", (Handler,), {"offline": offline, "feedback_path": feedback_path}
     )
-    return ThreadingHTTPServer(("127.0.0.1", port), handler)
+    return ThreadingHTTPServer((host, port), handler)
+
+
+def lan_address() -> str | None:
+    """同じ Wi-Fi の端末から見えるこの PC の IP アドレス(分からなければ None)。"""
+    import socket
+
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        # UDP の connect はパケットを送らない。経路から自分側のアドレスを知るだけ
+        s.connect(("192.0.2.1", 80))
+        return s.getsockname()[0]
+    except OSError:
+        return None
+    finally:
+        s.close()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -216,6 +231,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--offline", action="store_true",
                         help="Claude API を使わずに動かす(簡易翻訳+テンプレート生成)")
+    parser.add_argument("--lan", action="store_true",
+                        help="同じ Wi-Fi の iPhone などからも開けるようにする")
     args = parser.parse_args(argv)
 
     offline = args.offline
@@ -223,9 +240,16 @@ def main(argv: list[str] | None = None) -> int:
         print("(Claude API の認証情報(APIキー / ant auth login)が見つからないため --offline モードで起動します)", file=sys.stderr)
         offline = True
 
-    server = make_server(args.port, offline)
+    host = "0.0.0.0" if args.lan else "127.0.0.1"
+    server = make_server(args.port, offline, host=host)
     mode = "offline" if offline else "Claude API"
     print(f"surf-feel web: http://localhost:{args.port}  (モード: {mode})")
+    if args.lan:
+        ip = lan_address()
+        where = f"http://{ip}:{args.port}" if ip else f"http://<このMacのIPアドレス>:{args.port}"
+        print(f"iPhone など同じ Wi-Fi の端末からは: {where}")
+        print("  ※ 同じ Wi-Fi の人は誰でも開けます(Claude API の利用料はこの Mac の認証で発生)。"
+              "家の Wi-Fi など信頼できる場所でだけ使い、終わったら Ctrl+C で止めてください")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

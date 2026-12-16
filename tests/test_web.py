@@ -122,3 +122,10 @@ def test_propose_with_current_board_returns_twist(server_url):
 def test_propose_rejects_unknown_fin(server_url):
     status, data = _post(f"{server_url}/api/propose", {"text": "気持ちよかった", "current_fin": "x"})
     assert status == 400
+
+
+def test_lan_address_is_ip_or_none():
+    from surf_feel.web import lan_address
+
+    ip = lan_address()
+    assert ip is None or ip.count(".") == 3

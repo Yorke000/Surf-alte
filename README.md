@@ -58,6 +58,7 @@ surf-feel --text "ハイラインをキープしながら浮遊感" --board midl
 ```bash
 surf-feel-web              # http://localhost:8765
 surf-feel-web --port 8000 --offline
+surf-feel-web --lan        # 同じ Wi-Fi の iPhone からも開く(表示されるアドレスを iPhone の Safari で開く)
 ```
 
 自由記述と補助入力を1画面で受け付け、フィール6軸の可視化・第1/第2候補・使い分けまで表示する。追加依存なし(標準ライブラリのHTTPサーバー+静的HTML)。
