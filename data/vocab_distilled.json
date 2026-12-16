@@ -288,7 +288,8970 @@
         "glider"
       ],
       "source": "yc1PZmzz6Ng-000"
+    },
+    {
+      "expression": "板と波が線路と列車のように一体でつながり、思い通りのラインを描ける感覚",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.8,
+        "hold": 0.8,
+        "loose": 0.1,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "performance",
+        "レールコントロール",
+        "アウトラインのピボットポイント"
+      ],
+      "source": "QnJh8kAE_vM-000"
+    },
+    {
+      "expression": "テールのエッジで水を切って回り込み、柔らかいレールが粘ってターンが滑らかに次へ移る",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.9,
+        "hold": 0.7,
+        "loose": 0.3,
+        "response": 0.6,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "midlength",
+        "stepup",
+        "テールのハードエッジ",
+        "ソフトレールへのトランジション",
+        "レール形状の変化"
+      ],
+      "source": "QnJh8kAE_vM-000"
+    },
+    {
+      "expression": "薄いレールがすっと水に入り、わずかな傾きにも敏感に反応する",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.4,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.8,
+        "stillness": 0.0
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "薄いレール",
+        "シャープなレール"
+      ],
+      "source": "QnJh8kAE_vM-000"
+    },
+    {
+      "expression": "一掻きで早めに波に乗れ、立ってからはスピードを保ったまま気持ちよくトリムしていける",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "エッグアウトライン",
+        "約40L",
+        "2+1フィン"
+      ],
+      "source": "bdKRBxPJENg-000"
+    },
+    {
+      "expression": "後ろ足を下げればミッドレングスとは思えないほど素直に向きを変えてくれる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "ラウンドピンテール",
+        "適度なロッカー",
+        "丸みのあるアウトライン"
+      ],
+      "source": "bdKRBxPJENg-000"
+    },
+    {
+      "expression": "レールがしっかり噛んで挙動が読めるから、安心して踏み込める",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "stepup",
+        "60/40ダウンレール",
+        "テール付近のシャープなレール"
+      ],
+      "source": "bdKRBxPJENg-000"
+    },
+    {
+      "expression": "波のカーブにすっと収まり、掘れたポケットでもオープンフェイスのカーヴでも馴染む",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.75,
+        "hold": 0.65,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "適度なロッカー",
+        "エッグアウトライン"
+      ],
+      "source": "bdKRBxPJENg-000"
+    },
+    {
+      "expression": "サイズが上がって頭オーバーになるほど板が生き生きと目を覚ましてくる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.65,
+        "hold": 0.7,
+        "loose": 0.2,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "stepup",
+        "7'0\"",
+        "ダウンレール",
+        "ピンテール寄り"
+      ],
+      "source": "bdKRBxPJENg-000"
+    },
+    {
+      "expression": "フィンを前寄りにするとテールが軽く抜けて、板を振り回しやすくなる",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.4,
+        "hold": 0.2,
+        "loose": 0.8,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "groveler",
+        "フィン前寄り配置",
+        "ルースなテール"
+      ],
+      "source": "7XO3X-s7dVY-000"
+    },
+    {
+      "expression": "フィンをテール際まで下げると、水を掴んで前へ前へと押し出される推進力が出る",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.4,
+        "hold": 0.7,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "stepup",
+        "singlepin",
+        "midlength",
+        "フィン後ろ寄り配置",
+        "ドライブ重視"
+      ],
+      "source": "7XO3X-s7dVY-000"
+    },
+    {
+      "expression": "真ん中のフィンを軸にクルッと回り、レールを切り替えてポケットに留まれる",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "log",
+        "singlepin",
+        "midlength",
+        "センターフィン",
+        "ピボット"
+      ],
+      "source": "7XO3X-s7dVY-000"
+    },
+    {
+      "expression": "両サイドのフィンが面に食いつき、高い位置に張り付いたまま一気に加速していく",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "performance",
+        "fish",
+        "サイドフィン",
+        "レール際のフィン配置"
+      ],
+      "source": "7XO3X-s7dVY-000"
+    },
+    {
+      "expression": "レールを入れ替えると次のフィンがすぐ噛み、切り返しがシャープに決まる",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.2,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "スラスター",
+        "サイドフィン"
+      ],
+      "source": "7XO3X-s7dVY-000"
+    },
+    {
+      "expression": "軸の回転と面へのグリップを両取りでき、どんな場面でも素直に扱える",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.7,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "スラスター",
+        "トライフィン"
+      ],
+      "source": "7XO3X-s7dVY-000"
+    },
+    {
+      "expression": "抵抗がほとんどなく、レールを入れるとスノーボードのようにとろりと滑らかに流れていく",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.9,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "singlepin",
+        "log",
+        "midlength",
+        "シングルフィン",
+        "ロングレールライン",
+        "フラットボトム",
+        "ハルボトム"
+      ],
+      "source": "7XO3X-s7dVY-000"
+    },
+    {
+      "expression": "長いレールと板の重さでトリムを保ったまま、波のパワーゾーンを安全なラインで走り続ける",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "log",
+        "glider",
+        "midlength",
+        "シングルフィン",
+        "ロングレールライン",
+        "大きめのボリューム"
+      ],
+      "source": "7XO3X-s7dVY-000"
+    },
+    {
+      "expression": "テールを踏んでブレーキをかけ、その場で軸回転して向きを変える",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "log",
+        "singlepin",
+        "シングルフィン",
+        "ピボットターン"
+      ],
+      "source": "7XO3X-s7dVY-000"
+    },
+    {
+      "expression": "筋力が落ちても板の浮力と構造が補ってくれて、力まずに波をつかまえられる",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.4,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.75
+      },
+      "board_traits": [
+        "midlength",
+        "groveler",
+        "egg",
+        "高浮力",
+        "ボリューム多め",
+        "シニア向け設計"
+      ],
+      "source": "v3hyujS94ys-001"
+    },
+    {
+      "expression": "7フィート級の余裕でスッと走り出すのに、足元の動きはショートボードのように軽い",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.65,
+        "hold": 0.5,
+        "loose": 0.45,
+        "response": 0.65,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "groveler",
+        "ミッドレングス寄りの長さ",
+        "ツインスタビ",
+        "スラスター対応"
+      ],
+      "source": "v3hyujS94ys-001"
+    },
+    {
+      "expression": "抑えて乗らないと回りすぎるほど回転性が高く、リップやカービングがあっさり決まる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.7,
+        "response": 0.9,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "twin",
+        "トライフィン",
+        "ツインスタビ",
+        "カーボン"
+      ],
+      "source": "v3hyujS94ys-001"
+    },
+    {
+      "expression": "ノーズが細くワイドポイント後ろ寄りのロングは、掘れた波でもポケットの奥に居座れる自由と制御感がある",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.3,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "hplongboard",
+        "ナローノーズ",
+        "ヒップドアウトライン",
+        "ワイドポイント後方",
+        "ノーズ寄りロッカー"
+      ],
+      "source": "vY3YUlUcg6w-001"
+    },
+    {
+      "expression": "カーブの効いた板でレールに乗せて、ショートのようにレールで曲がっていく心地よさ",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.8,
+        "hold": 0.7,
+        "loose": 0.3,
+        "response": 0.6,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "hplongboard",
+        "midlength",
+        "強めのロッカー",
+        "レールサーフ志向"
+      ],
+      "source": "vY3YUlUcg6w-001"
+    },
+    {
+      "expression": "ロッカーの頂点を後ろ足の支点にして、板の後半で舵を握っている感覚",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.7,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "hplongboard",
+        "ロッカーアペックス後方",
+        "ワイドポイント後方"
+      ],
+      "source": "vY3YUlUcg6w-001"
+    },
+    {
+      "expression": "小さめのフィンだと抵抗が減り、自由に動かせて軽快に操れる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.6,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "hplongboard",
+        "log",
+        "シングルフィン",
+        "小さめフィン"
+      ],
+      "source": "vY3YUlUcg6w-001"
+    },
+    {
+      "expression": "大きいフィンはたるい波だと突っ張って重く、板がもたつく",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.2,
+        "hold": 0.7,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "log",
+        "シングルフィン",
+        "大きめフィン"
+      ],
+      "source": "vY3YUlUcg6w-001"
+    },
+    {
+      "expression": "ノーズライドで板をしっかりロックしたい時は大きいフィンがテールを押さえ込んでくれる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.3,
+        "hold": 0.9,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "log",
+        "シングルフィン",
+        "大きめフィン",
+        "ワイドベースフィン"
+      ],
+      "source": "vY3YUlUcg6w-001"
+    },
+    {
+      "expression": "レールで切り返すより、波の上でセットしてテールを軸にくるりと向きを変えるストール気味のターン",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.3,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.4,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "log",
+        "ピボットフィン",
+        "アップライトなシングルフィン",
+        "ストレートレール",
+        "ワイドノーズ",
+        "ワイドテール"
+      ],
+      "source": "vY3YUlUcg6w-000"
+    },
+    {
+      "expression": "ノーズに乗った瞬間、フィンの根元が後ろをがっちり押さえてくれて足元が吸い付くように落ち着く",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.3,
+        "hold": 0.8,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.9
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "ワイドベースのピボットフィン",
+        "シングルフィン",
+        "ノーズライダー"
+      ],
+      "source": "vY3YUlUcg6w-000"
+    },
+    {
+      "expression": "レールを入れるとフィン先端だけで曲がる感覚になり、ロングでも弧を描くようにスウープできる自由さ",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.8,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "hplongboard",
+        "log",
+        "チップに向けて絞り込んだピボットフィン",
+        "シングルフィン",
+        "カーブのあるテンプレート"
+      ],
+      "source": "vY3YUlUcg6w-000"
+    },
+    {
+      "expression": "レールに乗せると後ろの大きなフィンが進路を決め、抗わずにその線へ運ばれていく強いドライブ感",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.7,
+        "hold": 0.9,
+        "loose": 0.05,
+        "response": 0.15,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "log",
+        "singlepin",
+        "レイクの強いシングルフィン",
+        "大面積フィン",
+        "ドライブ系"
+      ],
+      "source": "vY3YUlUcg6w-000"
+    },
+    {
+      "expression": "板自体の重さが推進力になり、小波でも失速せずにスーッと走り続けてくれる",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "glider",
+        "重めのグラス",
+        "ミッドレングス",
+        "2+1フィン"
+      ],
+      "source": "DdZoJPkhJo8-000"
+    },
+    {
+      "expression": "重さで一気にスピードが乗り、長いレールが水を噛んで大きな弧を描いていく",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.75,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "stepup",
+        "singlepin",
+        "太いレール",
+        "ロングレール",
+        "重量感"
+      ],
+      "source": "DdZoJPkhJo8-000"
+    },
+    {
+      "expression": "レールが太く厚くなると短い板の感覚では入らず、後ろ足に全部預けて初めて板が回る",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.15,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "log",
+        "厚いレール",
+        "テール寄りのボリューム",
+        "ステップバック"
+      ],
+      "source": "DdZoJPkhJo8-000"
+    },
+    {
+      "expression": "ショートでは厳しいとろい波でも、ただ横に走らせておくだけで気持ちよく進む",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.4,
+        "hold": 0.4,
+        "loose": 0.1,
+        "response": 0.15,
+        "stillness": 0.75
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "glider",
+        "ボリューム",
+        "重めの板",
+        "ミッドレングス"
+      ],
+      "source": "DdZoJPkhJo8-000"
+    },
+    {
+      "expression": "サイドフィンを小さくするとノーズが沈まず、板が軽く抜けてカットバックがスムーズになる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.55,
+        "response": 0.45,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "twin",
+        "小さめサイドフィン",
+        "2+1フィン",
+        "ツインスタビ"
+      ],
+      "source": "DdZoJPkhJo8-000"
+    },
+    {
+      "expression": "パワーのない厚い波でも、惰性でスーッと走り続けてインサイドまで運んでくれる",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.65,
+        "hold": 0.35,
+        "loose": 0.3,
+        "response": 0.35,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "twin",
+        "groveler",
+        "fish",
+        "パフォーマンスツイン",
+        "ツインフィン",
+        "浮力多め"
+      ],
+      "source": "viiw6mZCleM-000"
+    },
+    {
+      "expression": "キールフィンだと、ターンが途切れずになめらかに弧を描いていく",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.9,
+        "hold": 0.55,
+        "loose": 0.35,
+        "response": 0.3,
+        "stillness": 0.45
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "キールフィン",
+        "ツインフィン",
+        "ワイドベースのフィン"
+      ],
+      "source": "viiw6mZCleM-000"
+    },
+    {
+      "expression": "アップライトなツインフィンに替えると、縦に当て込むクイックな動きができる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.45,
+        "response": 0.85,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "twin",
+        "groveler",
+        "performance",
+        "パワーツインフィン",
+        "アップライトなフィン",
+        "ツインフィン"
+      ],
+      "source": "viiw6mZCleM-000"
+    },
+    {
+      "expression": "後ろ足で押し込むとテールが抜けて滑りがち、遊びのあるツインならではの緩さ",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.4,
+        "hold": 0.2,
+        "loose": 0.8,
+        "response": 0.5,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "センターフィンなし"
+      ],
+      "source": "viiw6mZCleM-000"
+    },
+    {
+      "expression": "前足に重心を乗せてレールをゆっくり長く入れると、スピードを殺さずターンが伸びていく",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.85,
+        "hold": 0.6,
+        "loose": 0.25,
+        "response": 0.3,
+        "stillness": 0.45
+      },
+      "board_traits": [
+        "twin",
+        "midlength",
+        "fish",
+        "ツインフィン",
+        "レールターン",
+        "浮力多め"
+      ],
+      "source": "viiw6mZCleM-000"
+    },
+    {
+      "expression": "力任せに漕がず浮力に任せて体重を抜くと、板が勝手に前へ押し出してくれる",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.6,
+        "hold": 0.35,
+        "loose": 0.3,
+        "response": 0.25,
+        "stillness": 0.75
+      },
+      "board_traits": [
+        "twin",
+        "groveler",
+        "midlength",
+        "浮力多め",
+        "パフォーマンスツイン"
+      ],
+      "source": "viiw6mZCleM-000"
+    },
+    {
+      "expression": "レイトに立ち上がっても降りずに、レールを波の高い位置にがっちり噛ませたまま走る安心感",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.4,
+        "hold": 0.9,
+        "loose": 0.1,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "ロングボード",
+        "シングルフィン",
+        "長いレールライン"
+      ],
+      "source": "NVj9muvnuGk-000"
+    },
+    {
+      "expression": "腹ばいのまま一拍待って波の力を溜め、立った瞬間にはもうボトムターンへ流れ込んでいる感覚",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.8,
+        "hold": 0.5,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "midlength",
+        "高浮力",
+        "長いレール",
+        "パドル性能"
+      ],
+      "source": "NVj9muvnuGk-000"
+    },
+    {
+      "expression": "後ろ足に体重を寄せて肩を開くだけで、板が勝手にすっと向きを変えていく心地よさ",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.8,
+        "hold": 0.6,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "hplongboard",
+        "log",
+        "シングルフィン",
+        "テールキック",
+        "ロングボード"
+      ],
+      "source": "NVj9muvnuGk-000"
+    },
+    {
+      "expression": "ドライブと安定感、フェイス上の自由が揃い、乗ると自分の家に帰ったような安心がある",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.6,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "スラスター",
+        "トライフィン"
+      ],
+      "source": "7XO3X-s7dVY-002"
+    },
+    {
+      "expression": "ツインの遊び心に、ぐっと押し込むひと伸びのドライブを足したような走り",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.5,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "twin",
+        "クアッド",
+        "4フィン"
+      ],
+      "source": "7XO3X-s7dVY-002"
+    },
+    {
+      "expression": "レールがぴたりと噛み、波の切り立った所に張り付いたまま加速し続けられる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.9,
+        "loose": 0.1,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "stepup",
+        "performance",
+        "クアッド",
+        "レールホールド",
+        "ハイライン"
+      ],
+      "source": "7XO3X-s7dVY-002"
+    },
+    {
+      "expression": "弱い波でもラインに沿って速度をどんどん溜めて走り抜けられる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.3,
+        "response": 0.3,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "クアッド",
+        "スピード重視"
+      ],
+      "source": "7XO3X-s7dVY-002"
+    },
+    {
+      "expression": "ツインはテールが抜けすぎるほど軽く、自由に滑り出す",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.2,
+        "loose": 0.9,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン"
+      ],
+      "source": "7XO3X-s7dVY-002"
+    },
+    {
+      "expression": "ターンを強く押し込めて、深いドロップからも大きく力強く曲がれる自由さ",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "スラスター",
+        "センターフィン"
+      ],
+      "source": "7XO3X-s7dVY-002"
+    },
+    {
+      "expression": "ひと掻きでスッと押し出され、どんな波にもすぐ乗り込める",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.3,
+        "hold": 0.3,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "groveler",
+        "egg",
+        "fish",
+        "高浮力",
+        "ソフトトップ",
+        "厚めのボリューム"
+      ],
+      "source": "lSsH_uY_GHQ-002"
+    },
+    {
+      "expression": "トロい波でも力まずに滑らせて、楽に長く乗っていられる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.2,
+        "response": 0.1,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "egg",
+        "groveler",
+        "midlength",
+        "高浮力",
+        "ソフトトップ",
+        "ローロッカー"
+      ],
+      "source": "lSsH_uY_GHQ-002"
+    },
+    {
+      "expression": "崩れたスープでも失速せず、インサイドまでずっと走り続けられる",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "groveler",
+        "egg",
+        "log",
+        "高浮力",
+        "ソフトトップ",
+        "フラットロッカー"
+      ],
+      "source": "lSsH_uY_GHQ-002"
+    },
+    {
+      "expression": "フィンがしっかり水を掴み、前に歩いてもぐらつかない安定感",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.3,
+        "hold": 0.7,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "egg",
+        "log",
+        "midlength",
+        "ソフトトップ",
+        "ワイドアウトライン",
+        "安定系フィン"
+      ],
+      "source": "lSsH_uY_GHQ-002"
+    },
+    {
+      "expression": "膝立ちで目線が水面に近づき、筒の中へ潜り込んでいく高揚感",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "ソフトトップ",
+        "ショートレングス",
+        "高浮力"
+      ],
+      "source": "lSsH_uY_GHQ-002"
+    },
+    {
+      "expression": "安い柔らかい板でも踏み込めばリップでしっかり返せる手応え",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.4,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "twin",
+        "ソフトトップ",
+        "6ft前後",
+        "高浮力"
+      ],
+      "source": "lSsH_uY_GHQ-002"
+    },
+    {
+      "expression": "パドルするだけで波を楽につかまえられ、テイクオフまで板が勝手に運んでくれる安心感",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.3,
+        "hold": 0.4,
+        "loose": 0.15,
+        "response": 0.15,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "log",
+        "midlength",
+        "egg",
+        "ソフトボード",
+        "大きめボリューム",
+        "ワイドアウトライン",
+        "6'6\"前後"
+      ],
+      "source": "C79zBODIT8s-000"
+    },
+    {
+      "expression": "柔らかい板なのに芯がしっかりしていて、ちゃんとサーフィンしている手応えがある",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.45,
+        "hold": 0.5,
+        "loose": 0.25,
+        "response": 0.4,
+        "stillness": 0.55
+      },
+      "board_traits": [
+        "egg",
+        "midlength",
+        "fish",
+        "ソフトボード",
+        "バランスの良いフォーム分配",
+        "しっかりした剛性"
+      ],
+      "source": "C79zBODIT8s-000"
+    },
+    {
+      "expression": "小波の平凡な日でも、手に取ればすぐ波を拾えて遊べるし技も入れられる気楽さ",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.5,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "ワイドテール",
+        "ローエントリーロッカー"
+      ],
+      "source": "lWXApGs6qNI-001"
+    },
+    {
+      "expression": "ツイン+トレーラーでは前足側のターンが重く引っかかったが、クアッドにしたら解放されて推進力も増した",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.7,
+        "response": 0.6,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "クアッドフィン",
+        "ワイドテール"
+      ],
+      "source": "lWXApGs6qNI-001"
+    },
+    {
+      "expression": "ルースで速いのに、ボトムターンで思い切り踏み込んでもレールが導いてくれてフィンが抜ける不安がない",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.8,
+        "loose": 0.6,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "performance",
+        "groveler",
+        "クアッドフィン",
+        "ミッドレール",
+        "テーパードレール",
+        "ワイドテール"
+      ],
+      "source": "lWXApGs6qNI-001"
+    },
+    {
+      "expression": "フィッシュらしいクルーズとカーヴの気持ちよさに、必要ならピボットで切り返せるショートの要素が混ざる感覚",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "performance",
+        "コンデンスドフィッシュアウトライン",
+        "ラウンドダイヤモンドテール"
+      ],
+      "source": "lWXApGs6qNI-001"
+    },
+    {
+      "expression": "ラウンド系テールのおかげで、スカッシュの張りを残しつつテールが自由に回る",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.6,
+        "response": 0.5,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "ラウンドダイヤモンドテール"
+      ],
+      "source": "lWXApGs6qNI-001"
+    },
+    {
+      "expression": "パドルが軽く、走り出すと野ウサギのように一気にラインを駆け抜ける",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "ローエントリーロッカー",
+        "パフォーマンスフィッシュロッカー"
+      ],
+      "source": "lWXApGs6qNI-001"
+    },
+    {
+      "expression": "幅広テールでもレールからレールへ楽に倒せて、レールを入れた瞬間に食いついてターンを押し切れる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.7,
+        "hold": 0.7,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "performance",
+        "テールのVボトム",
+        "ダブルコンケーブ",
+        "ワイドテール"
+      ],
+      "source": "lWXApGs6qNI-001"
+    },
+    {
+      "expression": "乗った瞬間から加速してラインを飛ばし、たるい波でも頭オーバーの切り立った波でもスピードが持続する",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "performance",
+        "カーボン構造",
+        "ローエントリーロッカー"
+      ],
+      "source": "lWXApGs6qNI-001"
+    },
+    {
+      "expression": "ターンの切り返しがとてもなめらかで、つなぎ目が引っかからない",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.9,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "2+1フィン"
+      ],
+      "source": "lWXApGs6qNI-001"
+    },
+    {
+      "expression": "短めの板はリップに当てても抜けすぎず、カチッと芯が通った安定感がある",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.6,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "ショート寄りミッドレングス",
+        "2+1フィン"
+      ],
+      "source": "zzGaaHHW654-000"
+    },
+    {
+      "expression": "長めの板はリップで軽く当てるだけでポンと向きが変わる軽やかさ",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.7,
+        "response": 0.7,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "twin",
+        "ミッドレングス",
+        "ルースなテール"
+      ],
+      "source": "zzGaaHHW654-000"
+    },
+    {
+      "expression": "ショートが漕ぎ足すような緩いセクションでも、何もせずビューンと勝手に走っていく",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.9
+      },
+      "board_traits": [
+        "midlength",
+        "glider",
+        "egg",
+        "ボリューム",
+        "長めのレール"
+      ],
+      "source": "zzGaaHHW654-000"
+    },
+    {
+      "expression": "ワンターン目でスピードが乗ると、板が前へ前へと出続けてくれる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.8,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "midlength",
+        "glider",
+        "フラットめのロッカー",
+        "ミッドレングス"
+      ],
+      "source": "zzGaaHHW654-000"
+    },
+    {
+      "expression": "ただ立っているだけで真っすぐ伸びていき、頭を空っぽにして無になれる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 1.0
+      },
+      "board_traits": [
+        "midlength",
+        "glider",
+        "log",
+        "ボリューム",
+        "ローロッカー"
+      ],
+      "source": "zzGaaHHW654-000"
+    },
+    {
+      "expression": "パドルが速く波に早く入れるので、余裕を持って待てて本数も稼げる",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.3,
+        "hold": 0.3,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "glider",
+        "浮力",
+        "長めのレングス"
+      ],
+      "source": "zzGaaHHW654-000"
+    },
+    {
+      "expression": "大きめのフィンが板を踏み込んだ分だけ押し返してくれて、ドライブとスピードが生まれる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "midlength",
+        "twin",
+        "ラージフィン",
+        "クアッド",
+        "ワイドテール"
+      ],
+      "source": "9mJuUj6At00-002"
+    },
+    {
+      "expression": "レイクの効いたクラシックなフィンに替えると、ポケットで小さく鋭く回れるようになる",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "fish",
+        "performance",
+        "groveler",
+        "レイクフィン",
+        "クアッド"
+      ],
+      "source": "9mJuUj6At00-002"
+    },
+    {
+      "expression": "フィンが多すぎて走るけれど締まりがなく、思うように曲がれないもどかしさ",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.2,
+        "hold": 0.6,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "クアッド",
+        "スモールリアフィン"
+      ],
+      "source": "9mJuUj6At00-002"
+    },
+    {
+      "expression": "深いキールのツインは横に抜けずにしっかり食いつき、乗っていて純粋に楽しい",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.8,
+        "loose": 0.4,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "モダンキールフィン",
+        "ツインフィン",
+        "フィッシュテール"
+      ],
+      "source": "9mJuUj6At00-002"
+    },
+    {
+      "expression": "リアなしのツインにすると、ルーズさの中にコントロール感が残り、速さも失わない",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.8,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "トレーラーなし"
+      ],
+      "source": "9mJuUj6At00-002"
+    },
+    {
+      "expression": "キールなら行けるだけ速く走れて、思い切り曲げてもちゃんと粘ってくれる",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.7,
+        "hold": 0.9,
+        "loose": 0.2,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "キールフィン",
+        "ツインフィン"
+      ],
+      "source": "9mJuUj6At00-002"
+    },
+    {
+      "expression": "ピボットが一瞬で決まり、テールを滑らせる現代的なターンを攻められる",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.7,
+        "response": 0.9,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "fish",
+        "アップライトフィン",
+        "クアッド"
+      ],
+      "source": "9mJuUj6At00-002"
+    },
+    {
+      "expression": "フラットロッカーで前に乗りすぎるとノーズが刺さる、後ろ足で踏む意識が要る",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.3,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "フラットロッカー",
+        "ワイドノーズ",
+        "テールパッド"
+      ],
+      "source": "9mJuUj6At00-002"
+    },
+    {
+      "expression": "2フィートの小波から8フィートのバレルまで、一本でこなせる懐の深さ",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.7,
+        "hold": 0.7,
+        "loose": 0.4,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "midlength",
+        "twin",
+        "ロングフィッシュ",
+        "エクステンデッドレールライン",
+        "ディープスワローテール",
+        "ツインフィン"
+      ],
+      "source": "bRsyvtnHqwc-000"
+    },
+    {
+      "expression": "長く伸びたテールがしなり、高速で踏み込むとスッと減速してバレルに収まれる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "midlength",
+        "テールフレックス",
+        "スワローテール",
+        "エクステンデッドレール"
+      ],
+      "source": "bRsyvtnHqwc-000"
+    },
+    {
+      "expression": "ボード中央でトリムを保ち、前へ前へと推進力が途切れない",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "fish",
+        "midlength",
+        "glider",
+        "ロングフィッシュ",
+        "フラットなセンター"
+      ],
+      "source": "bRsyvtnHqwc-000"
+    },
+    {
+      "expression": "弱い波でも前に体重を預けるだけでライン方向へぐんぐん走り出す",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.3,
+        "response": 0.3,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "midlength",
+        "シングルコンケーブ",
+        "ノーズロッカー",
+        "前寄りフォイル"
+      ],
+      "source": "bRsyvtnHqwc-000"
+    },
+    {
+      "expression": "掘れた急なテイクオフでもフラットまで逃げず、ナイフのように波の下へ滑り込める",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "stepup",
+        "fish",
+        "midlength",
+        "ノーズリフト",
+        "シングルコンケーブ",
+        "控えめなテールロッカー"
+      ],
+      "source": "bRsyvtnHqwc-000"
+    },
+    {
+      "expression": "テールに向かうVでレールからレールへ自然に切り返し、レールで描くサーフィンができる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.8,
+        "hold": 0.7,
+        "loose": 0.4,
+        "response": 0.7,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "midlength",
+        "Vボトム",
+        "ダブルコンケーブ",
+        "ツインフィン"
+      ],
+      "source": "bRsyvtnHqwc-000"
+    },
+    {
+      "expression": "ツインなのに思った以上に強く踏み込んでも破綻しない",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.4,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "緩やかなテールロッカー",
+        "シングルコンケーブ"
+      ],
+      "source": "bRsyvtnHqwc-000"
+    },
+    {
+      "expression": "軽く押すだけで自然に下り坂へ滑り出し、ニュートラルに立って必要な時だけ後ろ足で回せる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "midlength",
+        "fish",
+        "egg",
+        "フォワードフォイル",
+        "フラットデッキ"
+      ],
+      "source": "bRsyvtnHqwc-000"
+    },
+    {
+      "expression": "柔らかく丸いレールで、スピードが乗っても落ち着いてコントロールできる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "midlength",
+        "fish",
+        "stepup",
+        "ソフトなラウンドレール",
+        "ピンチドレール"
+      ],
+      "source": "bRsyvtnHqwc-000"
+    },
+    {
+      "expression": "本能より一瞬早く後ろ足を伸ばすと、レールが波を掴んだまま滑り落ちない",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.4,
+        "hold": 0.85,
+        "loose": 0.2,
+        "response": 0.5,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン"
+      ],
+      "source": "Uoq1tY8pSmk-001"
+    },
+    {
+      "expression": "ツインならではのスピードと途切れない流れ、そしてテールがふっと解き放たれる快感",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.85,
+        "hold": 0.3,
+        "loose": 0.8,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン"
+      ],
+      "source": "Uoq1tY8pSmk-001"
+    },
+    {
+      "expression": "パドル途中で急にブースターが点火したように加速し、波に乗り込む窓が広がる",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.3,
+        "hold": 0.3,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "groveler",
+        "egg",
+        "スパイラルV",
+        "エポキシ",
+        "高浮力"
+      ],
+      "source": "w2Urtwm6iDU-000"
+    },
+    {
+      "expression": "風が入った力のない小波でも、パドルを数回かくだけで楽に波をつかまえられる",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.3,
+        "hold": 0.3,
+        "loose": 0.3,
+        "response": 0.3,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "egg",
+        "ワイドテール",
+        "ボリューム多め",
+        "ローロッカー"
+      ],
+      "source": "XRbDpzTqh78-000"
+    },
+    {
+      "expression": "幅広のテールに後ろから押し出されるように、勝手にスピードが乗っていく",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.5,
+        "hold": 0.35,
+        "loose": 0.3,
+        "response": 0.35,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "ワイドテール",
+        "ラウンドテール",
+        "ローロッカー"
+      ],
+      "source": "XRbDpzTqh78-000"
+    },
+    {
+      "expression": "テールが絞り込まれていてレールを入れやすく、幅広でも思いのほか軽快に動かせる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.45,
+        "loose": 0.45,
+        "response": 0.65,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "ラウンドテール",
+        "テール付近の絞り込み"
+      ],
+      "source": "XRbDpzTqh78-000"
+    },
+    {
+      "expression": "ポケットで急に向きを変えようとすると、幅広テールが少し邪魔をして小回りが利きにくい",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.3,
+        "hold": 0.3,
+        "loose": 0.25,
+        "response": 0.25,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "ワイドテール",
+        "ローロッカー"
+      ],
+      "source": "XRbDpzTqh78-000"
+    },
+    {
+      "expression": "キールフィンでレールラインが一直線に伸び、ぐんぐん加速して走るが、テールを軸に回す自由は少なめ",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.5,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "スプリットキールフィン",
+        "ツインキール",
+        "ストレートなレールライン"
+      ],
+      "source": "9mJuUj6At00-000"
+    },
+    {
+      "expression": "立ち気味のクアッドフィンにすると、スピードを保ったまま足元でクルッと素早く向きを変えられる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "クアッドフィン",
+        "アップライトなフィン",
+        "ローロッカー"
+      ],
+      "source": "9mJuUj6At00-000"
+    },
+    {
+      "expression": "くびれとヒップで適度にレールが噛みつつ、掘れた波のポケットでもキレよく切り返せるレトロフィッシュ",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.5,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "ダブルサイドカット",
+        "ヒップ付きアウトライン",
+        "ラウンドノーズ",
+        "レトロアウトライン"
+      ],
+      "source": "9mJuUj6At00-000"
+    },
+    {
+      "expression": "短くて浮力たっぷりなので、すぐトップスピードに乗りつつ、足元の反応も鋭いまま",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "ショートレングス",
+        "フラットデッキ",
+        "ボリューム多め"
+      ],
+      "source": "9mJuUj6At00-000"
+    },
+    {
+      "expression": "小波の日に少し前寄りに立ってアップライトにパンプする、70年代風の気楽で楽しい乗り方が似合う",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.3,
+        "loose": 0.4,
+        "response": 0.4,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "レトロフィッシュ",
+        "ラウンドノーズ",
+        "小波向け"
+      ],
+      "source": "9mJuUj6At00-000"
+    },
+    {
+      "expression": "ひと掻きでスッと前に出て、波に置いていかれずにそのまま滑らかに走り出す",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "midlength",
+        "ワイドノーズ",
+        "前寄りワイデストポイント",
+        "EPS",
+        "軽量"
+      ],
+      "source": "lKsLpRWiwbA-000"
+    },
+    {
+      "expression": "力のない波でも押さずに走り、ツインフィッシュのような真っ直ぐ伸びる加速感",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "groveler",
+        "フィッシュベース",
+        "ツインスタビ",
+        "EPS"
+      ],
+      "source": "lKsLpRWiwbA-000"
+    },
+    {
+      "expression": "すぐ閉じそうなセクションを、速さに任せて一気に駆け抜けられる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "twin",
+        "フラットテール",
+        "浅いシングルコンケーブ",
+        "EPS"
+      ],
+      "source": "lKsLpRWiwbA-000"
+    },
+    {
+      "expression": "グッと踏み込むとギアが上がるように加速し、ばたつきが収まって板が落ち着く",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "fish",
+        "カーボンレール",
+        "フレックス",
+        "ストリンガーレス"
+      ],
+      "source": "lKsLpRWiwbA-000"
+    },
+    {
+      "expression": "ターンでしなりにエネルギーを溜め、バネのように弾けて抜け出す",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "パラボリックレール",
+        "カーボンレール",
+        "フレックス"
+      ],
+      "source": "lKsLpRWiwbA-000"
+    },
+    {
+      "expression": "掘れた波でもレールがきちっと噛んで、ラインを任せられる安心感",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.85,
+        "loose": 0.2,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "groveler",
+        "ラウンドピンテール",
+        "テール側の薄いレール",
+        "ミディアムフルレール"
+      ],
+      "source": "lKsLpRWiwbA-000"
+    },
+    {
+      "expression": "リップで軽い力だけでクルッと板が返る軽快さ",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.85,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "twin",
+        "強めのノーズ・テールロッカー",
+        "軽量EPS"
+      ],
+      "source": "lKsLpRWiwbA-000"
+    },
+    {
+      "expression": "ターンがなめらかに繋がり、スピードを落とさずに波を流していける",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.85,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "groveler",
+        "twin",
+        "midlength",
+        "ラウンドピンテール",
+        "バランスのよいアウトライン"
+      ],
+      "source": "lKsLpRWiwbA-000"
+    },
+    {
+      "expression": "ボトムターンがぐんと伸び、力を抜いてゆったり乗っていられる心地よさ",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.4,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "midlength",
+        "ツインスタビ",
+        "フィッシュベース"
+      ],
+      "source": "lKsLpRWiwbA-000"
+    },
+    {
+      "expression": "風でガタついた面では板が軽すぎて足元が少し落ち着かない",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.3,
+        "hold": 0.2,
+        "loose": 0.6,
+        "response": 0.5,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "midlength",
+        "stepup",
+        "performance",
+        "軽量EPS",
+        "ストリンガーレス"
+      ],
+      "source": "lKsLpRWiwbA-000"
+    },
+    {
+      "expression": "凹面が波をすくって一気に速く走り、小波では軽く振り回せるが、掘れた波だとレールが噛み切らず抜けやすい癖がある",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.4,
+        "hold": 0.2,
+        "loose": 0.7,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "コンケーブ",
+        "小波向け",
+        "ロッカー強め"
+      ],
+      "source": "lSsH_uY_GHQ-001"
+    },
+    {
+      "expression": "テイクオフはミッドのように余裕があり、乗ってしまえばショートのような機敏な動きに切り替わる",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.7,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "twin",
+        "groveler",
+        "ツインピン",
+        "PU",
+        "ツイン/トライ/シングル切替可能",
+        "ミッドショート"
+      ],
+      "source": "lSsH_uY_GHQ-001"
+    },
+    {
+      "expression": "軽さではなく、ずっしりした重みが足元を落ち着かせる昔ながらの板らしい安定感",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "PU",
+        "重めの構造"
+      ],
+      "source": "lSsH_uY_GHQ-001"
+    },
+    {
+      "expression": "木の一枚板に乗っているような素朴さがあり、ロングなのに重さを感じず軽やかに乗れる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "8ft",
+        "EPS",
+        "ウッドトップ",
+        "軽量"
+      ],
+      "source": "lSsH_uY_GHQ-001"
+    },
+    {
+      "expression": "短くても浮力にたっぷり余裕があり、膝くらいの小波でも気負わずなんでも遊べる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.4,
+        "response": 0.4,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "groveler",
+        "egg",
+        "fish",
+        "ソフトボード",
+        "6ft",
+        "高浮力",
+        "軽量"
+      ],
+      "source": "lSsH_uY_GHQ-001"
+    },
+    {
+      "expression": "パドルが楽で波に乗り込みやすく、小波から頭オーバーまで何でも楽しめる懐の深さ",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.3,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "フルテンプレート",
+        "ワイドノーズ",
+        "ラウンドピン",
+        "2+1フィン"
+      ],
+      "source": "6JnwI_leiX8-000"
+    },
+    {
+      "expression": "トップでレールが引っかからず、多少雑に当て込んでも許してくれる寛容さ",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.6,
+        "response": 0.4,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "ベベルドレール",
+        "ダブルコンケーブ",
+        "2+1フィン"
+      ],
+      "source": "6JnwI_leiX8-000"
+    },
+    {
+      "expression": "速さとルースさが両立し、パドルの余力を残しつつ思い通りに動いてくれる万能感",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.7,
+        "response": 0.7,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "ポインテッドノーズ",
+        "スムーズなロッカー",
+        "2+1フィン"
+      ],
+      "source": "6JnwI_leiX8-000"
+    },
+    {
+      "expression": "ポケットで高いラインを速く張り続け、どれだけ強く踏んでも滑らず抜けない圧倒的なドライブ",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.95,
+        "loose": 0.1,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "stepup",
+        "hplongboard",
+        "5フィン",
+        "ディープなダブルコンケーブ",
+        "ベベルドレール",
+        "フラットなノーズロッカー"
+      ],
+      "source": "6JnwI_leiX8-000"
+    },
+    {
+      "expression": "レールを薄く絞ったことで、波面への噛みつきが鋭く増す感覚",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "stepup",
+        "ステップダウンレール",
+        "ポインテッドノーズ",
+        "5フィン"
+      ],
+      "source": "6JnwI_leiX8-000"
+    },
+    {
+      "expression": "幅がもたらす少しの安定感とパドル力で、ゆったり構えていられる安心",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "フルノーズ",
+        "ワイドアウトライン",
+        "5フィン"
+      ],
+      "source": "6JnwI_leiX8-000"
+    },
+    {
+      "expression": "長いレールラインと板の重さが、何もしなくてもトリムを保ち続けてくれる",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "singlepin",
+        "log",
+        "midlength",
+        "シングルフィン",
+        "ロングレールライン",
+        "ハルボトム"
+      ],
+      "source": "7XO3X-s7dVY-001"
+    },
+    {
+      "expression": "センターフィンを軸にテールへ乗って止め、くるりと向きを変えるピボット感",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.4,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "singlepin",
+        "log",
+        "シングルフィン",
+        "センターフィン"
+      ],
+      "source": "7XO3X-s7dVY-001"
+    },
+    {
+      "expression": "シングルでレールを使い波の力の源に乗ると、滑りに途切れない流れが生まれる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.9,
+        "hold": 0.6,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "singlepin",
+        "midlength",
+        "log",
+        "シングルフィン",
+        "ロングレールライン"
+      ],
+      "source": "7XO3X-s7dVY-001"
+    },
+    {
+      "expression": "センターフィンの抵抗が消え、フェースの高い位置を速く走り抜けるツインの軽さ",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.7,
+        "hold": 0.3,
+        "loose": 0.7,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "サイドフィン"
+      ],
+      "source": "7XO3X-s7dVY-001"
+    },
+    {
+      "expression": "レールでは速いのにテールがずるっと流れる、フィッシュらしいスライド感",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.3,
+        "loose": 0.9,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "ツインフィン",
+        "フィッシュアウトライン",
+        "スワローテール"
+      ],
+      "source": "7XO3X-s7dVY-001"
+    },
+    {
+      "expression": "焦らずテールを滑らせ、フェース上で自由に線を描けるクセになる解放感",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.2,
+        "loose": 0.9,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "egg",
+        "ツインフィン",
+        "短めのレールライン"
+      ],
+      "source": "7XO3X-s7dVY-001"
+    },
+    {
+      "expression": "ゆるく動く板に身を任せ、フィンが再び噛む瞬間をバランスよく待つ感覚",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.7,
+        "hold": 0.3,
+        "loose": 0.8,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン"
+      ],
+      "source": "7XO3X-s7dVY-001"
+    },
+    {
+      "expression": "ピボットもホールドもドライブも揃い、思い切りターンを押し込める安心のバランス",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "stepup",
+        "スラスター",
+        "トライフィン"
+      ],
+      "source": "7XO3X-s7dVY-001"
+    },
+    {
+      "expression": "ハルの長い板にスラスターを付けると引きずられて重く、曲がりにくい",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.2,
+        "hold": 0.6,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "log",
+        "midlength",
+        "ハルボトム",
+        "スラスター"
+      ],
+      "source": "7XO3X-s7dVY-001"
+    },
+    {
+      "expression": "硬めのフィンほど波の力を受け止め、サイズのある波でもレールがしっかり食いつく",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.4,
+        "hold": 0.85,
+        "loose": 0.15,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "stepup",
+        "performance",
+        "硬めのフィン素材",
+        "スラスター",
+        "ドライブ重視"
+      ],
+      "source": "O0qUC4Ukt_c-001"
+    },
+    {
+      "expression": "軽すぎないフィンで、ぐっと押し込むような力強いドライブが足裏に返ってくる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.55,
+        "hold": 0.75,
+        "loose": 0.15,
+        "response": 0.4,
+        "stillness": 0.25
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "重めのフィン",
+        "非エアコア素材",
+        "ドライブ系フィン"
+      ],
+      "source": "O0qUC4Ukt_c-001"
+    },
+    {
+      "expression": "小刻みにキレよく加速していく、チキチキと弾けるようなスピード感",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.35,
+        "hold": 0.35,
+        "loose": 0.55,
+        "response": 0.85,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "小さめフィン",
+        "軽量フィン",
+        "リアクティブなテンプレート"
+      ],
+      "source": "O0qUC4Ukt_c-001"
+    },
+    {
+      "expression": "大きな波のトップで思い切りカービングを踏み込み、豪快にドライブしていく",
+      "feel_axes": {
+        "glide": 0.45,
+        "flow": 0.7,
+        "hold": 0.85,
+        "loose": 0.15,
+        "response": 0.45,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "stepup",
+        "performance",
+        "大きめフィン",
+        "ベースの広いフィン",
+        "大波向け"
+      ],
+      "source": "O0qUC4Ukt_c-001"
+    },
+    {
+      "expression": "長めのフィンが水を掴み、ターンの最後までぐっと粘って伸びていくドライブ感",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.75,
+        "hold": 0.85,
+        "loose": 0.1,
+        "response": 0.3,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "midlength",
+        "ベースの長いフィン",
+        "カーバー系テンプレート",
+        "スラスター"
+      ],
+      "source": "O0qUC4Ukt_c-000"
+    },
+    {
+      "expression": "短く立ったフィンで、細かくシャシャッと向きを変えていくスピード感",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.85,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "groveler",
+        "twin",
+        "performance",
+        "アップライトなフィン",
+        "小さめのフィン面積",
+        "ベースの短いフィン"
+      ],
+      "source": "O0qUC4Ukt_c-000"
+    },
+    {
+      "expression": "癖がまったくなく、どの板につけても素直に応えてくれる無味無臭の安定感",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.55,
+        "hold": 0.55,
+        "loose": 0.4,
+        "response": 0.55,
+        "stillness": 0.45
+      },
+      "board_traits": [
+        "performance",
+        "スタンダードなフィンテンプレート",
+        "オールラウンド",
+        "スラスター"
+      ],
+      "source": "O0qUC4Ukt_c-000"
+    },
+    {
+      "expression": "ドライブはしっかり効くのに、トップではテールがパッと抜けて素早く切り返せる",
+      "feel_axes": {
+        "glide": 0.35,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.8,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "twin",
+        "小さめのセンターフィン",
+        "大きめのサイドフィン",
+        "スラスター"
+      ],
+      "source": "O0qUC4Ukt_c-000"
+    },
+    {
+      "expression": "硬いフィンがパワーのある波でもがっちり押さえ込み、まったくブレない安心感",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.9,
+        "loose": 0.1,
+        "response": 0.4,
+        "stillness": 0.45
+      },
+      "board_traits": [
+        "stepup",
+        "performance",
+        "カーボンフィン",
+        "硬いフレックス",
+        "高いホールド"
+      ],
+      "source": "O0qUC4Ukt_c-000"
+    },
+    {
+      "expression": "重みのあるフィンで強く踏み込んでもブレず、どっしり踏ん張れる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.15,
+        "response": 0.4,
+        "stillness": 0.35
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "重めのフィン素材",
+        "ソリッドなフィン",
+        "ドライブ重視"
+      ],
+      "source": "O0qUC4Ukt_c-000"
+    },
+    {
+      "expression": "小さめのフィンは踏みすぎると抜けるので、絶妙な加重で板を操る面白さがある",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.65,
+        "response": 0.6,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "twin",
+        "groveler",
+        "体格より小さいフィンサイズ",
+        "レールワーク重視"
+      ],
+      "source": "O0qUC4Ukt_c-000"
+    },
+    {
+      "expression": "テールがふっと軽くなり、波のトップで鋭く切り返せるキレ",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.3,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.9,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "アップライトフィン",
+        "スイープ小",
+        "フィン反り弱め"
+      ],
+      "source": "ZkrhjzzDNsg-001"
+    },
+    {
+      "expression": "速い小波でスピードを殺さず一気に駆け抜けていく爽快さ",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインスタビ",
+        "ツインフィン"
+      ],
+      "source": "ZkrhjzzDNsg-001"
+    },
+    {
+      "expression": "張ったフェイスでもフィンが踏ん張り、パワーの中で板が落ち着く安心感",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.9,
+        "loose": 0.1,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "強ロッカー",
+        "ナローアウトライン",
+        "スイープ大フィン",
+        "硬めフィン素材"
+      ],
+      "source": "ZkrhjzzDNsg-001"
+    },
+    {
+      "expression": "速度を落とさず大きなカーブで弧をつなぎ続ける、余裕ある滑らかさ",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.9,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "midlength",
+        "ツインスタビ",
+        "ラウンドノーズ",
+        "フィッシュアウトライン"
+      ],
+      "source": "ZkrhjzzDNsg-001"
+    },
+    {
+      "expression": "掘れた速い波でもレールが抜けずにしっかり食いつく",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.4,
+        "hold": 0.9,
+        "loose": 0.1,
+        "response": 0.5,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "stepup",
+        "performance",
+        "高さのあるフィン",
+        "硬めフィン素材"
+      ],
+      "source": "ZkrhjzzDNsg-001"
+    },
+    {
+      "expression": "テイクオフ直後すっと横へ向き、すぐに加速に乗れる感覚",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.3,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "stepup",
+        "groveler",
+        "クアッドフィン"
+      ],
+      "source": "ZkrhjzzDNsg-001"
+    },
+    {
+      "expression": "広い面を大きく使って、スピードを乗せたまま豪快に弧を描く",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "スイープ大フィン",
+        "フィン反り強め"
+      ],
+      "source": "ZkrhjzzDNsg-001"
+    },
+    {
+      "expression": "変わりやすい波に合わせ、軸で回るように小回りがきくスナップ感",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.9,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "細めチップ",
+        "アップライトフィン",
+        "スイープ小"
+      ],
+      "source": "ZkrhjzzDNsg-001"
+    },
+    {
+      "expression": "一気に崩れる波で、最初のターンで瞬時に横へ向き直れる反応の速さ",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.3,
+        "hold": 0.3,
+        "loose": 0.5,
+        "response": 0.95,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "フラットフォイル",
+        "アップライトフィン",
+        "フィン反り弱め"
+      ],
+      "source": "ZkrhjzzDNsg-001"
+    },
+    {
+      "expression": "だらっとした小波でも速度が抜けず、スーッと勝手に走ってくれる",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "groveler",
+        "ツインスタビ",
+        "大きめフィン",
+        "グラスフィン"
+      ],
+      "source": "ZkrhjzzDNsg-001"
+    },
+    {
+      "expression": "後ろ足をフィンの真上に置けた瞬間、重かったロングが急に生き返ったように曲がり出す",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "hplongboard",
+        "log",
+        "シングルフィン",
+        "ロングボード",
+        "テールキック"
+      ],
+      "source": "ZE4-VVb8iWk-000"
+    },
+    {
+      "expression": "テールからノーズまで流れるように歩き、ノーズに乗れたときの格別な楽しさ",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "ノーズコンケーブ",
+        "シングルフィン",
+        "フラットロッカー"
+      ],
+      "source": "ZE4-VVb8iWk-000"
+    },
+    {
+      "expression": "前足寄りに体重を乗せて直立でトリムすると、最初の一歩から楽にノーズへ進める",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "ロングボード",
+        "シングルフィン"
+      ],
+      "source": "ZE4-VVb8iWk-000"
+    },
+    {
+      "expression": "フィンを立てるほど板はスピードに乗って走るが、レールへの倒れ込みは重くなる",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.4,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "stepup",
+        "performance",
+        "midlength",
+        "カント少なめ",
+        "直立フィン",
+        "スピード重視"
+      ],
+      "source": "eFzrh3LEH_o-001"
+    },
+    {
+      "expression": "フィンを外に寝かせると、レールからレールへ軽々と切り返せる反面、走りはもたつく",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "twin",
+        "カント強め",
+        "レールトゥレール",
+        "切り返し重視"
+      ],
+      "source": "eFzrh3LEH_o-001"
+    },
+    {
+      "expression": "大きめのフィンで踏み込むと、水をしっかり掴んで押し出してくれるドライブ感が増す",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.9,
+        "loose": 0.1,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "stepup",
+        "performance",
+        "midlength",
+        "大型フィン",
+        "ホールド重視",
+        "ドライブ"
+      ],
+      "source": "eFzrh3LEH_o-001"
+    },
+    {
+      "expression": "体格に見合った小ぶりなフィンなら、押しつけすぎずテールがほどよく抜ける遊びが出る",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.8,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "groveler",
+        "twin",
+        "fish",
+        "小型フィン",
+        "ルーズ",
+        "軽量ライダー向け"
+      ],
+      "source": "eFzrh3LEH_o-001"
+    },
+    {
+      "expression": "ツインだと重くもたつき思い通りに曲がらない日も、スラスターに替えるとターンから一気に加速して前へ押し出される",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.2,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "スラスター",
+        "トライフィン"
+      ],
+      "source": "OYhMbT0qdF4-001"
+    },
+    {
+      "expression": "ターンの出口でボードがぐっと前に飛び出し、ドライブが途切れない推進力",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "midlength",
+        "スラスター",
+        "トライフィン"
+      ],
+      "source": "OYhMbT0qdF4-001"
+    },
+    {
+      "expression": "夏のゆるい小波で気軽に走らせて遊べる、季節に寄り添う相棒的な軽快さ",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.7,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "groveler",
+        "ツインフィン"
+      ],
+      "source": "OYhMbT0qdF4-001"
+    },
+    {
+      "expression": "ボトムのカーブが強いほどテールが抜けやすく、波の曲面に沿ってくるりと回れる軽さが出る",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.8,
+        "response": 0.75,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "強めのロッカー",
+        "ノーズロッカー"
+      ],
+      "source": "TlBnkBzbrg0-000"
+    },
+    {
+      "expression": "フラットなロッカーは水の抜けが短く、パドルで楽に前へ出て小波でもスピードが乗る",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "midlength",
+        "ローロッカー",
+        "フラットロッカー",
+        "シングルコンケーブ"
+      ],
+      "source": "TlBnkBzbrg0-000"
+    },
+    {
+      "expression": "平らすぎる板は波のカーブに収まらず、ターンでレールが引っかかるようなぎこちなさが出る",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.2,
+        "hold": 0.3,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "ローロッカー"
+      ],
+      "source": "TlBnkBzbrg0-000"
+    },
+    {
+      "expression": "掘れた大波では板のカーブが波の曲面にはまることで、滑り落ちずにレールが食いつき続ける",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.9,
+        "loose": 0.2,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "stepup",
+        "performance",
+        "強めのロッカー",
+        "ノーズロッカー",
+        "短めのレングス"
+      ],
+      "source": "TlBnkBzbrg0-000"
+    },
+    {
+      "expression": "根元の広いフィンで、ターン中にスピードがぐんぐん伸びていくドライブ感",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "stepup",
+        "ワイドベース",
+        "ドライブ重視フィン"
+      ],
+      "source": "ZkrhjzzDNsg-000"
+    },
+    {
+      "expression": "背の高いフィンが波に深く刺さり、パワーのある掘れた面でもグリップが抜けない安心感",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.4,
+        "hold": 0.9,
+        "loose": 0.1,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "stepup",
+        "performance",
+        "singlepin",
+        "ハイデプス",
+        "深いフィン"
+      ],
+      "source": "ZkrhjzzDNsg-000"
+    },
+    {
+      "expression": "背の低いフィンでテールが素直に抜け、トップでスッと横に滑らせられる",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.4,
+        "hold": 0.2,
+        "loose": 0.9,
+        "response": 0.6,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "groveler",
+        "ローデプス",
+        "リリースの良いフィン"
+      ],
+      "source": "ZkrhjzzDNsg-000"
+    },
+    {
+      "expression": "立ったフィンで抵抗が減り、狭い面でもその場でクイッと向きを変えられる",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.3,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.9,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "twin",
+        "アップライトフィン",
+        "スイープ弱め"
+      ],
+      "source": "ZkrhjzzDNsg-000"
+    },
+    {
+      "expression": "寝たフィンが粘ってくれて、広いフェイスに大きく伸びやかな弧を描ける",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.9,
+        "hold": 0.7,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "performance",
+        "midlength",
+        "stepup",
+        "レイク強めフィン",
+        "スイープ大"
+      ],
+      "source": "ZkrhjzzDNsg-000"
+    },
+    {
+      "expression": "キャントを立てると足元の入力に即座に応えるキレが出る",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.3,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.9,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "キャント少なめ"
+      ],
+      "source": "ZkrhjzzDNsg-000"
+    },
+    {
+      "expression": "キャントを開くと乗り味が滑らかになり、ゆったり大きなカーブでつないでいける",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.9,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "singlepin",
+        "キャント多め"
+      ],
+      "source": "ZkrhjzzDNsg-000"
+    },
+    {
+      "expression": "面積の大きいフィンは安定と推進力が増し、重めだが力強く回り込める",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "stepup",
+        "midlength",
+        "singlepin",
+        "大面積フィン"
+      ],
+      "source": "ZkrhjzzDNsg-000"
+    },
+    {
+      "expression": "硬いフィンならではのカチッとした手応えで、パワーのある波で頼れる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.7,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "stepup",
+        "twin",
+        "performance",
+        "高剛性フィン",
+        "グラスオン的フレックス"
+      ],
+      "source": "ZkrhjzzDNsg-000"
+    },
+    {
+      "expression": "幅広テールの小波ボードに立ったフィンでテールが軽くなり、トップのキレが増す",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.7,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "ワイドテール",
+        "ローロッカー",
+        "アップライトフィン"
+      ],
+      "source": "ZkrhjzzDNsg-000"
+    },
+    {
+      "expression": "速い小波をツインスタビで一気に走り抜けるスピード感",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "groveler",
+        "ツインスタビ",
+        "キール形状フィン"
+      ],
+      "source": "ZkrhjzzDNsg-000"
+    },
+    {
+      "expression": "幅と厚みがたっぷりあり、どんな波でも崩れずに乗れそうな安定感がある",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.4,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "groveler",
+        "midlength",
+        "ワイドアウトライン",
+        "厚めのボリューム",
+        "30L前後"
+      ],
+      "source": "lSsH_uY_GHQ-000"
+    },
+    {
+      "expression": "初めて乗った一本目から足元にぴたりとはまり、ショートに戻れなくなるほど馴染む",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "ミッドレングス",
+        "高浮力"
+      ],
+      "source": "lSsH_uY_GHQ-000"
+    },
+    {
+      "expression": "ショートの乗り味そのままに浮力を足したような、幅広で落ち着いた安定感",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.3,
+        "response": 0.6,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "midlength",
+        "groveler",
+        "ワイドアウトライン",
+        "スタビライザーフィン",
+        "6'4\""
+      ],
+      "source": "lSsH_uY_GHQ-000"
+    },
+    {
+      "expression": "重みと推進力がありつつ、ピンテールのおかげで軽い力でも思い通りに向きを変えられる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.3,
+        "response": 0.6,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "ピンテール",
+        "ナローアウトライン",
+        "スタビライザーフィン",
+        "6'8\""
+      ],
+      "source": "lSsH_uY_GHQ-000"
+    },
+    {
+      "expression": "混雑を離れた波で心に余裕を持ち、ゆったりと一本を味わう大人の乗り心地",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "高浮力",
+        "ロング寄りのレングス"
+      ],
+      "source": "lSsH_uY_GHQ-000"
+    },
+    {
+      "expression": "コンケーブが波をつかんでテイクオフが驚くほど速く、トロい小波でもすっと走り出す",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.4,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "深いコンケーブ",
+        "ローロッカー",
+        "ワイドアウトライン",
+        "5フィン対応"
+      ],
+      "source": "lSsH_uY_GHQ-000"
+    },
+    {
+      "expression": "掘れた波ではレールが抜けやすく、噛ませ直す操作が要るクセのある乗り味",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.3,
+        "hold": 0.2,
+        "loose": 0.6,
+        "response": 0.5,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "groveler",
+        "ローロッカー",
+        "深いコンケーブ",
+        "ボックスレール"
+      ],
+      "source": "lSsH_uY_GHQ-000"
+    },
+    {
+      "expression": "反りの強いロッカーのおかげで刺さる不安がなく、楽に漕ぎ出して波をつかめる",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.3,
+        "hold": 0.3,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "強めのロッカー",
+        "シャープなノーズ",
+        "センター寄りのボリューム"
+      ],
+      "source": "sbfAO-yTRYs-000"
+    },
+    {
+      "expression": "長めのミッドなのにテールが軽く抜け、ショートのように硬さなく回せる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.3,
+        "loose": 0.8,
+        "response": 0.7,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "egg",
+        "ピンテール",
+        "スラスター",
+        "ナローアウトライン",
+        "強めのロッカー"
+      ],
+      "source": "sbfAO-yTRYs-000"
+    },
+    {
+      "expression": "体を暴れさせず、レールに乗せてゆったり流すように波を描くリラックスした乗り味",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.7,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "singlepin",
+        "midlength",
+        "egg",
+        "シングルフィン",
+        "薄いレール",
+        "ミッドレングス"
+      ],
+      "source": "yhp8YZhbvQY-000"
+    },
+    {
+      "expression": "テールからノーズまで板全体を歩いて使える、一本の板と対話する感覚",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "log",
+        "singlepin",
+        "シングルフィン",
+        "ロングボード"
+      ],
+      "source": "yhp8YZhbvQY-000"
+    },
+    {
+      "expression": "深いボトムターンからリップへ突き上げ、遠いセクションから一気にスピードで抜けてくる爽快さ",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.7,
+        "hold": 0.4,
+        "loose": 0.6,
+        "response": 0.7,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン"
+      ],
+      "source": "yhp8YZhbvQY-000"
+    },
+    {
+      "expression": "小さな波でもパドルするだけですっと乗れてしまう長い板の手軽な滑り出し",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.4,
+        "hold": 0.4,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "log",
+        "glider",
+        "ロングボード",
+        "長いレングス"
+      ],
+      "source": "yhp8YZhbvQY-000"
+    },
+    {
+      "expression": "フィンがしっかり波を噛んで操作しやすいが、力のない波では水に引っかかって抜けが重く感じる",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.4,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "アップライトキール",
+        "大きめフィン",
+        "ツインフィン"
+      ],
+      "source": "0Fbgm4JTRj4-000"
+    },
+    {
+      "expression": "寝たキールで横へビューっと突き抜けるドライブ、ただ縦に上げる操作は難しい",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "レイクドキール",
+        "ワイドベースフィン",
+        "レトロツイン"
+      ],
+      "source": "0Fbgm4JTRj4-000"
+    },
+    {
+      "expression": "トー開きのツインでたるい所もレールtoレールでストレスなくシャワシャワ抜けていく速さ",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.8,
+        "hold": 0.3,
+        "loose": 0.8,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "トーイン強め",
+        "小さめアップライトフィン"
+      ],
+      "source": "0Fbgm4JTRj4-000"
+    },
+    {
+      "expression": "サイズがあっても不安なくターンでき、上へ駆け上がる瞬間にキュンと弾けるドライブが出る",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.7,
+        "hold": 0.8,
+        "loose": 0.3,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "キールフィン",
+        "ツインフィン",
+        "オールラウンド"
+      ],
+      "source": "0Fbgm4JTRj4-000"
+    },
+    {
+      "expression": "薄くて力のない波でもパンパンと切り返しながらスケートするように進んでいける軽さ",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.8,
+        "hold": 0.3,
+        "loose": 0.7,
+        "response": 0.7,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "groveler",
+        "ツインフィン",
+        "小さめフィン",
+        "スモールウェーブ向け"
+      ],
+      "source": "0Fbgm4JTRj4-000"
+    },
+    {
+      "expression": "シングルコンケーブが水を掴み、フィッシュなのに加速とレールの噛みが一段増して前へ押し出される",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.75,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "シングルコンケーブ",
+        "フラットボトム",
+        "ツインフィン",
+        "ワイドテール"
+      ],
+      "source": "3AR0Vve4KPM-000"
+    },
+    {
+      "expression": "ボリュームがあるのに洗練されたレールがすっと入り、波面に吸い付くようにつながる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.65,
+        "hold": 0.8,
+        "loose": 0.25,
+        "response": 0.55,
+        "stillness": 0.35
+      },
+      "board_traits": [
+        "fish",
+        "midlength",
+        "リファインドレール",
+        "高ボリューム",
+        "テーパードレール"
+      ],
+      "source": "3AR0Vve4KPM-000"
+    },
+    {
+      "expression": "ラインを長く走らせて稼いだスピードを、そのままターンへ流し込める",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.75,
+        "hold": 0.5,
+        "loose": 0.35,
+        "response": 0.45,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "midlength",
+        "ツインフィン",
+        "フラットロッカー",
+        "ワイドアウトライン"
+      ],
+      "source": "3AR0Vve4KPM-000"
+    },
+    {
+      "expression": "パワーの抜けたフラットな区間もパンプ一つで弾むように飛び越えていける",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.35,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "groveler",
+        "キールフィン",
+        "ワイドテール",
+        "ツインフィン"
+      ],
+      "source": "3AR0Vve4KPM-000"
+    },
+    {
+      "expression": "胸から頭オーバーの掘れた波でも滑り抜けず、グリップが効いて怖さがない",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.85,
+        "loose": 0.15,
+        "response": 0.45,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "stepup",
+        "シングルコンケーブ",
+        "リファインドレール",
+        "キールフィン"
+      ],
+      "source": "3AR0Vve4KPM-000"
+    },
+    {
+      "expression": "全開スピードからポケットへ倒し込むと、薄いスワローの両端がしなって溜め、バネのように弾き返す",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.6,
+        "loose": 0.45,
+        "response": 0.75,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "スワローテール",
+        "ツインピン",
+        "薄いテール",
+        "フレックス"
+      ],
+      "source": "3AR0Vve4KPM-000"
+    },
+    {
+      "expression": "ボトムターンの勢いを殺さず、そのままオープンフェイスへ運んでいける解放されたスピード感",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.7,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "センターフィンなし",
+        "低抵抗"
+      ],
+      "source": "Uoq1tY8pSmk-000"
+    },
+    {
+      "expression": "ポケットに引き戻されず、自分が見た先へ自由にラインを描ける開放感",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.8,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン"
+      ],
+      "source": "Uoq1tY8pSmk-000"
+    },
+    {
+      "expression": "トップで前足に少し乗せ後ろ腕を上げるだけで、フィンがふっと抜けてテールが回り込む",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.2,
+        "loose": 0.9,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "groveler",
+        "ツインフィン",
+        "リリースしやすいテール"
+      ],
+      "source": "Uoq1tY8pSmk-000"
+    },
+    {
+      "expression": "ボトムの低い姿勢を長めに保つと、ラインに沿ってなめらかに滑走が伸びていく",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.7,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン"
+      ],
+      "source": "Uoq1tY8pSmk-000"
+    },
+    {
+      "expression": "センターフィンがない分グリップは浅く、八割の力で波と板を感じながら乗るのが心地いい",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.3,
+        "loose": 0.7,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "控えめなグリップ"
+      ],
+      "source": "Uoq1tY8pSmk-000"
+    },
+    {
+      "expression": "スラスターはポケットで抵抗を効かせ、しっかり押さえ込めるコントロールの安心感",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "スラスター",
+        "トライフィン"
+      ],
+      "source": "Uoq1tY8pSmk-000"
+    },
+    {
+      "expression": "背の高い一枚フィンが水を離さず、ゆったり流すように乗れるクラシックなクルーズ感",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.7,
+        "hold": 0.7,
+        "loose": 0.15,
+        "response": 0.2,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "log",
+        "singlepin",
+        "midlength",
+        "シングルフィン",
+        "トールフィン",
+        "レトロ"
+      ],
+      "source": "eFzrh3LEH_o-000"
+    },
+    {
+      "expression": "シングルの落ち着きを残しつつ、小さなサイドフィンでテールが少し軽く抜けるバランス",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.4,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "midlength",
+        "hplongboard",
+        "egg",
+        "2+1フィン",
+        "大きめセンターフィン",
+        "小さめサイドバイト"
+      ],
+      "source": "eFzrh3LEH_o-000"
+    },
+    {
+      "expression": "センターの抵抗が消えて板がはっきり速くなり、テールが自由に抜けていく軽さ",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.3,
+        "loose": 0.85,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "大きめサイドフィン",
+        "センターフィンなし"
+      ],
+      "source": "eFzrh3LEH_o-000"
+    },
+    {
+      "expression": "大きなツインの外側フィンが水を押し、加速しながら独特の弧で曲がるドライブ感",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.6,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "トレーラーフィン",
+        "大きめフィン"
+      ],
+      "source": "eFzrh3LEH_o-000"
+    },
+    {
+      "expression": "ゆるさと推進力が両立し、レールも噛んで思い描いた動きがほぼ何でもできる万能感",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.5,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "stepup",
+        "スラスター",
+        "3フィン"
+      ],
+      "source": "eFzrh3LEH_o-000"
+    },
+    {
+      "expression": "中央フィンなしで速く、長く伸びるラインを描いて走り続ける感覚",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.7,
+        "hold": 0.75,
+        "loose": 0.35,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "stepup",
+        "groveler",
+        "クアッドフィン",
+        "アップライトなフロントフィン"
+      ],
+      "source": "eFzrh3LEH_o-000"
+    },
+    {
+      "expression": "ターンでフィンが素早くしなり戻り、バネのように即座に反応が返ってくるキレ",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.9,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "ハニカムフィン",
+        "高剛性フィン"
+      ],
+      "source": "eFzrh3LEH_o-000"
+    },
+    {
+      "expression": "フィンのしなりが穏やかで、ターンの返りがワンテンポ遅くマイルドに感じる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.2,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "egg",
+        "midlength",
+        "プラスチックフィン",
+        "高フレックス"
+      ],
+      "source": "eFzrh3LEH_o-000"
+    },
+    {
+      "expression": "グラスフィンの自然なしなりで、良い波でもターンがなめらかに流れていく",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.85,
+        "hold": 0.65,
+        "loose": 0.4,
+        "response": 0.55,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "stepup",
+        "singlepin",
+        "midlength",
+        "グラスフィン",
+        "中間フレックス"
+      ],
+      "source": "eFzrh3LEH_o-000"
+    },
+    {
+      "expression": "レイクの少ないフィンで、その場でクルッと向きを変えやすいピボット感",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.4,
+        "hold": 0.35,
+        "loose": 0.7,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "groveler",
+        "fish",
+        "アップライトフィン",
+        "低レイク",
+        "ナローベース"
+      ],
+      "source": "eFzrh3LEH_o-000"
+    },
+    {
+      "expression": "長めのシングルなのに、鋭いレールのおかげで思った以上に素直に向きを変えてくれる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "singlepin",
+        "midlength",
+        "シングルフィン",
+        "シャープなレール",
+        "ワイドベース",
+        "広めのノーズ",
+        "7'6\""
+      ],
+      "source": "AQRAfJy5UbI-000"
+    },
+    {
+      "expression": "絞ったテールが効いて、サイズのある波でも不安なくラインを張っていける",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.85,
+        "loose": 0.15,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "singlepin",
+        "stepup",
+        "ピンテール",
+        "絞ったテール",
+        "シャープなレール",
+        "シングルフィン"
+      ],
+      "source": "AQRAfJy5UbI-000"
+    },
+    {
+      "expression": "頭を少し振るだけで板がついてくる、わずかな体の動きに反応する軽快さ",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.6,
+        "response": 0.9,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "シングルからダブルへのコンケーブ",
+        "ノーズロッカー",
+        "テールロッカー",
+        "クアッドフィン",
+        "5'10\"ショート"
+      ],
+      "source": "AQRAfJy5UbI-000"
+    },
+    {
+      "expression": "センターフィンがない分、真ん中を水が抜けていき、引き止められずにスッと走り出す解放感",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.5,
+        "hold": 0.2,
+        "loose": 0.7,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "大きめのフィン",
+        "センターフィンなし"
+      ],
+      "source": "9-bRh4fF3nU-000"
+    },
+    {
+      "expression": "3本均等に効いたフィンで水を掴み、安定したまま軸を作ってクルッと回れる安心感",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.8,
+        "loose": 0.3,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "スラスター",
+        "トライフィン",
+        "均等サイズのフィン"
+      ],
+      "source": "9-bRh4fF3nU-000"
+    },
+    {
+      "expression": "小さなトレーラーが真ん中を少し支え、ツインの速さと抜けを残しつつ踏ん張りも効くドライブ感",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "groveler",
+        "fish",
+        "ツイン+トレーラー",
+        "2+1",
+        "小さいセンターフィン"
+      ],
+      "source": "9-bRh4fF3nU-000"
+    },
+    {
+      "expression": "極小の波でテールを解き放ち、ポケットの中で板をビュンと振り回せる軽やかさ",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.1,
+        "loose": 0.9,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "groveler",
+        "ツインフィン",
+        "小波向け",
+        "ルースなテール"
+      ],
+      "source": "9-bRh4fF3nU-000"
+    },
+    {
+      "expression": "跳ねるより、ラインをつないで波の上を流していく遊び方が似合う",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.85,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "singlepin",
+        "midlength",
+        "twin",
+        "厚めのレール",
+        "細いノーズ",
+        "1980年代アウトライン"
+      ],
+      "source": "povPKIdHSRE-000"
+    },
+    {
+      "expression": "丸く厚いレールで、誰が乗っても思い通りに操れる扱いやすさ",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.6,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "丸く厚めのレール",
+        "厚めのノーズ",
+        "ボリューム多め",
+        "トライフィン"
+      ],
+      "source": "povPKIdHSRE-000"
+    },
+    {
+      "expression": "ノーズが細く動きがシビアで、乗り手の繊細な操作を求めてくる",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "singlepin",
+        "細いノーズ",
+        "ピンテール寄りアウトライン",
+        "厚めのレール"
+      ],
+      "source": "povPKIdHSRE-000"
+    },
+    {
+      "expression": "一本ごとの癖を謎解きのように探りながら乗る面白さ",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.6,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "singlepin",
+        "performance",
+        "クラシックシェイプ",
+        "グラスオンフィン",
+        "ハンドシェイプ"
+      ],
+      "source": "povPKIdHSRE-000"
+    },
+    {
+      "expression": "ローロッカーで漕ぎ出しが速く、数回パンプすれば勢いがそのまま滑りに乗って伸びていく",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.4,
+        "response": 0.4,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "twin",
+        "ローロッカー",
+        "ワイドアウトライン",
+        "ショートレングス"
+      ],
+      "source": "eyTammi46XQ-000"
+    },
+    {
+      "expression": "幅広で深いスワローテールが速さを生みつつ、ゆったり流して大きく弧を描くクルージーな乗り味",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.7,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "ディープスワローテール",
+        "ワイドテール",
+        "フラットロッカー",
+        "レトロフィッシュ"
+      ],
+      "source": "eyTammi46XQ-000"
+    },
+    {
+      "expression": "ダラけた波でも横へ横へと加速し、セクションを軽々と飛び越えていく水平的な疾走感",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.3,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "ローロッカー",
+        "ワイドアウトライン",
+        "スワローテール"
+      ],
+      "source": "eyTammi46XQ-000"
+    },
+    {
+      "expression": "レールラインが短いぶんターンが小さくまとまり、縦への切り返しには少し窮屈さが残る",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.5,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "ショートレングス",
+        "短いレールライン",
+        "ワイドアウトライン"
+      ],
+      "source": "eyTammi46XQ-000"
+    },
+    {
+      "expression": "少し長いレールが効いて、ポケットの中でタイトかつ縦に鋭いラインを描ける",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "performance",
+        "パフォーマンスフィッシュ",
+        "長めのレールライン",
+        "絞ったテール"
+      ],
+      "source": "eyTammi46XQ-000"
+    },
+    {
+      "expression": "パンプ二回で加速し、レイバックや深いボトムターンから気持ちよく伸びていく",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.7,
+        "hold": 0.4,
+        "loose": 0.6,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "midlength",
+        "クラシックフィッシュ",
+        "ワイドテール",
+        "フラットロッカー"
+      ],
+      "source": "eyTammi46XQ-000"
+    },
+    {
+      "expression": "後ろ足をフィンの前から板の中心寄りへ送ると、重心が芯に乗ってすっと加速が伸びる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "log",
+        "シングルフィン",
+        "ミッドレングス",
+        "フロントフットトリム"
+      ],
+      "source": "JWTe2YNkuMQ-000"
+    },
+    {
+      "expression": "パンパン叩かず、体重移動とステップバックだけで弧を描いてターンをつないでいく",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.85,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "egg",
+        "シングルフィン",
+        "ステップバック",
+        "レールターン"
+      ],
+      "source": "JWTe2YNkuMQ-000"
+    },
+    {
+      "expression": "フィンを後ろへずらすと、くりくり動きすぎる落ち着きのなさが消えて、伸びのあるドライブが出る",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.75,
+        "loose": 0.15,
+        "response": 0.25,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "シングルフィン",
+        "フィン後方セット",
+        "細いフィンチップ",
+        "8.5〜9インチフィン"
+      ],
+      "source": "JWTe2YNkuMQ-000"
+    },
+    {
+      "expression": "フィンを少し前に出すと、硬く重かった板がふっと軽くなり向きを変えやすくなる",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.65,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "singlepin",
+        "シングルフィン",
+        "フィン前方セット"
+      ],
+      "source": "JWTe2YNkuMQ-000"
+    },
+    {
+      "expression": "とにかく速くて、乗るたびに笑ってしまうほど楽しい",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "twin",
+        "クアッドフィン",
+        "ツインフィン",
+        "コンケーブ"
+      ],
+      "source": "TYpijpDeYLI-000"
+    },
+    {
+      "expression": "ひと掻きで前に出て、誰よりも早く波に入れる",
+      "feel_axes": {
+        "glide": 0.95,
+        "flow": 0.4,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "egg",
+        "midlength",
+        "パドル力",
+        "ボリューム"
+      ],
+      "source": "TYpijpDeYLI-000"
+    },
+    {
+      "expression": "たくさん波を捕まえつつ、足元の操作にもちゃんと応えてくれる",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.65,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "groveler",
+        "ショートなミッドレングス",
+        "軽量コンストラクション"
+      ],
+      "source": "TYpijpDeYLI-000"
+    },
+    {
+      "expression": "軽くて反応がよく、ずっと新品のような弾む感触が続く",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "軽量",
+        "高強度コンストラクション"
+      ],
+      "source": "TYpijpDeYLI-000"
+    },
+    {
+      "expression": "小さくぐちゃぐちゃな波でも気負わず楽しく乗れる懐の深さ",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.5,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "twin",
+        "midlength",
+        "groveler",
+        "ツインフィン",
+        "ミッドレングス"
+      ],
+      "source": "TYpijpDeYLI-000"
+    },
+    {
+      "expression": "レールがしっかり噛んで、ぐいぐい前へ押し出すドライブ感",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.9,
+        "loose": 0.2,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "stepup",
+        "ホールド",
+        "ドライブ"
+      ],
+      "source": "TYpijpDeYLI-000"
+    },
+    {
+      "expression": "ツインの軽快な抜け感はそのままに、小さなトレーラーが加わってほんの少し足元が落ち着く",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.65,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツイン+トレーラー",
+        "2+1フィン"
+      ],
+      "source": "M4CuYUnAUkw-001"
+    },
+    {
+      "expression": "リップに当てると縦に立ち上がり、テールがスッと抜けるのに滑りすぎない絶妙な解放感",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.7,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "groveler",
+        "ツインキール",
+        "面積を削ったフィン",
+        "やや絞ったテール",
+        "ノーズロッカー強め"
+      ],
+      "source": "ZI2tYaDUkfM-000"
+    },
+    {
+      "expression": "ノーズの跳ね上げが効いて、掘れた波の急なテイクオフでも刺さらず落ち着いて降りられる",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.4,
+        "hold": 0.6,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "performance",
+        "stepup",
+        "ノーズロッカー強め",
+        "フォイルしたレール"
+      ],
+      "source": "ZI2tYaDUkfM-000"
+    },
+    {
+      "expression": "乗った瞬間からグイグイ加速するツインらしい推進力で、前足で速さを抑えるほど走る",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "ワイドテール",
+        "キールフィン"
+      ],
+      "source": "ZI2tYaDUkfM-000"
+    },
+    {
+      "expression": "ラウンドハウスで戻り、フラットはパンプで繋いで次のターンへと線が途切れない",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "groveler",
+        "ツインフィン",
+        "ワイドテール"
+      ],
+      "source": "ZI2tYaDUkfM-000"
+    },
+    {
+      "expression": "フィッシュなのにバックハンドでも引っかからず、ポケットで鋭く切り返せる自在さ",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.6,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "performance",
+        "パフォーマンスフィッシュ",
+        "ロッカー強め",
+        "ツインキール"
+      ],
+      "source": "ZI2tYaDUkfM-000"
+    },
+    {
+      "expression": "吸い上がる掘れた波でもエアドロップからそのままチューブへ入っていける懐の深さ",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.7,
+        "loose": 0.3,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "stepup",
+        "fish",
+        "performance",
+        "ロッカー強め",
+        "フォイルしたレール"
+      ],
+      "source": "ZI2tYaDUkfM-000"
+    },
+    {
+      "expression": "何もしなくても勝手に加速していく、なめらかなダウン・ザ・ラインの伸び",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "midlength",
+        "フィッシュアウトライン",
+        "スムーズなボトム"
+      ],
+      "source": "lWXApGs6qNI-002"
+    },
+    {
+      "expression": "アップライトで先細りのトレーラーで板がほどけ、スピードを殺さず小さな弧で切り返せる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.45,
+        "loose": 0.7,
+        "response": 0.75,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "groveler",
+        "2+1フィン",
+        "レイク付き細いチップのトレーラー"
+      ],
+      "source": "lWXApGs6qNI-002"
+    },
+    {
+      "expression": "フラットな内側フォイルのリアフィンが掘れた波でもしっかり水を掴んで離さない",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.4,
+        "hold": 0.85,
+        "loose": 0.2,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "stepup",
+        "performance",
+        "クアッドフィン",
+        "フラットフォイル"
+      ],
+      "source": "lWXApGs6qNI-002"
+    },
+    {
+      "expression": "たるい波ではグリップを抜いたフィンで抜けが増え、板が流れるようにつながっていく",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.85,
+        "hold": 0.35,
+        "loose": 0.65,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "egg",
+        "クアッドフィン",
+        "80/20フォイル",
+        "小さめのクアッド"
+      ],
+      "source": "lWXApGs6qNI-002"
+    },
+    {
+      "expression": "スピードが乗るほどボード全体がピタッとレールに吸い付き、高速域でも暴れず操れる安心感",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.9,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "twin",
+        "stepup",
+        "fish",
+        "ソフトなカーブドレール",
+        "ピンチしたレール",
+        "フラットデッキ",
+        "ツインフィン"
+      ],
+      "source": "bRsyvtnHqwc-001"
+    },
+    {
+      "expression": "低速では浮力とルーズなフィンで遊べ、速くなると一転してロックインする二面性",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.6,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "groveler",
+        "ツインフィン",
+        "ボリューム多めのフラットデッキ",
+        "カーブドレール"
+      ],
+      "source": "bRsyvtnHqwc-001"
+    },
+    {
+      "expression": "鋭いテールエッジを支点に、高速からクルッとピボットして次のラインへ繋ぐ",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.6,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin",
+        "performance",
+        "fish",
+        "ナイフのように薄いテールレール",
+        "シャープなテールエッジ",
+        "ツインフィン"
+      ],
+      "source": "bRsyvtnHqwc-001"
+    },
+    {
+      "expression": "ホールドとリリースのちょうど中間、硬すぎず緩すぎないツインの効き具合",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.6,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ミッドレンジ配置のツインフィン"
+      ],
+      "source": "bRsyvtnHqwc-001"
+    },
+    {
+      "expression": "キール寄りのフィンで、ルーズさと引き換えにダウンザラインへ伸びるドライブ",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "stepup",
+        "キールアップライトフィン",
+        "ツインフィン"
+      ],
+      "source": "bRsyvtnHqwc-001"
+    },
+    {
+      "expression": "バレルの中でラインを崩さず、レールを預けて微調整だけで奥に居座れる感覚",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.4,
+        "hold": 0.95,
+        "loose": 0.1,
+        "response": 0.4,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "stepup",
+        "twin",
+        "singlepin",
+        "キールフィン",
+        "ロックインするレール"
+      ],
+      "source": "bRsyvtnHqwc-001"
+    },
+    {
+      "expression": "幅広のアウトラインのおかげで、たるんだフラットなセクションでもスッと前に進んでくれる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.4,
+        "hold": 0.2,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "ワイドアウトライン",
+        "ショートレングス",
+        "小波向け"
+      ],
+      "source": "a_HHob7YAeY-000"
+    },
+    {
+      "expression": "ヒップで絞ったテールのおかげで、波に当て込むと鋭角にスパッと上がっていける",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.4,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.85,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "ヒップテール",
+        "絞ったテール"
+      ],
+      "source": "a_HHob7YAeY-000"
+    },
+    {
+      "expression": "テール寄りのVが効いて、切り返しのときにレールがすんなり入っていく",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.75,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "シングルtoダブルコンケーブ",
+        "テールV"
+      ],
+      "source": "a_HHob7YAeY-000"
+    },
+    {
+      "expression": "大きめのフィンに替えたら、板が水面にピタッと張り付いて、弱い波でも重みのある走りになった",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.15,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "groveler",
+        "midlength",
+        "ラージフィン",
+        "スラスター"
+      ],
+      "source": "a_HHob7YAeY-000"
+    },
+    {
+      "expression": "パワーのないよれた波でもスイスイ走り抜け、弱いセクションでもしっかりカービングが描ける",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "ワイドアウトライン",
+        "小波向け"
+      ],
+      "source": "a_HHob7YAeY-000"
+    },
+    {
+      "expression": "ロング並みに軽く漕ぎ出せてテイクオフが早く、乗れる波の本数が自然と増える",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.4,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "glider",
+        "ミッドレングス",
+        "ボリュームのあるアウトライン"
+      ],
+      "source": "rdJNqFoBKYM-000"
+    },
+    {
+      "expression": "波に乗れば直進性が強く、自分で動かさなくても板が勝手に前へ走ってくれる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.5,
+        "hold": 0.55,
+        "loose": 0.15,
+        "response": 0.2,
+        "stillness": 0.85
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "glider",
+        "ミッドレングス",
+        "直進性の高いレール"
+      ],
+      "source": "rdJNqFoBKYM-000"
+    },
+    {
+      "expression": "板の重みを足裏に感じながら曲がっていくターンがたまらなく気持ちいい",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.8,
+        "hold": 0.65,
+        "loose": 0.25,
+        "response": 0.35,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "egg",
+        "ミッドレングス",
+        "重めの板",
+        "ミドルロッカー"
+      ],
+      "source": "rdJNqFoBKYM-000"
+    },
+    {
+      "expression": "長さがあるのにショート寄りの切り返しができ、ロング乗りでも鋭いターンを味わえる",
+      "feel_axes": {
+        "glide": 0.55,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.35,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "hplongboard",
+        "egg",
+        "ミッドレングス",
+        "スラスター寄りのフィン"
+      ],
+      "source": "rdJNqFoBKYM-000"
+    },
+    {
+      "expression": "ただ気持ちよく波に乗るという、サーフィンの原点の心地よさを膝から頭オーバーまで味わえる",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.65,
+        "hold": 0.5,
+        "loose": 0.25,
+        "response": 0.35,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "ミッドレングス",
+        "オールラウンド"
+      ],
+      "source": "rdJNqFoBKYM-000"
+    },
+    {
+      "expression": "ロッカーの強い板は足元でくるっと向きが変わりやすく、回すほど小回りが利く",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.5,
+        "response": 0.85,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "ハイロッカー",
+        "回転性重視"
+      ],
+      "source": "2_V89Og6Vo0-000"
+    },
+    {
+      "expression": "ベースが長く寝たフィンは真っ直ぐ押し出す力が強く、加速しながら伸びていく",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.75,
+        "loose": 0.15,
+        "response": 0.3,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "fish",
+        "singlepin",
+        "ロングベース",
+        "レイクの大きいフィン",
+        "ドライブ系フィン"
+      ],
+      "source": "2_V89Og6Vo0-000"
+    },
+    {
+      "expression": "回る板に回るフィンを重ねると反応が過敏になり、落ち着きなくせわしない乗り味になる",
+      "feel_axes": {
+        "glide": 0.1,
+        "flow": 0.2,
+        "hold": 0.15,
+        "loose": 0.8,
+        "response": 0.9,
+        "stillness": 0.0
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "ハイロッカー",
+        "アップライトフィン"
+      ],
+      "source": "2_V89Og6Vo0-000"
+    },
+    {
+      "expression": "走る板に走るフィンを足すと水に張り付いたように重く、曲がりたくても曲がらない",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.15,
+        "hold": 0.8,
+        "loose": 0.0,
+        "response": 0.05,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "log",
+        "glider",
+        "ローロッカー",
+        "ロングベースフィン"
+      ],
+      "source": "2_V89Og6Vo0-000"
+    },
+    {
+      "expression": "短いツインのくるくる回る軽さを、長いキールが支えて前へ走らせてくれる",
+      "feel_axes": {
+        "glide": 0.65,
+        "flow": 0.7,
+        "hold": 0.45,
+        "loose": 0.65,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "ツインフィン",
+        "キールフィン",
+        "短めレングス"
+      ],
+      "source": "2_V89Og6Vo0-000"
+    },
+    {
+      "expression": "小さく力のない波でも頑張らずに乗れて、ただ流して楽しめる気楽さ",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.3,
+        "response": 0.3,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "midlength",
+        "groveler",
+        "egg",
+        "ワイドテール",
+        "ボリューム多め",
+        "ミッドレングス"
+      ],
+      "source": "SoZH12UpuRA-000"
+    },
+    {
+      "expression": "大きめの板なのに、深く回り込むカットバックまで描き切れる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.8,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.5,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "groveler",
+        "Vダブルコンケーブ",
+        "クアッドフィン"
+      ],
+      "source": "SoZH12UpuRA-000"
+    },
+    {
+      "expression": "レールに倒すとすっと傾き、ボトムが弾むように持ち上げてくれる感覚",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "midlength",
+        "Vダブルコンケーブ",
+        "ワイドテール"
+      ],
+      "source": "SoZH12UpuRA-000"
+    },
+    {
+      "expression": "ツインにすると浮き上がりが増し、小さな弧でくるっと回れる軽さ",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.2,
+        "loose": 0.7,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "groveler",
+        "ツインフィン",
+        "ワイドテール"
+      ],
+      "source": "SoZH12UpuRA-000"
+    },
+    {
+      "expression": "一押しで止まらずにどこまでも滑り続ける、伸びのある走り",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.4,
+        "hold": 0.2,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "glider",
+        "egg",
+        "ローロッカー",
+        "ボリューム多め"
+      ],
+      "source": "SoZH12UpuRA-000"
+    },
+    {
+      "expression": "荒れた面のバンプを板の腹が吸収し、揺さぶられずにスーッと速さを保って走り続ける",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.15,
+        "response": 0.2,
+        "stillness": 0.85
+      },
+      "board_traits": [
+        "midlength",
+        "glider",
+        "egg",
+        "フレックスボトム",
+        "クッション性のある構造",
+        "ストリンガーレス"
+      ],
+      "source": "gvUfpHGUBhc-001"
+    },
+    {
+      "expression": "ターンで踏み込むとレールがしなってボトムが平らに近づき、加重しても失速せずに抜けていく",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.55,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "twin",
+        "シングルtoダブルコンケーブ",
+        "PU・ストリンガー構造",
+        "レールフレックス"
+      ],
+      "source": "gvUfpHGUBhc-001"
+    },
+    {
+      "expression": "後ろ足で踏むと板がたわんでロッカーが増し、ターンの弧に板そのものが沿っていく",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.75,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.65,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "performance",
+        "singlepin",
+        "hplongboard",
+        "高フレックス",
+        "テールロッカーの可変",
+        "ストリンガーレス"
+      ],
+      "source": "gvUfpHGUBhc-001"
+    },
+    {
+      "expression": "テイクオフでレールを入れても抜けず、長いレールラインがしっかり水を噛んで不安がない",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.4,
+        "hold": 0.85,
+        "loose": 0.15,
+        "response": 0.3,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "midlength",
+        "twin",
+        "fish",
+        "長いレールライン",
+        "キールフィン",
+        "7フィート前後",
+        "スワローテール"
+      ],
+      "source": "BnleC98Vtmg-002"
+    },
+    {
+      "expression": "バランスが完璧に整っていて、速さとコントロールが両立した触らずにいたい安定感",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "midlength",
+        "fish",
+        "バランスの取れたフィン位置",
+        "クアッド",
+        "ロングレール"
+      ],
+      "source": "BnleC98Vtmg-002"
+    },
+    {
+      "expression": "フィンが前寄りだとピーキーでスポーティ、後ろに下げると落ち着いて楽しく乗れる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.7,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "フィン位置後方",
+        "キールフィン"
+      ],
+      "source": "BnleC98Vtmg-002"
+    },
+    {
+      "expression": "スラスターやクアッドが、テールの抜ける本物のツインらしい遊び心ある乗り味に変わる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.3,
+        "loose": 0.75,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "キールフィン",
+        "ラウンドピンテール"
+      ],
+      "source": "BnleC98Vtmg-002"
+    },
+    {
+      "expression": "テールから遠すぎるフィン位置ではツインにすると落ち着きなくクネクネと暴れる",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.2,
+        "hold": 0.1,
+        "loose": 0.85,
+        "response": 0.6,
+        "stillness": 0.05
+      },
+      "board_traits": [
+        "twin",
+        "ツインフィン",
+        "フィン位置前方"
+      ],
+      "source": "BnleC98Vtmg-002"
+    },
+    {
+      "expression": "基本に立ち返らせてくれる板で、乗るだけで波に乗る楽しさが素直に戻ってくる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.4,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン"
+      ],
+      "source": "cbUr46_aEqY-000"
+    },
+    {
+      "expression": "短めのレングスなのに長さを忘れるほど伸びるドライブで、トップでもカーヴィングでも思い切り攻められる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin",
+        "performance",
+        "ツインフィン",
+        "フィン角度",
+        "攻撃型ツイン"
+      ],
+      "source": "cbUr46_aEqY-000"
+    },
+    {
+      "expression": "ツインらしい抜けの軽さでリラックスしつつ、ショート寄りの鋭い動きにも応えてくれる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.7,
+        "response": 0.7,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "groveler",
+        "ツインフィン",
+        "ニュートラルスタンス"
+      ],
+      "source": "cbUr46_aEqY-000"
+    },
+    {
+      "expression": "広いノーズで波の力を余さず拾い、細く伸びたテールが安定させて加速がどこまでも続く",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.7,
+        "hold": 0.7,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "twin",
+        "singlepin",
+        "midlength",
+        "ピンテール",
+        "ツインフィン",
+        "ワイドノーズ"
+      ],
+      "source": "cbUr46_aEqY-000"
+    },
+    {
+      "expression": "力を抜いて波のリズムに身を任せればいい、と板が語りかけてくるような委ねる感覚",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.2,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "singlepin",
+        "midlength",
+        "twin",
+        "ピンテール",
+        "クラシカルアウトライン"
+      ],
+      "source": "cbUr46_aEqY-000"
+    },
+    {
+      "expression": "一掻きでスッと走り出し、ライン上をぐんぐん加速していくフィッシュらしい伸び",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.35,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "ワイドアウトライン",
+        "ツインフィン",
+        "スワローテール"
+      ],
+      "source": "3AR0Vve4KPM-001"
+    },
+    {
+      "expression": "コンケーブからスピードと制御が湧き上がり、レールが水を掴む手応えを足裏で感じる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.3,
+        "response": 0.55,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "groveler",
+        "コンケーブ",
+        "ツインフィン",
+        "モダンフィッシュ"
+      ],
+      "source": "3AR0Vve4KPM-001"
+    },
+    {
+      "expression": "慣れ親しんだフィッシュの乗り味のまま、思いがけない鋭いターンまで描ける楽しさ",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.65,
+        "hold": 0.45,
+        "loose": 0.55,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "groveler",
+        "モダンフィッシュ",
+        "ツインフィン",
+        "短めサイジング"
+      ],
+      "source": "3AR0Vve4KPM-001"
+    },
+    {
+      "expression": "キールフィンを後ろ足で踏み込むと、ターンの出口でグッと押し出されるように加速する",
+      "feel_axes": {
+        "glide": 0.55,
+        "flow": 0.6,
+        "hold": 0.65,
+        "loose": 0.35,
+        "response": 0.5,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "キールフィン",
+        "ロングベース",
+        "レイク大",
+        "ツインフィン"
+      ],
+      "source": "3AR0Vve4KPM-001"
+    },
+    {
+      "expression": "軽くてエッジが効いた単フィンのロングは、長さを感じさせずスッと向きを変えやすい",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "hplongboard",
+        "シングルフィン",
+        "軽量",
+        "エッジの効いたレール"
+      ],
+      "source": "K2iHNA84vpE-000"
+    },
+    {
+      "expression": "7フィート台のシングルフィンでアップス&ダウンが楽にでき、自然とスピードに乗って走れる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "シングルフィン",
+        "7フィート台",
+        "薄いラウンドレール",
+        "スロット(チャンネル)"
+      ],
+      "source": "MVSjOjWxQGQ-000"
+    },
+    {
+      "expression": "前に体重を乗せるだけで次々と波をつかまえられる、気負わず本数を稼げる乗りやすさ",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.4,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "7フィート前後",
+        "シングルフィン",
+        "浮力"
+      ],
+      "source": "MVSjOjWxQGQ-000"
+    },
+    {
+      "expression": "テール幅のあるツインフィンで、板の向きを変える動きが驚くほど軽く楽に感じる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.3,
+        "loose": 0.7,
+        "response": 0.75,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "ワイドテール"
+      ],
+      "source": "MVSjOjWxQGQ-000"
+    },
+    {
+      "expression": "長めのツインで当て込むと勢いよく真上へ突き上がり、体が置いていかれるほど反応が鋭い",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.4,
+        "hold": 0.2,
+        "loose": 0.6,
+        "response": 0.85,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin",
+        "midlength",
+        "ツインフィン",
+        "7'5\""
+      ],
+      "source": "MVSjOjWxQGQ-000"
+    },
+    {
+      "expression": "ロングに乗った瞬間、ノーズの上で水面を飛んでいるような別世界の感覚",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.4,
+        "hold": 0.5,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "ノーズライダー",
+        "シングルフィン",
+        "ロングボード"
+      ],
+      "source": "MsrYg4nDeDE-000"
+    },
+    {
+      "expression": "イルカのように水の中を進み、力を使わずに膝波でも飛んでいるように滑る",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "log",
+        "glider",
+        "ロングボード",
+        "ラウンドレール",
+        "ボリュームのあるアウトライン"
+      ],
+      "source": "MsrYg4nDeDE-000"
+    },
+    {
+      "expression": "幅広のシングルフィンが波面と平行なラインを保ち、レールのしぶきとともにポケットへ持ち上げられる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.8,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "log",
+        "singlepin",
+        "幅広シングルフィン",
+        "ラウンドレール"
+      ],
+      "source": "MsrYg4nDeDE-000"
+    },
+    {
+      "expression": "トリムで波のスピードに同調すると、抵抗が消えて勝手に加速していく",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "log",
+        "glider",
+        "hplongboard",
+        "ローロッカー",
+        "シングルフィン",
+        "ロングボード"
+      ],
+      "source": "MsrYg4nDeDE-000"
+    },
+    {
+      "expression": "ストールやフェードで板を振り子のように揺らし、パチンコのように前へ弾き出される",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "シングルフィン",
+        "ロングボード",
+        "ノーズライダー"
+      ],
+      "source": "MsrYg4nDeDE-000"
+    },
+    {
+      "expression": "テールがポケットに吸い込まれ、毛布をかけられたように板が波面に張り付く安心感",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.4,
+        "hold": 0.9,
+        "loose": 0.0,
+        "response": 0.1,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "ラウンドレール",
+        "ノーズコンケーブ",
+        "ワイドテール"
+      ],
+      "source": "MsrYg4nDeDE-000"
+    },
+    {
+      "expression": "ハングテンは贅沢なストール、水の重みと浮力でシーソーのように宙に浮く",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.3,
+        "hold": 0.7,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.9
+      },
+      "board_traits": [
+        "log",
+        "ノーズライダー",
+        "ノーズコンケーブ",
+        "ヘビーウェイト"
+      ],
+      "source": "MsrYg4nDeDE-000"
+    },
+    {
+      "expression": "足裏の体重を土踏まずへわずかに移すだけで、ノーズの上でホバーボードのように浮遊できる",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.4,
+        "hold": 0.6,
+        "loose": 0.1,
+        "response": 0.4,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "ノーズライダー",
+        "シングルフィン"
+      ],
+      "source": "MsrYg4nDeDE-000"
+    },
+    {
+      "expression": "波に押しが足りないとエントリーロッカーが水を受け、走り出しがもたつく感覚",
+      "feel_axes": {
+        "glide": 0.15,
+        "flow": 0.3,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "midlength",
+        "パフォーマンスエントリーロッカー",
+        "ピンテール"
+      ],
+      "source": "-LnjBBRY0YA-000"
+    },
+    {
+      "expression": "水を押さずに小波の中をすっと滑り抜けていく、波に乗りやすい軽さ",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "groveler",
+        "フラットロッカー",
+        "モダンなボトムとレール",
+        "ロングレングス"
+      ],
+      "source": "-LnjBBRY0YA-000"
+    },
+    {
+      "expression": "長めの板なのに、少し大きい波ではテールに乗れば驚くほど小回りが利く",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.75,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "stepup",
+        "引き絞ったピンテール",
+        "パフォーマンス寄りのフィン配置",
+        "シックスチャンネル"
+      ],
+      "source": "-LnjBBRY0YA-000"
+    },
+    {
+      "expression": "フィン前に立ってパンプで加速し、ターン直前に後ろ足をキックへ移してピボットを効かせる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.65,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.6,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "hplongboard",
+        "ロッカー強め",
+        "ピンテール",
+        "足の踏み替え前提の長さ"
+      ],
+      "source": "-LnjBBRY0YA-000"
+    },
+    {
+      "expression": "早めにテイクオフでき、余裕が生まれて波の先の展開まで見渡せる落ち着き",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.6,
+        "hold": 0.55,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.65
+      },
+      "board_traits": [
+        "midlength",
+        "glider",
+        "hplongboard",
+        "ロングレングス",
+        "高いパフォーマンス上限"
+      ],
+      "source": "-LnjBBRY0YA-000"
+    },
+    {
+      "expression": "大きめの板らしくサーフィンをゆったりさせつつ、ストールしてバレルを待つ技も効く",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.65,
+        "hold": 0.65,
+        "loose": 0.35,
+        "response": 0.55,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "midlength",
+        "hplongboard",
+        "stepup",
+        "ピンテール",
+        "パフォーマンス寄りのアウトライン"
+      ],
+      "source": "-LnjBBRY0YA-000"
+    },
+    {
+      "expression": "掘れたインサイドでも面を駆け上がらず、波のカーブにぴたりと収まって噛み続ける",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.9,
+        "loose": 0.15,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "stepup",
+        "midlength",
+        "singlepin",
+        "引き絞ったピンテール",
+        "ロッカー強め",
+        "レールホールド"
+      ],
+      "source": "-LnjBBRY0YA-000"
+    },
+    {
+      "expression": "ショートから長めの板に乗り換えた瞬間、こんなに楽しい波乗りがあったのかと衝撃を受ける",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "ミッドレングス",
+        "ボリューム"
+      ],
+      "source": "lYzpZb1ITy8-000"
+    },
+    {
+      "expression": "長さがあるのにパワーゾーンを行き来しながらターンを刻める",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.8,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "twin",
+        "fish",
+        "ツインフィン",
+        "Vボトム",
+        "薄めのレール",
+        "ダブルコンケーブ"
+      ],
+      "source": "lYzpZb1ITy8-000"
+    },
+    {
+      "expression": "レールからレールへの切り替えがするっとつながり、軽快に動いてくれる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.9,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "twin",
+        "Vボトム",
+        "ダブルコンケーブ",
+        "薄めのレール",
+        "ツインフィン"
+      ],
+      "source": "lYzpZb1ITy8-000"
+    },
+    {
+      "expression": "テイクオフからボトムターンへの流れが途切れずなめらか",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "twin",
+        "Vボトム",
+        "ツインフィン"
+      ],
+      "source": "lYzpZb1ITy8-000"
+    },
+    {
+      "expression": "テールを蹴り込む急なターンはレールが引っかかり、受け付けない",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "log",
+        "長めのレングス",
+        "レール"
+      ],
+      "source": "lYzpZb1ITy8-000"
+    },
+    {
+      "expression": "何もしなくても横へフェイスを走り続けるクルージングの楽さ",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.9
+      },
+      "board_traits": [
+        "midlength",
+        "glider",
+        "egg",
+        "大きめのボリューム",
+        "シングルフィン+スタビライザー",
+        "2+1"
+      ],
+      "source": "lYzpZb1ITy8-000"
+    },
+    {
+      "expression": "フィンなしだとツルツル横に滑って、制御が効かない頼りなさ",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.2,
+        "hold": 0.0,
+        "loose": 0.9,
+        "response": 0.3,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "フィンレス",
+        "スライド"
+      ],
+      "source": "bg5pcEep7-A-000"
+    },
+    {
+      "expression": "センターフィンを支点に、テールが逃げる不安なく踏み込んで回せる",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "log",
+        "singlepin",
+        "midlength",
+        "シングルフィン",
+        "ピボットポイント",
+        "ロングレール"
+      ],
+      "source": "bg5pcEep7-A-000"
+    },
+    {
+      "expression": "サイドフィンの揚力でレールが波面に吸い寄せられ、トリムラインに留まる安心感",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.9,
+        "loose": 0.1,
+        "response": 0.4,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "performance",
+        "フォイル付きサイドフィン",
+        "レールエンゲージ"
+      ],
+      "source": "bg5pcEep7-A-000"
+    },
+    {
+      "expression": "センターフィンの抵抗がない分、ツインは直線で一気にスピードが伸びる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "ショートレール",
+        "ラウンドアウトライン"
+      ],
+      "source": "bg5pcEep7-A-000"
+    },
+    {
+      "expression": "支点とレールの食いつきが両立し、迷いなく強く踏み込めるターン",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "スラスター",
+        "トライフィン"
+      ],
+      "source": "bg5pcEep7-A-000"
+    },
+    {
+      "expression": "クアッドは掘れた波やビッグウェーブでもスピードを保ち、がっちり噛んで離さない",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.5,
+        "hold": 0.9,
+        "loose": 0.2,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "stepup",
+        "fish",
+        "groveler",
+        "クアッドフィン",
+        "ショートレール"
+      ],
+      "source": "bg5pcEep7-A-000"
+    },
+    {
+      "expression": "フィン間を水が抜けて、ツインより軽く向きを変えられる回しやすさ",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.5,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "クアッドフィン",
+        "フィン間の水抜け"
+      ],
+      "source": "bg5pcEep7-A-000"
+    },
+    {
+      "expression": "後ろ足に体重を預けて肩を開くだけで、板が勝手に向きを変えてくれる",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.6,
+        "hold": 0.3,
+        "loose": 0.4,
+        "response": 0.6,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "ロングボード",
+        "シングルフィン",
+        "ワイドテール"
+      ],
+      "source": "NVj9muvnuGk-001"
+    },
+    {
+      "expression": "後ろ足をインサイドレール寄りに置くと、板がくるっと素早く振り回せる",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.4,
+        "hold": 0.2,
+        "loose": 0.6,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "hplongboard",
+        "log",
+        "パフォーマンスロング",
+        "テールロッカー",
+        "ピボットターン"
+      ],
+      "source": "NVj9muvnuGk-001"
+    },
+    {
+      "expression": "逆方向に漕いで間を溜め、うねりが盛り上がる力を腹で感じながらクリティカルへ戻る高揚感",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "glider",
+        "ロングボード",
+        "フラットロッカー",
+        "高浮力"
+      ],
+      "source": "NVj9muvnuGk-001"
+    },
+    {
+      "expression": "立つ前の腹這いのまま手で板を押し込むだけで、スピードがぐんぐん乗ってくる",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "log",
+        "glider",
+        "ロングボード",
+        "ローロッカー",
+        "パドル性能"
+      ],
+      "source": "NVj9muvnuGk-001"
+    },
+    {
+      "expression": "ターンの出口でグンと前に押し出され、板を乾いた感覚で思い通りに操れる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.2,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "スラスター",
+        "3フィン",
+        "テールロッカー強め"
+      ],
+      "source": "OYhMbT0qdF4-000"
+    },
+    {
+      "expression": "レールに乗っていてもいなくても、真っ直ぐ突き進もうとするトラッキング感",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.4,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "ストレートなレールライン",
+        "フラットロッカー"
+      ],
+      "source": "OYhMbT0qdF4-000"
+    },
+    {
+      "expression": "テール寄りの絞ったアウトラインで、小さく鋭く切り返せるタイトな旋回感",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.9,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "カーブの強いテールアウトライン",
+        "テールキック",
+        "スラスター"
+      ],
+      "source": "OYhMbT0qdF4-000"
+    },
+    {
+      "expression": "丸く掘れたパワーのあるポケットに収まって、真上へのスナップが決まる軽快さ",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.7,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "ショートフィッシュ",
+        "テールロッカー",
+        "キールフィン"
+      ],
+      "source": "OYhMbT0qdF4-000"
+    },
+    {
+      "expression": "センターフィンがない分、抵抗がなくスピードが削がれずに走り続ける",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "低ドラッグ"
+      ],
+      "source": "OYhMbT0qdF4-000"
+    },
+    {
+      "expression": "ジャイロのように左右へ転がして、どちらのレールにもスッと入れる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.8,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "テールのVEE",
+        "ツインフィン"
+      ],
+      "source": "OYhMbT0qdF4-000"
+    },
+    {
+      "expression": "長いレールラインで弧を描くカーヴィーでよどみない流れ",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.9,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "midlength",
+        "fish",
+        "ツインフィン",
+        "フラットロッカー",
+        "長いレールライン"
+      ],
+      "source": "OYhMbT0qdF4-000"
+    },
+    {
+      "expression": "パワーの弱い緩い波だと、ツインが重く鈍くなり思うように曲がらない",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.2,
+        "hold": 0.3,
+        "loose": 0.3,
+        "response": 0.2,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "ツインフィン",
+        "フラットロッカー"
+      ],
+      "source": "OYhMbT0qdF4-000"
+    },
+    {
+      "expression": "小さく整った波で、安定感がありながら足元の操作にも素直に反応してくれる心地よさ",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.5,
+        "response": 0.75,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "ハイブリッドキール",
+        "後方寄りのフィン配置"
+      ],
+      "source": "BnleC98Vtmg-000"
+    },
+    {
+      "expression": "フィンが前寄りすぎるとテールが落ち着かず、ふらふらと暴れて定まらない",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.3,
+        "hold": 0.15,
+        "loose": 0.9,
+        "response": 0.6,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "アップライトツインフィン",
+        "前方寄りのフィンボックス",
+        "ワイドなフィン間隔"
+      ],
+      "source": "BnleC98Vtmg-000"
+    },
+    {
+      "expression": "小波でツインらしい遊び心を足して、いつもの板の乗り味にスパイスを効かせる楽しさ",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.7,
+        "response": 0.65,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "groveler",
+        "fish",
+        "ツインフィン",
+        "キールフィン",
+        "小波向け"
+      ],
+      "source": "BnleC98Vtmg-000"
+    },
+    {
+      "expression": "浮力たっぷりの大きめの板なのに、乗ると重さを感じず軽快にドリフトできる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.7,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "オーバーフロー気味のボリューム",
+        "短めの全長",
+        "ワイドアウトライン",
+        "クアッドフィン"
+      ],
+      "source": "v3hyujS94ys-000"
+    },
+    {
+      "expression": "テールが浮いて波を後ろから拾ってくれ、立つ前からスーッと滑り出す",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "groveler",
+        "midlength",
+        "egg",
+        "ボリュームのあるノーズ",
+        "ファンボード風ノーズアウトライン",
+        "厚めのボディ"
+      ],
+      "source": "v3hyujS94ys-000"
+    },
+    {
+      "expression": "体積はあってもレールが薄く落としてあるので、すっとレールを入れてクルーズできる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.7,
+        "hold": 0.7,
+        "loose": 0.3,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "薄いレール",
+        "ダウンレール",
+        "高ボリューム"
+      ],
+      "source": "v3hyujS94ys-000"
+    },
+    {
+      "expression": "短く幅を持たせた板は海の中での取り回しが軽く、反転も波への引っかかりも早い",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.5,
+        "response": 0.7,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "短めの全長",
+        "ワイドアウトライン"
+      ],
+      "source": "v3hyujS94ys-000"
+    },
+    {
+      "expression": "パドルは楽なのに乗ってからはショートの動き、足の意図通りにペシッと向きが変わりストレスがない",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.9,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "midlength",
+        "コンケーブボトム",
+        "トライ/ツインスタビ",
+        "フィンポジション調整"
+      ],
+      "source": "v3hyujS94ys-000"
+    },
+    {
+      "expression": "絞り込んだテールのおかげで足元で板がくるっと向きを変えやすい",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.4,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "絞ったテール",
+        "強めのテールキック",
+        "クアッドフィン"
+      ],
+      "source": "1UiKbUUsVwc-000"
+    },
+    {
+      "expression": "掘れた波でもフィンがしっかり噛み、トップから一気に降りても抜けない安心感",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.4,
+        "hold": 0.85,
+        "loose": 0.15,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "stepup",
+        "performance",
+        "クアッドフィン",
+        "薄いテール",
+        "テールキック"
+      ],
+      "source": "1UiKbUUsVwc-000"
+    },
+    {
+      "expression": "何もしなくても勝手に加速して、体が置いていかれるほどスピードが乗る",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "絞ったテール",
+        "クアッドフィン"
+      ],
+      "source": "1UiKbUUsVwc-000"
+    },
+    {
+      "expression": "後ろ足の真下にフィンがあり、踏んだ分だけ素直に板が反応する操作感",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.4,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "twin",
+        "後方寄りフィン位置",
+        "クアッドフィン"
+      ],
+      "source": "1UiKbUUsVwc-000"
+    },
+    {
+      "expression": "漕げばすっと進み、早めに立てて、力まずにボトムもトップも回せる",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.7,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.5,
+        "stillness": 0.55
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "midlength",
+        "ツインフィン",
+        "フィッシュボトム",
+        "長め7'2"
+      ],
+      "source": "1UiKbUUsVwc-000"
+    },
+    {
+      "expression": "癖がなく素直で、足腰に頼らずとも軽くターンが描ける優しさ",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.5,
+        "stillness": 0.65
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "egg",
+        "ツインフィン",
+        "クラシックアウトライン"
+      ],
+      "source": "1UiKbUUsVwc-000"
+    },
+    {
+      "expression": "波の上で板がどっしり落ち着いていて、楽しむ余裕が生まれる安定感",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "twin",
+        "midlength",
+        "egg",
+        "ツインフィン",
+        "ボリュームのある中央部"
+      ],
+      "source": "1UiKbUUsVwc-000"
+    },
+    {
+      "expression": "小さめの波でも板が勝手に走り出し、ラインに沿ってぐんぐん加速していく",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "groveler",
+        "ツインフィン",
+        "フィッシュアウトライン",
+        "ワイドテール"
+      ],
+      "source": "ZI2tYaDUkfM-001"
+    },
+    {
+      "expression": "ドロップ後のフラットやうねりのコブも止まらず乗り越えて、スピードを保ったまま走り続ける",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.75,
+        "hold": 0.45,
+        "loose": 0.25,
+        "response": 0.35,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "midlength",
+        "フラットなボトム",
+        "ボリュームあるアウトライン"
+      ],
+      "source": "ZI2tYaDUkfM-001"
+    },
+    {
+      "expression": "遅いタイミングで急な斜面に突っ込んでもノーズが刺さらず、安心して掘れた波に落ちていける",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.4,
+        "hold": 0.65,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.45
+      },
+      "board_traits": [
+        "fish",
+        "stepup",
+        "performance",
+        "ノーズロッカー強め"
+      ],
+      "source": "ZI2tYaDUkfM-001"
+    },
+    {
+      "expression": "バックサイドでもリップへの切り返しが鋭く決まり、逆向きの不利をまったく感じない",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.45,
+        "loose": 0.5,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "performance",
+        "ツインフィン",
+        "ショートレングス"
+      ],
+      "source": "ZI2tYaDUkfM-001"
+    },
+    {
+      "expression": "スピードが乗りすぎるとトップターンでテールが落ち着かずふらつき、少し信頼しきれない",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.4,
+        "hold": 0.2,
+        "loose": 0.75,
+        "response": 0.5,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "小さめのフィン面積"
+      ],
+      "source": "ZI2tYaDUkfM-001"
+    },
+    {
+      "expression": "ツインはグリップが控えめで、テールがスケートのように滑る危うさが小波を楽しくする",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.25,
+        "loose": 0.9,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "少ないフィン面積"
+      ],
+      "source": "nruoK8T_fJ8-000"
+    },
+    {
+      "expression": "刺激の少ない波でも、板の滑りやすさで自分からスリルを足して遊べる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.2,
+        "loose": 0.85,
+        "response": 0.65,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "groveler",
+        "ツインフィン",
+        "ルーズなテール"
+      ],
+      "source": "nruoK8T_fJ8-000"
+    },
+    {
+      "expression": "クアッドはサイドフィンがレールを波面に押し付け、テールが抜けずに速い波でもラインを張れる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.9,
+        "loose": 0.15,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "stepup",
+        "performance",
+        "クアッドフィン",
+        "レールエンゲージメント"
+      ],
+      "source": "nruoK8T_fJ8-000"
+    },
+    {
+      "expression": "センターフィンの安定と程よいレールの噛みで、少し掘れた波でも遊び心を残せる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.65,
+        "hold": 0.65,
+        "loose": 0.45,
+        "response": 0.65,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "performance",
+        "スラスター",
+        "センターフィン"
+      ],
+      "source": "nruoK8T_fJ8-000"
+    },
+    {
+      "expression": "直線的に引き伸ばしたアウトラインで、大きく長い弧を描いてゆったり回るターン",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.8,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "stepup",
+        "singlepin",
+        "midlength",
+        "ストレートアウトライン",
+        "ロングレール",
+        "大波向け"
+      ],
+      "source": "gvUfpHGUBhc-000"
+    },
+    {
+      "expression": "カーブの強いアウトラインで、小波の狭いポケットにきゅっと収まる小回り",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "twin",
+        "カーブの強いアウトライン",
+        "ショート&ワイド",
+        "小波向け"
+      ],
+      "source": "gvUfpHGUBhc-000"
+    },
+    {
+      "expression": "出だしは2速発進のように重いが、一度乗ればスピードを保ったまま運んでくれる",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "midlength",
+        "log",
+        "glider",
+        "フラットロッカー",
+        "トラベル重視"
+      ],
+      "source": "gvUfpHGUBhc-000"
+    },
+    {
+      "expression": "強いロッカーでも一回のパンプで1速発進のように一気に加速する",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.9,
+        "stillness": 0.0
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "ハイロッカー",
+        "掘れた波向け"
+      ],
+      "source": "gvUfpHGUBhc-000"
+    },
+    {
+      "expression": "テールに乗った瞬間に失速し、何度もパンプし直さないと次のターンへ行けないもどかしさ",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.1,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.5,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "3ステージロッカー",
+        "前足荷重"
+      ],
+      "source": "gvUfpHGUBhc-000"
+    },
+    {
+      "expression": "後ろ足の下が一番速く、ボトムからリップへ、着地してまたすぐ加速と途切れず繰り返せる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.9,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "twin",
+        "groveler",
+        "コンティニュアスロッカー",
+        "テール寄りフラット",
+        "後ろ足ドライブ"
+      ],
+      "source": "gvUfpHGUBhc-000"
+    },
+    {
+      "expression": "板の一番フラットな所に立つと、すっと走り出すスイートスポットがある",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.4,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "log",
+        "egg",
+        "フラットスポット",
+        "スイートスポット"
+      ],
+      "source": "gvUfpHGUBhc-000"
+    },
+    {
+      "expression": "サイドフィンが波の斜面に板を押し付け、そのグリップがそのままライン上の加速に変わる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.8,
+        "loose": 0.1,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "performance",
+        "twin",
+        "サイドフィン",
+        "トライフィン"
+      ],
+      "source": "M4CuYUnAUkw-000"
+    },
+    {
+      "expression": "シングルフィンは抵抗が少なく、ラインを速く流れながら一点を軸にふわりと回る",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.9,
+        "hold": 0.5,
+        "loose": 0.6,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "log",
+        "singlepin",
+        "midlength",
+        "シングルフィン",
+        "長いレールライン"
+      ],
+      "source": "M4CuYUnAUkw-000"
+    },
+    {
+      "expression": "大きなシングルフィンが波の背に尻を留めてくれるので、安心してノーズへ歩いていける",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.8,
+        "loose": 0.1,
+        "response": 0.1,
+        "stillness": 0.9
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "大型シングルフィン",
+        "ノーズライド"
+      ],
+      "source": "M4CuYUnAUkw-000"
+    },
+    {
+      "expression": "シングルの味わいにサイドの支えが加わり、ぐらつかず大きな弧をじっくり描くターンになる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.7,
+        "loose": 0.3,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "hplongboard",
+        "egg",
+        "2+1フィン",
+        "サイドバイト"
+      ],
+      "source": "M4CuYUnAUkw-000"
+    },
+    {
+      "expression": "センターの軸とサイドの噛みが釣り合い、強く踏めば小さな弧でスパッと抜けて切り返せる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.5,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "groveler",
+        "スラスター",
+        "トライフィン"
+      ],
+      "source": "M4CuYUnAUkw-000"
+    },
+    {
+      "expression": "センターフィンがない分、足元がスケートのように軽く速く、くるっと小回りが利く",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.9,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "大きめのフィン"
+      ],
+      "source": "M4CuYUnAUkw-000"
+    },
+    {
+      "expression": "大きなツインフィンが波に深く食い込み、高いラインを張ったまま波の力で加速していく",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.5,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "大きめのフィン"
+      ],
+      "source": "M4CuYUnAUkw-000"
+    },
+    {
+      "expression": "薄いレールが波のフェイスに深く食い込み、スピードが乗るほど下り坂の自転車のように安定する",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.9,
+        "loose": 0.1,
+        "response": 0.6,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "stepup",
+        "performance",
+        "midlength",
+        "ピンチドレール",
+        "薄いレール",
+        "ハードエッジ"
+      ],
+      "source": "QnJh8kAE_vM-001"
+    },
+    {
+      "expression": "厚く柔らかいレールが補助輪のように支えてくれ、低速でもふらつかない",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.4,
+        "hold": 0.5,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "egg",
+        "midlength",
+        "log",
+        "フルレール",
+        "エッギーレール",
+        "厚いレール"
+      ],
+      "source": "QnJh8kAE_vM-001"
+    },
+    {
+      "expression": "レールはしっかり入るのに浮力で抜けて、フラットもそのまま走り続けられる寛容さ",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.7,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "groveler",
+        "フルレール",
+        "60/40レール",
+        "ハードエッジへのトランジション"
+      ],
+      "source": "QnJh8kAE_vM-001"
+    },
+    {
+      "expression": "厚いレールのフィッシュでグリップが抜け、スケートのように滑る自由な遊び心",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.2,
+        "loose": 0.9,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "厚いレール",
+        "平行なアウトライン",
+        "ツインフィン"
+      ],
+      "source": "QnJh8kAE_vM-001"
+    },
+    {
+      "expression": "ピンチドレールのフィッシュは難しいが、乗りこなせば思い通りに切り返せる手応えがある",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.5,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "ピンチドレール",
+        "スワローテール",
+        "平行なアウトライン"
+      ],
+      "source": "QnJh8kAE_vM-001"
+    },
+    {
+      "expression": "最大のスピードと確かなコントロールが噛み合い、速く滑らかにラインがつながる",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.9,
+        "hold": 0.7,
+        "loose": 0.3,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "レールトランジション",
+        "60/40レール"
+      ],
+      "source": "QnJh8kAE_vM-001"
+    },
+    {
+      "expression": "2+1のフィン構成で、小波でも板をくるっと軸回転させられる軽さ",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.7,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "midlength",
+        "twin",
+        "groveler",
+        "2+1フィン",
+        "ツイン+小型トレーラー",
+        "ピンチドレール"
+      ],
+      "source": "COuUbc2pt0Y-000"
+    },
+    {
+      "expression": "ラインを駆け下りてハイラインを張り、そのまま回り込む流れが気持ちいい",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.8,
+        "hold": 0.7,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "ピンチドレール",
+        "ロールドデッキ",
+        "2+1フィン"
+      ],
+      "source": "COuUbc2pt0Y-000"
+    },
+    {
+      "expression": "長めでボリュームがあるのに、ポケットへきゅっと鋭く戻していける",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "midlength",
+        "groveler",
+        "薄いテール",
+        "ピンチドレール",
+        "ショートボード的レール"
+      ],
+      "source": "COuUbc2pt0Y-000"
+    },
+    {
+      "expression": "波は楽に拾えるのに、ミッドの曲がりにくさがなく速くて緩くて楽しい",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.6,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "groveler",
+        "fish",
+        "40L前後のボリューム",
+        "薄めのレール",
+        "ファイブフィン"
+      ],
+      "source": "COuUbc2pt0Y-000"
+    },
+    {
+      "expression": "何にでも応えてくれるような、キビキビ弾ける万能な乗り味",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "ファイブフィン",
+        "ピンチドレール",
+        "細いテール"
+      ],
+      "source": "COuUbc2pt0Y-000"
+    },
+    {
+      "expression": "一本のフィンがまっすぐ進ませ、じわっと体重を乗せて弧を描く落ち着いたターン",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "singlepin",
+        "midlength",
+        "log",
+        "シングルフィン",
+        "直進性"
+      ],
+      "source": "MlLCGTjdCko-000"
+    },
+    {
+      "expression": "幅広の大きなフィンがどっしり支え、ターンは重いがノーズへ歩いても板がぶれない",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.3,
+        "hold": 0.7,
+        "loose": 0.0,
+        "response": 0.1,
+        "stillness": 0.9
+      },
+      "board_traits": [
+        "log",
+        "ピボットフィン",
+        "シングルフィン",
+        "幅広フィン"
+      ],
+      "source": "MlLCGTjdCko-000"
+    },
+    {
+      "expression": "バナナ型に寝たフィンで、シングルでもターンがしなやかに回る",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.8,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "hplongboard",
+        "レイクフィン",
+        "シングルフィン"
+      ],
+      "source": "MlLCGTjdCko-000"
+    },
+    {
+      "expression": "真ん中に抵抗がなくスッと加速し、小回りがきいてタイトに切り返せる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.3,
+        "loose": 0.7,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "アップライトフィン"
+      ],
+      "source": "MlLCGTjdCko-000"
+    },
+    {
+      "expression": "横長のキールフィンで、ターンが前へ伸びて遠くまで運ばれる加速感",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.8,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "キールフィン",
+        "フィッシュテール",
+        "ツインフィン"
+      ],
+      "source": "MlLCGTjdCko-000"
+    },
+    {
+      "expression": "安定した踏ん張りとクイックな切り返しの両方があり、攻めても扱いやすい",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "トライフィン",
+        "スラスター"
+      ],
+      "source": "MlLCGTjdCko-000"
+    },
+    {
+      "expression": "速さを保ったまま大きく弧を描き、レールが食いついて抜けないドライブ感",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.8,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.5,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "stepup",
+        "performance",
+        "twin",
+        "クアッドフィン",
+        "レールサイドフィン"
+      ],
+      "source": "MlLCGTjdCko-000"
+    },
+    {
+      "expression": "短くても浮力たっぷりで、ラインを一気に加速しつつ足元の反応は鋭いまま",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "フラットデッキ",
+        "ショートレングス",
+        "ボリューム多め"
+      ],
+      "source": "9mJuUj6At00-001"
+    },
+    {
+      "expression": "落としたレールで板を倒し込め、ただ走るだけでなくリップを叩きにいける",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "performance",
+        "テーパードレール",
+        "ハードエッジ",
+        "スワローテール"
+      ],
+      "source": "9mJuUj6At00-001"
+    },
+    {
+      "expression": "ワイドなスワローの上でポイントからポイントへ転がるように切り返せる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "スワローテール",
+        "シングルコンケーブからスパイラルV",
+        "ワイドテール"
+      ],
+      "source": "9mJuUj6At00-001"
+    },
+    {
+      "expression": "ツインの緩さにクアッドのトレーラーが噛みを足し、遊びを残したまま踏ん張れる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.6,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "クアッドフィン",
+        "レトロフィッシュ"
+      ],
+      "source": "9mJuUj6At00-001"
+    },
+    {
+      "expression": "オフショアの面荒れでもレールが食いついたまま、滑ったり跳ねたりする不安がない",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.8,
+        "loose": 0.2,
+        "response": 0.5,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "ツインフィン",
+        "EPSコルク積層"
+      ],
+      "source": "9mJuUj6At00-001"
+    },
+    {
+      "expression": "踏み込むとしなって素早く弾き返し、足位置がずれても許してくれる一定のバネ感",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.7,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "スティッフフレックス",
+        "EPS",
+        "コルクデッキ"
+      ],
+      "source": "9mJuUj6At00-001"
+    },
+    {
+      "expression": "カーボンの弾けるようなポップで、スナップの瞬間にもう一段キレが出る",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.4,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.9,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "stepup",
+        "カーボンラップ",
+        "EPS"
+      ],
+      "source": "9mJuUj6At00-001"
+    },
+    {
+      "expression": "幅広テールに小さめツインだとフィンが足りず、ターンの入りでテールが抜けすぎて頼りない",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.2,
+        "hold": 0.1,
+        "loose": 0.9,
+        "response": 0.4,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "groveler",
+        "ワイドテール",
+        "ツインフィン",
+        "フィン間隔が広い",
+        "フィン面積不足"
+      ],
+      "source": "BnleC98Vtmg-001"
+    },
+    {
+      "expression": "サイクロンスウェルの一本、クアッドにハイブリッドキールで最高の波を乗り切れた",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.4,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "midlength",
+        "クアッド",
+        "ハイブリッドキール",
+        "ラウンドテール"
+      ],
+      "source": "BnleC98Vtmg-001"
+    },
+    {
+      "expression": "美しいターンを描けて、グリップが一度も抜けず全部コントロール下にある感覚",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.8,
+        "hold": 0.9,
+        "loose": 0.3,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "egg",
+        "midlength",
+        "fish",
+        "クアッド",
+        "近接フィン配置",
+        "コンバーチブルキール",
+        "ラウンドテール"
+      ],
+      "source": "BnleC98Vtmg-001"
+    },
+    {
+      "expression": "フィンが寄ったクアッドはツインやツインザーのような軽さで回れる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.6,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "egg",
+        "twin",
+        "fish",
+        "クアッド",
+        "クラスター配置",
+        "ツインザー的"
+      ],
+      "source": "BnleC98Vtmg-001"
+    },
+    {
+      "expression": "テイクオフ直後にレールをセットしても抜けず、ミッドでも安心して張れる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.9,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "7フィート",
+        "キールツイン",
+        "ラウンドピン"
+      ],
+      "source": "BnleC98Vtmg-001"
+    },
+    {
+      "expression": "センターフィンの抵抗がなく、長いラインを引きながらぐんぐん加速していく走り",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "midlength",
+        "クアッドフィン",
+        "センターフィンなし"
+      ],
+      "source": "ck5eLltSAnk-000"
+    },
+    {
+      "expression": "トップでくるっと軸回転し、テールがふっと解き放たれる抜け感",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.5,
+        "hold": 0.2,
+        "loose": 0.8,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "スラスター",
+        "フィン間隔が近い",
+        "レイク少なめのフィン"
+      ],
+      "source": "ck5eLltSAnk-000"
+    },
+    {
+      "expression": "ターンを終えてもレールが残り、ラインをもう一息引っぱり続けられる粘り",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.1,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "stepup",
+        "midlength",
+        "クアッドフィン",
+        "フィン間隔が広い"
+      ],
+      "source": "ck5eLltSAnk-000"
+    },
+    {
+      "expression": "左右への切り返しが小刻みに素早く決まる、軽くてルーズな足元",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.5,
+        "hold": 0.2,
+        "loose": 0.8,
+        "response": 0.9,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin",
+        "groveler",
+        "fish",
+        "トーイン強め",
+        "前寄りのフィン位置"
+      ],
+      "source": "ck5eLltSAnk-000"
+    },
+    {
+      "expression": "真っ直ぐ立ったフィンで板がぐいぐい前へ押し出されるドライブ感",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.7,
+        "loose": 0.1,
+        "response": 0.3,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "stepup",
+        "performance",
+        "トーイン少なめ",
+        "フィン間隔が広い"
+      ],
+      "source": "ck5eLltSAnk-000"
+    },
+    {
+      "expression": "スピードもルーズさも欲しいが、滑りすぎずテールにほどよい噛みが残る安心感",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.7,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "シングルチャネル",
+        "小さなトレーラーフィン"
+      ],
+      "source": "ck5eLltSAnk-000"
+    },
+    {
+      "expression": "脇の小さなフィンがレールを噛ませ、そこを起点に板がくるりと向きを変える",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.3,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "hplongboard",
+        "2+1",
+        "サイドバイト",
+        "シングルフィン小さめ"
+      ],
+      "source": "veWPRQXdEnI-000"
+    },
+    {
+      "expression": "寝かせたサイドフィンが、レールを入れた瞬間だけ効いてターンに食い込む",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.7,
+        "hold": 0.7,
+        "loose": 0.3,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "ボンザー",
+        "チャンネルボトム",
+        "サイドバイト"
+      ],
+      "source": "veWPRQXdEnI-000"
+    },
+    {
+      "expression": "前の小フィンが噛んで曲がり出し、ツインのゆるさが締まって長く効く",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.5,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインザー",
+        "メインフィン後方セット"
+      ],
+      "source": "veWPRQXdEnI-000"
+    },
+    {
+      "expression": "ツインの軽さは残しつつ、振れるテールを小さな後ろフィンがピタッと落ち着かせる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.5,
+        "response": 0.6,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインスタビ",
+        "スタビライザー"
+      ],
+      "source": "veWPRQXdEnI-000"
+    },
+    {
+      "expression": "サイドでえぐりつつ、小さめの後ろフィンでテールがすっと抜ける",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.7,
+        "hold": 0.6,
+        "loose": 0.6,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "スラスター",
+        "リアフィン小さめ"
+      ],
+      "source": "veWPRQXdEnI-000"
+    },
+    {
+      "expression": "サイドとセンターのフィンを詰めると、小回りの利く車のように素直に曲がりきれる",
+      "feel_axes": {
+        "glide": 0.3,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "hplongboard",
+        "midlength",
+        "2+1",
+        "フィン間隔指2本分"
+      ],
+      "source": "veWPRQXdEnI-000"
+    },
+    {
+      "expression": "フィンを前寄りに置くと、長い板でも短いシングルのように軽く向きが変わる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.6,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "hplongboard",
+        "singlepin",
+        "フィン前寄りセット",
+        "シングルフィン"
+      ],
+      "source": "veWPRQXdEnI-000"
+    },
+    {
+      "expression": "一、二回のパンプで加速し、寝かせたカービングから大きく回り込むボトムターンへ流れていく",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.8,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.3,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "クラシックフィッシュ",
+        "ワイドテール",
+        "ツインフィン"
+      ],
+      "source": "eyTammi46XQ-001"
+    },
+    {
+      "expression": "テールが絞られていて、ポケットの中で小さな弧を描くタイトなターンが決まる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "パフォーマンスフィッシュ",
+        "絞ったテール",
+        "ローロッカー"
+      ],
+      "source": "eyTammi46XQ-001"
+    },
+    {
+      "expression": "ロッカーが低くてパドルが楽、乗った瞬間からスッと加速して走り出す",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "ローロッカー",
+        "フラットなボトムカーブ"
+      ],
+      "source": "eyTammi46XQ-001"
+    },
+    {
+      "expression": "長めのレールラインを使ってレールでスピードを生み、リップへ縦に駆け上がれる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.8,
+        "loose": 0.3,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "パフォーマンスアウトライン",
+        "長めのレールライン",
+        "ローロッカー",
+        "細めのノーズ"
+      ],
+      "source": "eyTammi46XQ-001"
+    },
+    {
+      "expression": "短くて速く、ポケットにぴたりと収まりつつ波のラインに沿って横へ走りたがる",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "パフォーマンスフィッシュ",
+        "短めのレングス",
+        "ローロッカー"
+      ],
+      "source": "eyTammi46XQ-001"
+    },
+    {
+      "expression": "自分で数回パンプして加速し、ポケットで本気の一発ターンを決める充実感",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "パフォーマンスアウトライン",
+        "スモールウェーブ向け"
+      ],
+      "source": "eyTammi46XQ-001"
+    },
+    {
+      "expression": "小波では2+1にするとターンの抜けが軽くなり、ポケットで鋭く巻き込める自由さが出る",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.7,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "groveler",
+        "2+1フィン",
+        "ミッドレングス"
+      ],
+      "source": "COuUbc2pt0Y-001"
+    },
+    {
+      "expression": "サイズが上がるとスラスターにして安定感を得たくなる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.7,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "スラスター"
+      ],
+      "source": "COuUbc2pt0Y-001"
+    },
+    {
+      "expression": "軽くて振り回しやすく、ポケットでツインのミッドより一段タイトに回れるパフォーマンス寄りの感触",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "軽量素材",
+        "ミッドレングス",
+        "フィン選択可"
+      ],
+      "source": "COuUbc2pt0Y-001"
+    },
+    {
+      "expression": "6'8のミッドでもショートボード感覚でそのまま乗れる気軽さ",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.4,
+        "response": 0.6,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "groveler",
+        "ミッドレングス",
+        "6'8"
+      ],
+      "source": "COuUbc2pt0Y-001"
+    },
+    {
+      "expression": "板に体重を預けるだけで、乗っていること自体が心地よくなる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.9
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "log",
+        "ミッドレングス",
+        "ボリューム多め",
+        "長めのレングス"
+      ],
+      "source": "lAuKSj2hY5c-000"
+    },
+    {
+      "expression": "小波でも力まずにクルージングでき、波に運んでもらう感覚がある",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "glider",
+        "ミッドレングス",
+        "浮力のあるボリューム"
+      ],
+      "source": "lAuKSj2hY5c-000"
+    },
+    {
+      "expression": "何も立っていない緩いセクションでも、わずかな斜面さえあればスーッと走り抜ける",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.6,
+        "hold": 0.4,
+        "loose": 0.2,
+        "response": 0.2,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "midlength",
+        "glider",
+        "egg",
+        "ミッドレングス",
+        "長めのレールライン",
+        "フラット気味のロッカー"
+      ],
+      "source": "lAuKSj2hY5c-000"
+    },
+    {
+      "expression": "途中で失速せず、波の始まりから終わりまで丸ごと使い切れる",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.75,
+        "hold": 0.5,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "glider",
+        "log",
+        "ミッドレングス",
+        "長めのアウトライン"
+      ],
+      "source": "lAuKSj2hY5c-000"
+    },
+    {
+      "expression": "パドル力に余裕があり、ショート勢より沖で早く波をつかめる",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.1,
+        "response": 0.2,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "midlength",
+        "glider",
+        "egg",
+        "ミッドレングス",
+        "ボリューム多め"
+      ],
+      "source": "lAuKSj2hY5c-000"
+    },
+    {
+      "expression": "板の重みでグワッと押し出されるような、ショートにはないドライブ感",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.7,
+        "hold": 0.65,
+        "loose": 0.2,
+        "response": 0.35,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "glider",
+        "ミッドレングス",
+        "重めのボード",
+        "長いレール"
+      ],
+      "source": "lAuKSj2hY5c-000"
+    },
+    {
+      "expression": "テールを踏み込めば、大きい板でもショートのように振り上げてレイバックまで決められる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "groveler",
+        "hplongboard",
+        "ミッドレングス",
+        "スラスター寄りのテール",
+        "ステップバック前提"
+      ],
+      "source": "lAuKSj2hY5c-000"
+    },
+    {
+      "expression": "板自体がどんどん加速するので、パワーのある波ではむしろ抑えたくなるほどのスピード感",
+      "feel_axes": {
+        "glide": 0.9,
+        "flow": 0.4,
+        "hold": 0.3,
+        "loose": 0.4,
+        "response": 0.4,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "レトロフィッシュ",
+        "ワイドテール",
+        "クアッド"
+      ],
+      "source": "9mJuUj6At00-003"
+    },
+    {
+      "expression": "パッドのスイートスポットを外すとテールが引っかかり、ズブっと失速する",
+      "feel_axes": {
+        "glide": 0.2,
+        "flow": 0.2,
+        "hold": 0.5,
+        "loose": 0.1,
+        "response": 0.3,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "fish",
+        "ワイドテール",
+        "フィッシュ"
+      ],
+      "source": "9mJuUj6At00-003"
+    },
+    {
+      "expression": "足を板の中央寄りに置いたまま、スピードを乗せて大きく弧を描くカーヴ",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "fish",
+        "midlength",
+        "ワイドアウトライン",
+        "アーチバー"
+      ],
+      "source": "9mJuUj6At00-003"
+    },
+    {
+      "expression": "アップライトなクアッドでレールを思い切り踏み込んでも応えてくれる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.3,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "クアッドフィン",
+        "アップライトフィン"
+      ],
+      "source": "9mJuUj6At00-003"
+    },
+    {
+      "expression": "PUのほどよい重さでターンを長く引き伸ばす、クラシックでしっとりした乗り味",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.8,
+        "hold": 0.6,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "midlength",
+        "PU",
+        "クアッド"
+      ],
+      "source": "9mJuUj6At00-003"
+    },
+    {
+      "expression": "EPSはパキッとした弾きと軽快さがあり、ターンにポップ感が出る",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "groveler",
+        "EPS",
+        "クアッド"
+      ],
+      "source": "9mJuUj6At00-003"
+    },
+    {
+      "expression": "ベースの広いキールで速さを保ちつつ、深さがあるので大きめの波でもしっかり噛む",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.6,
+        "hold": 0.8,
+        "loose": 0.3,
+        "response": 0.4,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "モダンキールフィン",
+        "ツインフィン"
+      ],
+      "source": "9mJuUj6At00-003"
+    },
+    {
+      "expression": "アップライトなツインでテールが軽く抜け、速くて遊べるが制御は少しシビア",
+      "feel_axes": {
+        "glide": 0.7,
+        "flow": 0.5,
+        "hold": 0.3,
+        "loose": 0.9,
+        "response": 0.7,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "アップライトフィン"
+      ],
+      "source": "9mJuUj6At00-003"
+    },
+    {
+      "expression": "サイドカットの効いたレールがラウンドハウスでもしっかり食いつく",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.8,
+        "hold": 0.8,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "fish",
+        "twin",
+        "サイドカット",
+        "レール",
+        "ツインキール"
+      ],
+      "source": "9mJuUj6At00-003"
+    },
+    {
+      "expression": "フィッシュのように流れるスタイルで乗りつつ、ショートボード並みに動ける幅も持たせた乗り味",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.75,
+        "hold": 0.45,
+        "loose": 0.5,
+        "response": 0.65,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "twin",
+        "ワイドポイント前寄り",
+        "フィッシュ系アウトラインを絞ったシルエット",
+        "ワイドテール"
+      ],
+      "source": "lWXApGs6qNI-000"
+    },
+    {
+      "expression": "ツイン+トレーラーだとテール軸でくるっと回りたがり、幅広テールではそわそわ落ち着かない",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.4,
+        "hold": 0.25,
+        "loose": 0.75,
+        "response": 0.8,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツイン+トレーラー",
+        "ワイドテール",
+        "ピボット性"
+      ],
+      "source": "lWXApGs6qNI-000"
+    },
+    {
+      "expression": "クアッドに替えると幅広テールの揚力を2枚のフィンで受け、レールに寝かせて押し出す推進力と安定が生まれる",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.65,
+        "hold": 0.8,
+        "loose": 0.3,
+        "response": 0.55,
+        "stillness": 0.35
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "fish",
+        "クアッド",
+        "ワイドテール",
+        "レール重視のドライブ"
+      ],
+      "source": "lWXApGs6qNI-000"
+    },
+    {
+      "expression": "ねじれるフレックスがバネのように溜めて弾き、速さが溢れるのでレールtoレールで繋ぎ続けて乗りこなす",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.8,
+        "hold": 0.35,
+        "loose": 0.45,
+        "response": 0.6,
+        "stillness": 0.15
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "トーショナルフレックス",
+        "パラレルカーボン",
+        "速いアウトライン"
+      ],
+      "source": "lWXApGs6qNI-000"
+    },
+    {
+      "expression": "前のピボットフィンでポケットに板を置き、後ろのニュートラルフィンでレールに体重を預けてターンを戻す",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.75,
+        "hold": 0.7,
+        "loose": 0.4,
+        "response": 0.7,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "performance",
+        "groveler",
+        "twin",
+        "クアッド",
+        "フロント:ピボットフィン",
+        "リア:ニュートラルフィン"
+      ],
+      "source": "lWXApGs6qNI-000"
+    },
+    {
+      "expression": "体格に対して小さすぎる板でもバタつかず、幅広テールのおかげで全てが意のままに操れる",
+      "feel_axes": {
+        "glide": 0.45,
+        "flow": 0.55,
+        "hold": 0.6,
+        "loose": 0.4,
+        "response": 0.7,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "groveler",
+        "fish",
+        "ワイドテール",
+        "短めレングス",
+        "フルカーボンラップ"
+      ],
+      "source": "lWXApGs6qNI-000"
+    },
+    {
+      "expression": "速度を溜め込んで直線的に走り、大きな弧を描くミッドレングスの伸び",
+      "feel_axes": {
+        "glide": 0.85,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.15,
+        "response": 0.2,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "glider",
+        "ピンテール",
+        "ツインフィン",
+        "ロングレール"
+      ],
+      "source": "w2Urtwm6iDU-001"
+    },
+    {
+      "expression": "少し速度を抑えた分、掘れた波でもコントロールが効く安心感",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.5,
+        "hold": 0.7,
+        "loose": 0.3,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "短めのミッドレングス",
+        "スワングウェイト軽減"
+      ],
+      "source": "w2Urtwm6iDU-001"
+    },
+    {
+      "expression": "ミッドなのにショートのように回る、ボトムで鋭くピボットしてトップを叩ける感覚",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.5,
+        "response": 0.85,
+        "stillness": 0.1
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "groveler",
+        "スラスター",
+        "レイク系フィン",
+        "Vボトム"
+      ],
+      "source": "w2Urtwm6iDU-001"
+    },
+    {
+      "expression": "大きめのフィンでターン中にしっかり噛んでドライブが乗る手応え",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.65,
+        "hold": 0.85,
+        "loose": 0.2,
+        "response": 0.6,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "midlength",
+        "performance",
+        "stepup",
+        "スラスター",
+        "大きめレイクフィン"
+      ],
+      "source": "w2Urtwm6iDU-001"
+    },
+    {
+      "expression": "Vボトムで軽く傾けるだけでコロンとレールに乗り、ボトムターンが楽に入る",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.7,
+        "hold": 0.65,
+        "loose": 0.3,
+        "response": 0.7,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "midlength",
+        "singlepin",
+        "egg",
+        "Vボトム",
+        "レール入れやすさ"
+      ],
+      "source": "w2Urtwm6iDU-001"
+    },
+    {
+      "expression": "疲れていても早く波に乗れて、力まずに楽しめる頼れる一本",
+      "feel_axes": {
+        "glide": 0.75,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.2,
+        "response": 0.3,
+        "stillness": 0.75
+      },
+      "board_traits": [
+        "midlength",
+        "egg",
+        "glider",
+        "浮力",
+        "テイクオフの早さ"
+      ],
+      "source": "w2Urtwm6iDU-001"
+    },
+    {
+      "expression": "小波でもレールが落ち着いていて推進力が途切れず、狭いポケットでも技を入れにいける",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.5,
+        "hold": 0.6,
+        "loose": 0.3,
+        "response": 0.6,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "groveler",
+        "performance",
+        "小波用ショート",
+        "ワイドアウトライン",
+        "短めのレングス"
+      ],
+      "source": "gBPFQFpP_QI-000"
+    },
+    {
+      "expression": "漕いで乗ったら何もしなくても勝手に走ってくれる",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.5,
+        "hold": 0.4,
+        "loose": 0.4,
+        "response": 0.4,
+        "stillness": 0.7
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "ピンテール"
+      ],
+      "source": "gBPFQFpP_QI-000"
+    },
+    {
+      "expression": "絞ったテールのおかげで切り返しが素早く、きっかけひとつで向きが変わる",
+      "feel_axes": {
+        "glide": 0.4,
+        "flow": 0.6,
+        "hold": 0.5,
+        "loose": 0.5,
+        "response": 0.8,
+        "stillness": 0.2
+      },
+      "board_traits": [
+        "twin",
+        "performance",
+        "ピンテール",
+        "絞られたテール",
+        "ツインフィン"
+      ],
+      "source": "gBPFQFpP_QI-000"
+    },
+    {
+      "expression": "肩の力を抜いて流せるのに、仕掛けたいときはちゃんとアクションに応えてくれる心地よさ",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.7,
+        "hold": 0.4,
+        "loose": 0.5,
+        "response": 0.6,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "twin",
+        "fish",
+        "ツインフィン",
+        "ピンテール"
+      ],
+      "source": "gBPFQFpP_QI-000"
+    },
+    {
+      "expression": "性格の違う板から乗り換えても戸惑わない、クセがなく素直に乗れる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.5,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.5
+      },
+      "board_traits": [
+        "groveler",
+        "egg",
+        "小波用ハイブリッド",
+        "ボリューム多め"
+      ],
+      "source": "gBPFQFpP_QI-000"
+    },
+    {
+      "expression": "体の芯がまったくぶれず、慌てる瞬間がひとつもないまま板の上で動きが完結する落ち着き",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.6,
+        "hold": 0.6,
+        "loose": 0.1,
+        "response": 0.3,
+        "stillness": 0.8
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "シングルフィン",
+        "ロングボード",
+        "重めのボード"
+      ],
+      "source": "RRKw3HtTnQw-000"
+    },
+    {
+      "expression": "ノーズまで歩いて戻り、その流れのまま途切れずにターンへつながっていく感覚",
+      "feel_axes": {
+        "glide": 0.6,
+        "flow": 0.9,
+        "hold": 0.5,
+        "loose": 0.2,
+        "response": 0.4,
+        "stillness": 0.6
+      },
+      "board_traits": [
+        "log",
+        "hplongboard",
+        "シングルフィン",
+        "ノーズライダー",
+        "ロングボード"
+      ],
+      "source": "RRKw3HtTnQw-000"
+    },
+    {
+      "expression": "ゆったり優雅に舞っていながら、要所では鋭く一刺しするようにキレる",
+      "feel_axes": {
+        "glide": 0.5,
+        "flow": 0.8,
+        "hold": 0.5,
+        "loose": 0.3,
+        "response": 0.7,
+        "stillness": 0.4
+      },
+      "board_traits": [
+        "hplongboard",
+        "singlepin",
+        "シングルフィン",
+        "ロングボード"
+      ],
+      "source": "RRKw3HtTnQw-000"
+    },
+    {
+      "expression": "ロッカーの少ない重いシングルフィンのロングを振り回し、スピードを保ったまま美しく弧を描く",
+      "feel_axes": {
+        "glide": 0.8,
+        "flow": 0.8,
+        "hold": 0.6,
+        "loose": 0.3,
+        "response": 0.5,
+        "stillness": 0.3
+      },
+      "board_traits": [
+        "hplongboard",
+        "log",
+        "ローロッカー",
+        "シングルフィン",
+        "ロングボード",
+        "重めのボード"
+      ],
+      "source": "RRKw3HtTnQw-000"
     }
-  ],
-  "_note": "distill.py が生成。2026-12 初回分(Needessentials 25本)はボードIDの紐付けをレビューで補正済み"
+  ]
 }
