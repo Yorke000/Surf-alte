@@ -157,12 +157,12 @@ def evaluate(
 
 # --tune で探索するパラメータ空間(match.rank_boards の引数名と一致)
 TUNE_GRID: dict[str, list[float]] = {
-    "board_weight": [0.5, 0.6, 0.7, 0.8],
+    "board_weight": [0.4, 0.5, 0.6, 0.7],
     "center": [0.0, 0.3, 0.4, 0.5],
     "wave_weight": [0.3, 0.6, 0.8],
     "hint_bonus": [0.0, 0.08, 0.15],
     "class_penalty": [0.3, 0.45, 0.6],
-    "top_k_vocab": [6, 15, 30],
+    "top_n_vocab": [3, 5, 10],
 }
 
 

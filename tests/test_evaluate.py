@@ -64,3 +64,18 @@ def test_online_cache_roundtrip_and_cached_mode(tmp_path, monkeypatch, capsys):
     out = capsys.readouterr()
     assert calls == []
     assert "未翻訳の 1 件" in out.err
+
+
+def test_cached_online_accuracy_guard():
+    """保存済みの Claude 翻訳(実アプリと同じ翻訳)での精度が落ちていないこと。"""
+    from surf_feel import evaluate as ev
+
+    cache = ev.load_online_cache()
+    cases = [c for c in ev.load_cases() if c["text"] in cache]
+    if len(cases) < 20:
+        import pytest
+        pytest.skip("Claude 翻訳の保存結果がまだ少ない")
+    rep = ev.evaluate(cases, offline=False, feel_cache=cache)
+    s = rep.summary()
+    assert s["all"]["top1"] >= 0.9
+    assert s["all"]["top2"] >= 0.95

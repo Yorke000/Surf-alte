@@ -1,7 +1,7 @@
 """マッチングロジック。
 
 1. ユーザーのフィールベクトルと語彙辞書エントリの近傍検索
-2. ヒットした語彙群に紐づくボード特性を集計
+2. 板ごとに、紐づく語彙のうち最も近い数件との類似度を平均(語彙の件数に左右されない)
 3. ボードタイプ自体のフィールプロファイルとの類似度も加味してランキング
 4. 波質(自由記述・ホームポイント)とスキルで補正する(ガードレール)
 
@@ -20,13 +20,14 @@ from .models import BoardMatch, FeelVector, RiderProfile, VocabEntry
 from .textutil import term_hits
 
 # ボード自体のフィール類似度と、語彙経由の集計の混合比
-BOARD_WEIGHT = 0.7
-VOCAB_WEIGHT = 0.3
+BOARD_WEIGHT = 0.4
+VOCAB_WEIGHT = 0.6
 # 中心化コサインで各軸から引く値(0 なら生のコサイン)
 CENTER = 0.3
-# 近傍として数える語彙の件数。語彙が500件規模になり、6件だと似た語彙が
-# 1種類の板に固まって票が偏るので、広めに取って均す
-TOP_K_VOCAB = 30
+# 語彙からの得点: 板ごとに「いちばん近い語彙 N 件の類似度の平均」。
+# 近い語彙の「数」で票を数えると、蒸留で語彙の多い板(ミッドレングス 189件 など)が
+# それだけで勝ってしまう。平均なら語彙の件数に左右されない
+VOCAB_TOP_N = 5
 # 波質の適性をどれだけ効かせるか(0 で無視、1 で適性値をそのまま掛ける)
 WAVE_WEIGHT = 0.6
 
@@ -143,7 +144,7 @@ def rank_boards(
     feel: FeelVector,
     boards: dict[str, Board],
     vocab: list[VocabEntry],
-    top_k_vocab: int = TOP_K_VOCAB,
+    top_n_vocab: int = VOCAB_TOP_N,
     profile: RiderProfile | None = None,
     text: str = "",
     board_weight: float = BOARD_WEIGHT,
@@ -156,20 +157,21 @@ def rank_boards(
 
     profile / text を渡すと、波質とスキルの補正がかかる。
     """
-    matched = nearest_vocab(feel, vocab, top_k=int(top_k_vocab), center=center)
-
-    # 語彙経由の得票: 類似度(正の部分)を、その語彙が指すボードに配分する
-    vocab_votes: dict[str, float] = {bid: 0.0 for bid in boards}
-    vocab_hits: dict[str, list[VocabEntry]] = {bid: [] for bid in boards}
-    for entry, sim in matched:
-        if sim <= 0:
-            continue
+    # 板ごとに、紐づく語彙との類似度を集める
+    per_board: dict[str, list[tuple[float, VocabEntry]]] = {bid: [] for bid in boards}
+    for entry in vocab:
+        sim = similarity(feel, entry.feel_axes, center)
         for trait in entry.board_traits:
-            if trait in boards:
-                vocab_votes[trait] += sim
-                vocab_hits[trait].append(entry)
-
-    max_vote = max(vocab_votes.values()) or 1.0
+            if trait in per_board:
+                per_board[trait].append((sim, entry))
+    vocab_scores: dict[str, float] = {}
+    vocab_hits: dict[str, list[VocabEntry]] = {}
+    for bid, scored in per_board.items():
+        top = sorted(scored, key=lambda t: t[0], reverse=True)[: int(top_n_vocab)]
+        # 語彙のない板は中立(類似度0 → 0.5)
+        mean = sum(s for s, _ in top) / len(top) if top else 0.0
+        vocab_scores[bid] = (mean + 1.0) / 2.0
+        vocab_hits[bid] = [e for s, e in top if s > 0]
     waves = detect_waves_with_note(text, profile.wave_note if profile else "")
     skill = profile.skill if profile else None
     hints = board_hints(text)
@@ -179,8 +181,7 @@ def rank_boards(
     for bid, board in boards.items():
         # 類似度 -1〜1 を 0〜1 に寄せてから混合する
         board_sim = (similarity(feel, board.feel, center) + 1.0) / 2.0
-        vote = vocab_votes[bid] / max_vote
-        score = board_weight * board_sim + (1.0 - board_weight) * vote
+        score = board_weight * board_sim + (1.0 - board_weight) * vocab_scores[bid]
         if bid in hints:
             score += hint_bonus
         score *= wave_factor(board, waves, wave_weight)
