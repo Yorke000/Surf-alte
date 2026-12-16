@@ -95,6 +95,8 @@ surf-feel-web --port 8000 --offline
 ```bash
 surf-feel-eval              # 評価セット(dev 25件 / test 25件 + フィードバック)の top-1 / top-2 精度
 surf-feel-eval --failures   # 外したケースを表示
+surf-feel-eval --online     # Claude 翻訳で評価(結果は data/eval_feel_online.json に保存し、次回は使い回す)
+surf-feel-eval --cached     # 保存済みの Claude 翻訳で評価(API なし)
 surf-feel-eval --tune       # マッチングの重みを dev でグリッドサーチ
 surf-feel-learn --dry-run   # フィードバックから何を学ぶかを確認
 surf-feel-learn             # 学習して、精度が落ちなければ採用

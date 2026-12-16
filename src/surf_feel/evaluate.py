@@ -6,7 +6,8 @@ data/eval_cases.json(+ フィードバック由来の data/eval_cases_feedback.j
 
 使い方:
     surf-feel-eval                 # オフライン翻訳で dev/test/feedback を評価
-    surf-feel-eval --online        # Claude API で翻訳(ANTHROPIC_API_KEY が必要)
+    surf-feel-eval --online        # Claude API で翻訳(結果は保存して次回から使い回す)
+    surf-feel-eval --cached        # 保存済みの Claude 翻訳で評価(API なし)
     surf-feel-eval --failures      # 外したケースを一覧表示
 """
 
@@ -25,6 +26,43 @@ from .translate import translate
 
 EVAL_PATH = DATA_DIR / "eval_cases.json"
 FEEDBACK_EVAL_PATH = DATA_DIR / "eval_cases_feedback.json"
+# Claude 翻訳の結果(文章 → フィール)。一度払った翻訳を使い回し、API のない環境でも
+# オンライン翻訳での精度を再現・チューニングできるようにコミットしておく
+ONLINE_CACHE_PATH = DATA_DIR / "eval_feel_online.json"
+
+
+def load_online_cache(path: Path | None = None) -> dict[str, FeelVector]:
+    path = path or ONLINE_CACHE_PATH
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return {text: FeelVector(**feel) for text, feel in raw.get("feels", {}).items()}
+
+
+def save_online_cache(cache: dict[str, FeelVector], model: str, path: Path | None = None) -> None:
+    path = path or ONLINE_CACHE_PATH
+    data = {
+        "_note": "surf-feel-eval --online が保存する Claude 翻訳の結果。--cached で API なしに再評価できる",
+        "model": model,
+        "feels": {t: f.model_dump() for t, f in sorted(cache.items())},
+    }
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def fill_online_cache(cases: list[dict], cache: dict[str, FeelVector]) -> int:
+    """まだ翻訳していない文章だけ Claude で翻訳し、1件ごとに保存する。失敗しても途中まで残る。"""
+    from .translate import DEFAULT_MODEL
+
+    todo = [c["text"] for c in cases if c["text"] not in cache]
+    todo = list(dict.fromkeys(todo))
+    if not todo:
+        return 0
+    print(f"Claude で {len(todo)} 件を翻訳します({DEFAULT_MODEL}。1件あたり数秒〜十数秒)", file=sys.stderr)
+    for i, text in enumerate(todo, 1):
+        cache[text] = translate(text, offline=False)
+        save_online_cache(cache, DEFAULT_MODEL)
+        print(f"  [{i}/{len(todo)}] {text[:30]}", file=sys.stderr)
+    return len(todo)
 
 
 @dataclass
@@ -129,7 +167,10 @@ TUNE_GRID: dict[str, list[float]] = {
 
 
 def tune(
-    cases: list[dict], offline: bool = True, grid: dict[str, list[float]] | None = None
+    cases: list[dict],
+    offline: bool = True,
+    grid: dict[str, list[float]] | None = None,
+    feel_cache: dict[str, FeelVector] | None = None,
 ) -> tuple[dict[str, float], Report, Report]:
     """dev split でグリッドサーチし、最良パラメータと (dev, test) のレポートを返す。
 
@@ -142,7 +183,7 @@ def tune(
     boards, vocab = load_boards(), load_vocab()
     dev = [c for c in cases if c.get("split") in ("dev", "feedback")]
     test = [c for c in cases if c.get("split") == "test"]
-    cache: dict[str, FeelVector] = {}
+    cache: dict[str, FeelVector] = dict(feel_cache or {})
     from . import match as m
 
     defaults = {k: getattr(m, k.upper()) for k in grid}
@@ -189,7 +230,10 @@ def format_report(report: Report, boards: dict[str, Board], failures: bool) -> s
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="surf-feel-eval", description="提案精度を評価する")
-    parser.add_argument("--online", action="store_true", help="Claude API で翻訳する")
+    parser.add_argument("--online", action="store_true",
+                        help="Claude API で翻訳する(結果は data/eval_feel_online.json に保存し、次回は使い回す)")
+    parser.add_argument("--cached", action="store_true",
+                        help="保存済みの Claude 翻訳だけで評価する(API を呼ばない。未翻訳のケースは除外)")
     parser.add_argument("--failures", action="store_true", help="外したケースを表示")
     parser.add_argument("--json", action="store_true", help="サマリーをJSONで出力")
     parser.add_argument("--tune", action="store_true",
@@ -197,15 +241,30 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     boards = load_boards()
+    cases = load_cases()
+    cache: dict[str, FeelVector] | None = None
+    if args.online or args.cached:
+        cache = load_online_cache()
+        if args.online:
+            from .credentials import has_credentials
+            if not has_credentials():
+                print("Claude API の認証情報(APIキー / ant auth login)が見つかりません。", file=sys.stderr)
+                return 1
+            fill_online_cache(cases, cache)
+        else:
+            missing = [c for c in cases if c["text"] not in cache]
+            if missing:
+                print(f"(未翻訳の {len(missing)} 件は除外して評価します)", file=sys.stderr)
+            cases = [c for c in cases if c["text"] in cache]
     if args.tune:
-        params, dev_rep, test_rep = tune(load_cases(), offline=not args.online)
+        params, dev_rep, test_rep = tune(cases, feel_cache=cache)
         print("最良パラメータ(dev):", json.dumps(params))
         for name, rep in (("dev", dev_rep), ("test", test_rep)):
             print(f"  {name:<5} top1={Report.rate(rep.results, 'top1'):.0%}"
                   f"  top2={Report.rate(rep.results, 'top2'):.0%}")
         print("採用するなら src/surf_feel/match.py の定数を更新してください。")
         return 0
-    report = evaluate(load_cases(), boards=boards, offline=not args.online)
+    report = evaluate(cases, boards=boards, offline=cache is None, feel_cache=cache)
     if args.json:
         print(json.dumps(report.summary(), ensure_ascii=False, indent=2))
     else:

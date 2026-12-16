@@ -31,3 +31,36 @@ def test_tune_returns_params_on_small_grid():
     params, dev, test = tune(_base_cases(), grid=grid)
     assert set(params) == set(grid)
     assert dev.results and test.results
+
+
+def test_online_cache_roundtrip_and_cached_mode(tmp_path, monkeypatch, capsys):
+    """--online は翻訳を1件ずつ保存し、--cached は API なしでそれを使う。"""
+    from surf_feel import evaluate as ev
+    from surf_feel.models import FeelVector
+
+    monkeypatch.setattr(ev, "ONLINE_CACHE_PATH", tmp_path / "online.json")
+    calls = []
+
+    def fake_translate(text, offline=False, vocab=None, **kw):
+        calls.append(text)
+        return FeelVector(glide=0.9, flow=0.5, hold=0.6, loose=0.2, response=0.2, stillness=0.8)
+
+    monkeypatch.setattr(ev, "translate", fake_translate)
+    cases = [{"text": "a"}, {"text": "b"}, {"text": "a"}]
+    cache = {}
+    assert ev.fill_online_cache(cases, cache) == 2
+    assert calls == ["a", "b"]
+    assert set(ev.load_online_cache()) == {"a", "b"}
+    # 2回目は翻訳しない
+    assert ev.fill_online_cache(cases, ev.load_online_cache()) == 0
+
+    # --cached: 保存済みの文章だけで評価する(API は呼ばない)
+    calls.clear()
+    monkeypatch.setattr(ev, "load_cases", lambda: [
+        {"text": "a", "split": "dev", "accept": ["glider"]},
+        {"text": "zzz", "split": "dev", "accept": ["fish"]},
+    ])
+    assert ev.main(["--cached", "--json"]) == 0
+    out = capsys.readouterr()
+    assert calls == []
+    assert "未翻訳の 1 件" in out.err
