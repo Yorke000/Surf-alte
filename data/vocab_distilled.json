@@ -742,23 +742,6 @@
       "source": "vY3YUlUcg6w-001"
     },
     {
-      "expression": "大きいフィンはたるい波だと突っ張って重く、板がもたつく",
-      "feel_axes": {
-        "glide": 0.2,
-        "flow": 0.2,
-        "hold": 0.7,
-        "loose": 0.1,
-        "response": 0.2,
-        "stillness": 0.4
-      },
-      "board_traits": [
-        "log",
-        "シングルフィン",
-        "大きめフィン"
-      ],
-      "source": "vY3YUlUcg6w-001"
-    },
-    {
       "expression": "ノーズライドで板をしっかりロックしたい時は大きいフィンがテールを押さえ込んでくれる",
       "feel_axes": {
         "glide": 0.6,
@@ -2786,24 +2769,6 @@
       "source": "7XO3X-s7dVY-001"
     },
     {
-      "expression": "ハルの長い板にスラスターを付けると引きずられて重く、曲がりにくい",
-      "feel_axes": {
-        "glide": 0.3,
-        "flow": 0.2,
-        "hold": 0.6,
-        "loose": 0.1,
-        "response": 0.1,
-        "stillness": 0.4
-      },
-      "board_traits": [
-        "log",
-        "midlength",
-        "ハルボトム",
-        "スラスター"
-      ],
-      "source": "7XO3X-s7dVY-001"
-    },
-    {
       "expression": "硬めのフィンほど波の力を受け止め、サイズのある波でもレールがしっかり食いつく",
       "feel_axes": {
         "glide": 0.3,
@@ -3427,23 +3392,6 @@
         "ローロッカー",
         "フラットロッカー",
         "シングルコンケーブ"
-      ],
-      "source": "TlBnkBzbrg0-000"
-    },
-    {
-      "expression": "平らすぎる板は波のカーブに収まらず、ターンでレールが引っかかるようなぎこちなさが出る",
-      "feel_axes": {
-        "glide": 0.6,
-        "flow": 0.2,
-        "hold": 0.3,
-        "loose": 0.1,
-        "response": 0.2,
-        "stillness": 0.3
-      },
-      "board_traits": [
-        "groveler",
-        "fish",
-        "ローロッカー"
       ],
       "source": "TlBnkBzbrg0-000"
     },
@@ -5525,24 +5473,6 @@
       "source": "2_V89Og6Vo0-000"
     },
     {
-      "expression": "走る板に走るフィンを足すと水に張り付いたように重く、曲がりたくても曲がらない",
-      "feel_axes": {
-        "glide": 0.5,
-        "flow": 0.15,
-        "hold": 0.8,
-        "loose": 0.0,
-        "response": 0.05,
-        "stillness": 0.5
-      },
-      "board_traits": [
-        "log",
-        "glider",
-        "ローロッカー",
-        "ロングベースフィン"
-      ],
-      "source": "2_V89Og6Vo0-000"
-    },
-    {
       "expression": "短いツインのくるくる回る軽さを、長いキールが支えて前へ走らせてくれる",
       "feel_axes": {
         "glide": 0.65,
@@ -6227,25 +6157,6 @@
       "source": "MsrYg4nDeDE-000"
     },
     {
-      "expression": "波に押しが足りないとエントリーロッカーが水を受け、走り出しがもたつく感覚",
-      "feel_axes": {
-        "glide": 0.15,
-        "flow": 0.3,
-        "hold": 0.4,
-        "loose": 0.2,
-        "response": 0.4,
-        "stillness": 0.1
-      },
-      "board_traits": [
-        "performance",
-        "stepup",
-        "midlength",
-        "パフォーマンスエントリーロッカー",
-        "ピンテール"
-      ],
-      "source": "-LnjBBRY0YA-000"
-    },
-    {
       "expression": "水を押さずに小波の中をすっと滑り抜けていく、波に乗りやすい軽さ",
       "feel_axes": {
         "glide": 0.8,
@@ -6437,24 +6348,6 @@
         "twin",
         "Vボトム",
         "ツインフィン"
-      ],
-      "source": "lYzpZb1ITy8-000"
-    },
-    {
-      "expression": "テールを蹴り込む急なターンはレールが引っかかり、受け付けない",
-      "feel_axes": {
-        "glide": 0.4,
-        "flow": 0.5,
-        "hold": 0.6,
-        "loose": 0.1,
-        "response": 0.2,
-        "stillness": 0.3
-      },
-      "board_traits": [
-        "midlength",
-        "log",
-        "長めのレングス",
-        "レール"
       ],
       "source": "lYzpZb1ITy8-000"
     },
@@ -6814,24 +6707,6 @@
         "ツインフィン",
         "フラットロッカー",
         "長いレールライン"
-      ],
-      "source": "OYhMbT0qdF4-000"
-    },
-    {
-      "expression": "パワーの弱い緩い波だと、ツインが重く鈍くなり思うように曲がらない",
-      "feel_axes": {
-        "glide": 0.3,
-        "flow": 0.2,
-        "hold": 0.3,
-        "loose": 0.3,
-        "response": 0.2,
-        "stillness": 0.3
-      },
-      "board_traits": [
-        "performance",
-        "groveler",
-        "ツインフィン",
-        "フラットロッカー"
       ],
       "source": "OYhMbT0qdF4-000"
     },
@@ -8710,23 +8585,6 @@
       "source": "9mJuUj6At00-003"
     },
     {
-      "expression": "パッドのスイートスポットを外すとテールが引っかかり、ズブっと失速する",
-      "feel_axes": {
-        "glide": 0.2,
-        "flow": 0.2,
-        "hold": 0.5,
-        "loose": 0.1,
-        "response": 0.3,
-        "stillness": 0.1
-      },
-      "board_traits": [
-        "fish",
-        "ワイドテール",
-        "フィッシュ"
-      ],
-      "source": "9mJuUj6At00-003"
-    },
-    {
       "expression": "足を板の中央寄りに置いたまま、スピードを乗せて大きく弧を描くカーヴ",
       "feel_axes": {
         "glide": 0.6,
@@ -9253,5 +9111,6 @@
       ],
       "source": "RRKw3HtTnQw-000"
     }
-  ]
+  ],
+  "_note": " / 2回目(日本語・英語の検索ワード63本): 不満・欠点だけを語る8件をレビューで除外"
 }

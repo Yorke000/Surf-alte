@@ -20,10 +20,13 @@ from .models import BoardMatch, FeelVector, RiderProfile, VocabEntry
 from .textutil import term_hits
 
 # ボード自体のフィール類似度と、語彙経由の集計の混合比
-BOARD_WEIGHT = 0.6
-VOCAB_WEIGHT = 0.4
+BOARD_WEIGHT = 0.7
+VOCAB_WEIGHT = 0.3
 # 中心化コサインで各軸から引く値(0 なら生のコサイン)
 CENTER = 0.3
+# 近傍として数える語彙の件数。語彙が500件規模になり、6件だと似た語彙が
+# 1種類の板に固まって票が偏るので、広めに取って均す
+TOP_K_VOCAB = 30
 # 波質の適性をどれだけ効かせるか(0 で無視、1 で適性値をそのまま掛ける)
 WAVE_WEIGHT = 0.6
 
@@ -45,7 +48,7 @@ def length_classes(text: str) -> set[str]:
 
 
 # 自由記述に板の種類が出てきたら、その「気持ちよかった瞬間」を生んだ板として加点する
-HINT_BONUS = 0.08
+HINT_BONUS = 0.15
 BOARD_TERMS: dict[str, list[str]] = {
     "log": ["ロングボード", "ロングで", "ロングでも", "ロングなのに", "9フィート", "ログ", "ノーズライド",
             "ハングファイブ", "ハングテン", "クロスステップ"],
@@ -140,7 +143,7 @@ def rank_boards(
     feel: FeelVector,
     boards: dict[str, Board],
     vocab: list[VocabEntry],
-    top_k_vocab: int = 6,
+    top_k_vocab: int = TOP_K_VOCAB,
     profile: RiderProfile | None = None,
     text: str = "",
     board_weight: float = BOARD_WEIGHT,
@@ -153,7 +156,7 @@ def rank_boards(
 
     profile / text を渡すと、波質とスキルの補正がかかる。
     """
-    matched = nearest_vocab(feel, vocab, top_k=top_k_vocab, center=center)
+    matched = nearest_vocab(feel, vocab, top_k=int(top_k_vocab), center=center)
 
     # 語彙経由の得票: 類似度(正の部分)を、その語彙が指すボードに配分する
     vocab_votes: dict[str, float] = {bid: 0.0 for bid in boards}
