@@ -7,7 +7,7 @@ FeelVector が全モジュール共通の通貨。自由記述も、語彙辞書
 from __future__ import annotations
 
 import math
-from typing import Literal
+from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -97,7 +97,7 @@ class Twist(BaseModel):
     base_is_current: bool = Field(description="いま乗っている板に対する提案か")
     headline: str
     fin_ideas: list[FinIdea] = Field(default_factory=list)
-    next_board: NextBoard | None = None
+    next_board: Optional[NextBoard] = None
 
 
 class Proposal(BaseModel):
@@ -112,4 +112,4 @@ class Proposal(BaseModel):
     secondary_board_id: str
     secondary_reason: str
     usage_note: str = Field(default="", description="第2候補との使い分け")
-    twist: Twist | None = Field(default=None, description="一捻り(フィンの変更・次の一本)")
+    twist: Optional[Twist] = Field(default=None, description="一捻り(フィンの変更・次の一本)")

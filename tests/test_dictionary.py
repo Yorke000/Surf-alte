@@ -40,3 +40,12 @@ def test_every_board_has_vocab():
     vocab = load_vocab()
     covered = {t for e in vocab for t in e.board_traits}
     assert set(boards) <= covered
+
+
+def test_models_avoid_pipe_union_for_python39():
+    """pydantic は実行時に型を評価するため、Python 3.9 では `X | None` が使えない。"""
+    import re
+    from pathlib import Path
+
+    src = (Path(__file__).resolve().parents[1] / "src" / "surf_feel" / "models.py").read_text(encoding="utf-8")
+    assert not re.search(r"^\s+\w+: [^=\n]*\|", src, re.M), "models.py では Optional[...] を使う"
