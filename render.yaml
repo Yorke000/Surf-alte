@@ -13,9 +13,10 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.8"
+      # フィードバックの保存先。知らない人の文章を含むので、非公開のリポジトリにする
       - key: SURF_FEEL_GITHUB_REPO
-        value: Yorke000/Surf-alte
+        value: Yorke000/surf-feel-feedback
       - key: SURF_FEEL_FEEDBACK_BRANCH
-        value: feedback
+        value: main
       - key: SURF_FEEL_GITHUB_TOKEN
         sync: false

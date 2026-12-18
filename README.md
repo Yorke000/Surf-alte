@@ -78,18 +78,19 @@ surf-feel-web --public   # ホスティング先で動かす。ローカルで�
 ```
 
 - 翻訳は常にオフライン(簡易翻訳)。利用されても Claude API の料金はかからない
-- フィードバックは GitHub のこのリポジトリの `feedback` ブランチに、1件1ファイル
-  (`data/feedback/public/*.json`)で保存される。main に書かないので再デプロイも起きない
+- フィードバックは **非公開の別リポジトリ**(`Yorke000/surf-feel-feedback` の main)に、
+  1件1ファイル(`data/feedback/public/*.json`)で保存される。このリポジトリは公開なので、
+  知らない人の文章をここには置かない
 - 接続元ごとに 10分あたり 提案30回・フィードバック10回まで。自由記述は2000字まで
 - 画面に「入力内容は改善のために保存する。名前やメールアドレスは集めない」と表示する
 - 設定は `render.yaml`(Render の Blueprint)。必要な環境変数:
-  `SURF_FEEL_GITHUB_TOKEN`(このリポジトリの Contents に書き込めるトークン)、
-  `SURF_FEEL_GITHUB_REPO`、`SURF_FEEL_FEEDBACK_BRANCH`(既定 `feedback`)
+  `SURF_FEEL_GITHUB_TOKEN`(保存先リポジトリの Contents に書き込めるトークン)、
+  `SURF_FEEL_GITHUB_REPO`(保存先)、`SURF_FEEL_FEEDBACK_BRANCH`(保存先のブランチ)
 
 集まったフィードバックを取り込んで学習する(保存先は非公開リポジトリにする。下記):
 
 ```bash
-git clone https://github.com/<あなた>/surf-feel-feedback ../surf-feel-feedback   # 初回だけ
+git clone https://github.com/Yorke000/surf-feel-feedback ../surf-feel-feedback   # 初回だけ
 git -C ../surf-feel-feedback pull
 mkdir -p data/feedback/public
 cp ../surf-feel-feedback/data/feedback/public/*.json data/feedback/public/
