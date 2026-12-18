@@ -29,6 +29,20 @@ def normalize_lang(value: object) -> str:
     return DEFAULT_LANG
 
 
+
+def guess_lang(explicit: object = "", accept_language: str = "") -> str:
+    """画面の言語(ブラウザ側と同じ決め方): URL の指定 → ブラウザの言語 → 英語。"""
+    candidates = [str(explicit or "")] + [p.split(";")[0] for p in (accept_language or "").split(",")]
+    for cand in candidates:
+        v = cand.strip().lower()
+        if v.startswith("ja"):
+            return "ja"
+        if v.startswith("zh"):
+            return "zh-TW"
+        if v.startswith("en"):
+            return "en"
+    return "en"
+
 AXIS_LABELS: dict[str, dict[str, str]] = {
     "en": {
         "glide": "Glide", "flow": "Flow", "hold": "Hold",

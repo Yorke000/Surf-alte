@@ -1,15 +1,19 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="{{HTML_LANG}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>surf-feel</title>
-<meta name="description" content="Describe the best wave you've ridden, and find the surfboard that fits that feeling. 気持ちよかった1本から、合うサーフボードを提案します。">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
 <meta name="theme-color" content="#f3c69f">
+{{HEAD_EXTRA}}
 <meta property="og:type" content="website">
-<meta property="og:title" content="surf-feel — find your board by feel">
-<meta property="og:description" content="Describe the best wave you've ridden. Get a board and fins that fit that feeling. 気持ちよかった1本から、合うボードを。">
+<meta property="og:site_name" content="surf-feel">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:image" content="{{ORIGIN}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f9dfc2'/%3E%3Ccircle cx='32' cy='30' r='14' fill='%23ef9f73'/%3E%3Cpath d='M0 38q8-6 16 0t16 0 16 0 16 0v26H0z' fill='%232f7f86'/%3E%3C/svg%3E">
 <style>
@@ -157,6 +161,19 @@
   #fb-card h2 { font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0; text-transform: none; color: var(--ink); }
   .fb-hint { font-size: .84rem; color: var(--sub); margin: 0 0 14px !important; line-height: 1.7; }
   .fb-thanks { color: var(--accent); font-weight: 600; margin: 14px 0 0 !important; }
+
+  #share-card h2 { font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0; text-transform: none; color: var(--ink); }
+  .share-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 420px) { .share-row { grid-template-columns: repeat(2, 1fr); } }
+  .share-row button, .share-row a {
+    display: block; margin: 0; padding: 11px 8px; font: inherit; font-weight: 500; font-size: .9rem; line-height: 1.4;
+    text-align: center; text-decoration: none; color: var(--ink); background: #fffdf9;
+    border: 1.5px solid var(--line); border-radius: 999px; box-shadow: none; cursor: pointer;
+  }
+  .share-row [hidden] { display: none; }
+  .share-row button:hover, .share-row a:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
+  .share-row #share-native { grid-column: 1 / -1; color: #fff; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .share-row #share-native:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
 
   .twist-idea { margin: 12px 0 0; padding: 14px 16px; background: var(--bg); border-radius: 16px; }
   .twist-idea strong { display: block; }
@@ -308,6 +325,19 @@
       <p class="fb-thanks" id="fb-thanks" hidden data-i18n="fb_thanks">ありがとうございます。保存しました。</p>
       <p class="error" id="fb-error" hidden></p>
     </div>
+    <div class="result-card" id="share-card">
+      <h2 data-i18n="share_title">この結果をシェア</h2>
+      <p class="fb-hint" data-i18n="share_hint">シェアされるのは、板の名前とフィールのグラフだけです。あなたが書いた文章は含まれません。</p>
+      <div class="share-row">
+        <button type="button" id="share-native" data-share="native" hidden data-i18n="share_native">共有する</button>
+        <a data-share="x" target="_blank" rel="noopener">X</a>
+        <a data-share="line" target="_blank" rel="noopener">LINE</a>
+        <a data-share="threads" target="_blank" rel="noopener">Threads</a>
+        <a data-share="facebook" target="_blank" rel="noopener">Facebook</a>
+        <button type="button" data-share="copy" data-i18n="share_copy">リンクをコピー</button>
+      </div>
+      <p class="fb-thanks" id="share-copied" hidden data-i18n="share_copied">コピーしました。</p>
+    </div>
     <p class="mode-note" id="mode-note"></p>
   </section>
   <footer data-i18n="footer">数字より、フィールから。</footer>
@@ -347,6 +377,10 @@ const I18N = {
     fb_comment_ph: "例: ログじゃなくて、もっと動ける板が欲しかった",
     fb_send: "フィードバックを送る", fb_thanks: "ありがとうございます。保存しました。",
     fb_failed: "保存に失敗しました", server_error: "サーバーエラー",
+    share_title: "この結果をシェア",
+    share_hint: "シェアされるのは、板の名前とフィールのグラフだけです。あなたが書いた文章は含まれません。",
+    share_native: "共有する", share_copy: "リンクをコピー", share_copied: "コピーしました。",
+    share_text: "私のフィールに合う一本は「{name}」でした。あなたは？ #surffeel #サーフィン",
     mode_public: "公開版は簡易翻訳で動いています。精度はみなさんの評価で改善中です",
     mode_offline: "オフラインモード(簡易翻訳+テンプレート生成)で実行しました",
   },
@@ -375,6 +409,10 @@ const I18N = {
     fb_comment_ph: "e.g. Not a log, I wanted something I could move around more",
     fb_send: "Send feedback", fb_thanks: "Thank you! Your feedback was saved.",
     fb_failed: "Couldn't save your feedback", server_error: "Server error",
+    share_title: "Share this result",
+    share_hint: "Only the board name and your feel chart are shared. What you wrote is not included.",
+    share_native: "Share", share_copy: "Copy link", share_copied: "Copied.",
+    share_text: "My feel says: {name}. What's yours? #surffeel #surfing",
     mode_public: "This public version uses a lightweight reader. It's improving with everyone's ratings.",
     mode_offline: "Ran in offline mode (lightweight reader + templates)",
   },
@@ -403,6 +441,10 @@ const I18N = {
     fb_comment_ph: "例：不是 Log，我想要更好動的板",
     fb_send: "送出回饋", fb_thanks: "謝謝你！已經保存了。",
     fb_failed: "保存失敗", server_error: "伺服器錯誤",
+    share_title: "分享這個結果",
+    share_hint: "分享出去的只有板型名稱和感覺圖表，不包含你寫的文字。",
+    share_native: "分享", share_copy: "複製連結", share_copied: "已複製。",
+    share_text: "我的感覺對應的板是「{name}」。你的呢？ #surffeel #衝浪",
     mode_public: "公開版使用簡易解讀運作，準確度正靠大家的評價持續改善中",
     mode_offline: "以離線模式(簡易解讀+範本)執行",
   },
@@ -422,6 +464,17 @@ function detectLang() {
   }
   return "en";  // 日本語・中国語以外の人には英語で見せる
 }
+
+// どの経路(?ref=...)から来たか。提案や評価と一緒に送り、経路ごとの効果を数える
+function detectRef() {
+  let ref = new URLSearchParams(location.search).get("ref") || "";
+  try {
+    if (ref) sessionStorage.setItem("surf-feel-ref", ref);
+    else ref = sessionStorage.getItem("surf-feel-ref") || "";
+  } catch (e) {}
+  return /^[a-z0-9][a-z0-9_-]{0,23}$/.test(ref) ? ref : "";
+}
+const visitRef = detectRef();
 
 let lang = detectLang();
 const t = (key) => (I18N[lang] && I18N[lang][key]) || I18N.ja[key] || key;
@@ -486,6 +539,7 @@ $("form").addEventListener("submit", async (e) => {
       current_board: $("current-board").value,
       current_fin: $("current-fin").value,
       lang,
+      ref: visitRef,
     };
     const res = await fetch("/api/propose", {
       method: "POST",
@@ -498,6 +552,7 @@ $("form").addEventListener("submit", async (e) => {
     lastResult = data;
     renderResult(data);
     resetFeedback(data);
+    setupShare(data);
   } catch (err) {
     $("error").textContent = err.message;
     $("error").hidden = false;
@@ -619,6 +674,58 @@ $("fb-send").addEventListener("click", async () => {
     $("fb-send").disabled = false;
   }
 });
+
+// ---- 結果のシェア ----
+// リンク先は /b/<板>?f=<6軸の数字>。書いた文章は含めない
+let shareInfo = null;
+
+function shareUrl(channel) {
+  return `${location.origin}${shareInfo.path}&ref=s-${channel}`;
+}
+
+function setupShare(data) {
+  shareInfo = { path: data.share_path, text: t("share_text").replace("{name}", data.primary.name) };
+  $("share-copied").hidden = true;
+  $("share-native").hidden = !navigator.share;
+  const enc = encodeURIComponent;
+  const text = shareInfo.text;
+  const links = {
+    x: `https://x.com/intent/post?text=${enc(text)}&url=${enc(shareUrl("x"))}`,
+    line: `https://social-plugins.line.me/lineit/share?url=${enc(shareUrl("line"))}&text=${enc(text)}`,
+    threads: `https://www.threads.net/intent/post?text=${enc(text + " " + shareUrl("threads"))}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${enc(shareUrl("facebook"))}`,
+  };
+  for (const a of document.querySelectorAll(".share-row a")) a.href = links[a.dataset.share];
+}
+
+function countShare(channel) {
+  fetch("/api/event", {
+    method: "POST", keepalive: true,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "share", channel }),
+  }).catch(() => {});
+}
+
+for (const el of document.querySelectorAll(".share-row [data-share]")) {
+  el.addEventListener("click", async () => {
+    if (!shareInfo) return;
+    const channel = el.dataset.share;
+    if (channel === "native") {
+      try {
+        await navigator.share({ text: shareInfo.text, url: shareUrl("native") });
+      } catch (e) { return; }  // 途中でやめたときは数えない
+    } else if (channel === "copy") {
+      const line = `${shareInfo.text} ${shareUrl("copy")}`;
+      try {
+        await navigator.clipboard.writeText(line);
+      } catch (e) {
+        window.prompt("", line);  // コピーできないブラウザでは、選んでコピーしてもらう
+      }
+      $("share-copied").hidden = false;
+    }
+    countShare(channel);
+  });
+}
 </script>
 </body>
 </html>

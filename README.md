@@ -85,7 +85,8 @@ surf-feel-web --public   # ホスティング先で動かす。ローカルで�
 - 画面に「入力内容は改善のために保存する。名前やメールアドレスは集めない」と表示する
 - 設定は `render.yaml`(Render の Blueprint)。必要な環境変数:
   `SURF_FEEL_GITHUB_TOKEN`(保存先リポジトリの Contents に書き込めるトークン)、
-  `SURF_FEEL_GITHUB_REPO`(保存先)、`SURF_FEEL_FEEDBACK_BRANCH`(保存先のブランチ)
+  `SURF_FEEL_GITHUB_REPO`(保存先)、`SURF_FEEL_FEEDBACK_BRANCH`(保存先のブランチ)、
+  任意で `SURF_FEEL_STATS_BRANCH`(集計のブランチ、既定 `stats`)
 
 集まったフィードバックを取り込んで学習する(保存先は非公開リポジトリにする。下記):
 
@@ -100,6 +101,32 @@ surf-feel-learn
 **知らない人の文章は、このリポジトリに入れない。** `data/feedback/public/` と、そこから作る
 `data/eval_cases_public.json` は `.gitignore` 済みで、手元の評価・学習にだけ使う。
 コミットするのは、そこから分かった改善(キーワードや重み)だけ。記録や改善ログにも原文は引用しない。
+
+### 広げる仕組み(シェア・検索・集計)
+
+- **結果のシェア**: 提案の下に「この結果をシェア」(X / LINE / Threads / Facebook / リンクをコピー、
+  対応端末では OS の共有メニュー)。リンク先は `/b/<ボードID>?lang=..&f=<6軸の数字>` で、
+  **書いた文章は含めない**(板の種類と6軸の値だけ)。貼ると板の名前入りの画像が出る
+  (`static/og/<ボードID>.<言語>.png`、11種 × 3言語)
+- **ボードページ** `/b/<ボードID>`: シェアの着地ページ兼、検索エンジン向けのボード紹介。
+  「自分のフィールでも試す」ボタンでトップへ戻る
+- **検索エンジン向け**: `/robots.txt`、`/sitemap.xml`、canonical / hreflang、言語ごとのタイトルと説明
+  (`?lang=` 付きのURL)。Google Search Console の確認コードは環境変数 `SURF_FEEL_SITE_VERIFICATION` に入れる
+- **アクセス集計**(公開版のみ、`stats.py`): 回数だけを数え、15分おきに保存先リポジトリの
+  `stats` ブランチの `data/stats/<日付>.json` に足し込む(日付は日本時間)。
+  IPアドレスや書かれた文章は保存しない。数えるもの: 人数・表示・提案・評価・シェア、
+  それぞれの言語と経路(`?ref=` またはリンク元のホスト名)。検索エンジンや curl は `bot.*` に分ける
+- **経路のタグ**: 投稿に貼るURLに `?ref=x` `?ref=threads` のように付けると、どの投稿が効いたか分かる
+  (英小文字・数字・`-`・`_`、24文字まで)。シェアボタンのリンクには自動で `ref=s-x` などが付く
+- `/healthz`: 眠らせないためのアクセス先(集計に入らない)
+
+集計を読む:
+
+```bash
+git -C ../surf-feel-feedback fetch origin stats
+git -C ../surf-feel-feedback worktree add ../surf-feel-stats origin/stats   # 初回だけ
+python -m surf_feel.stats ../surf-feel-stats/data/stats
+```
 
 ### 言語(日本語・英語・繁体字中国語)
 

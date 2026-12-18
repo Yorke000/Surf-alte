@@ -20,7 +20,8 @@ from pathlib import Path
 from .axes import AXIS_KEYS
 from .credentials import has_credentials
 from .i18n import (
-    DEFAULT_LANG, axis_label, board_text, fin_label, localize_range, message, normalize_lang,
+    DEFAULT_LANG, LANGS, axis_label, board_text, fin_label, guess_lang, localize_range, message,
+    normalize_lang,
 )
 from .dictionary import DATA_DIR, load_boards, load_vocab
 from .match import rank_boards
@@ -30,12 +31,17 @@ from .translate import is_weak_signal, translate
 from .public import (
     MAX_BODY_BYTES, MAX_TEXT_CHARS, GitHubFeedbackStore, RateLimiter, client_key,
 )
+from .share import (
+    encode_feel, parse_feel, render_board_page, render_index, robots_txt, sitemap_xml,
+)
+from .stats import Stats, clean_ref, is_bot, referrer_host
 from .twist import FIN_LABELS
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 FEEDBACK_PATH = DATA_DIR / "feedback" / "feedback.jsonl"
 
 VERDICTS = {"good", "partial", "bad"}
+SHARE_CHANNELS = {"native", "x", "line", "threads", "facebook", "copy"}
 SKILLS = {"beginner", "intermediate", "advanced"}
 FREQS = {"weekly", "monthly", "rarely"}
 
@@ -123,6 +129,8 @@ def run_pipeline(payload: dict, offline: bool) -> dict:
         "usage_note": proposal.usage_note,
         "twist": _twist_json(proposal, boards, lang),
         "offline": offline,
+        # シェア用のページ。入力した文章は含めない(板の種類と6軸の数字だけ)
+        "share_path": f"/b/{primary.id}?lang={lang}&f={encode_feel(proposal.feel_vector.model_dump())}",
     }
 
 
@@ -192,6 +200,9 @@ def save_feedback(
         "offline": bool(payload.get("offline")),
         "lang": normalize_lang(payload.get("lang")),
     }
+    ref = clean_ref(payload.get("ref"))
+    if ref:  # どの経路(?ref=)から来た人か
+        record["ref"] = ref
     if store is not None:
         record["source"] = "public"
         store.save(record)
@@ -206,16 +217,23 @@ class Handler(BaseHTTPRequestHandler):
     offline: bool = False
     public: bool = False
     store: GitHubFeedbackStore | None = None
-    # 公開版のみ: 接続元ごとに 10分あたり 提案30回 / フィードバック10回まで
+    stats: Stats | None = None
+    verification: str = ""
+    # 公開版のみ: 接続元ごとに 10分あたり 提案30回 / フィードバック10回 / 操作の記録60回まで
     propose_limiter = RateLimiter(30, 600)
     feedback_limiter = RateLimiter(10, 600)
+    event_limiter = RateLimiter(60, 600)
+    _head_only = False
 
-    def _send(self, code: int, body: bytes, content_type: str) -> None:
+    def _send(self, code: int, body: bytes, content_type: str, cache: str = "") -> None:
         self.send_response(code)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
+        if cache:
+            self.send_header("Cache-Control", cache)
         self.end_headers()
-        self.wfile.write(body)
+        if not self._head_only:
+            self.wfile.write(body)
 
     def _send_json(self, code: int, obj: dict) -> None:
         self._send(code, json.dumps(obj, ensure_ascii=False).encode("utf-8"),
@@ -235,20 +253,75 @@ class Handler(BaseHTTPRequestHandler):
         """クエリ(?以降)を除いたパス。SNS で共有すると ?fbclid=... などが付くため。"""
         return self.path.split("?", 1)[0].split("#", 1)[0]
 
+    def _query(self) -> dict:
+        from urllib.parse import parse_qs, urlsplit
+
+        try:
+            return {k: v[0] for k, v in parse_qs(urlsplit(self.path).query).items()}
+        except ValueError:
+            return {}
+
+    def _count_view(self, kind: str, lang: str, query: dict, *extra: str) -> None:
+        """ページが開かれた回数を数える(公開版のみ)。人以外(bot)は別枠にする。"""
+        st = self.stats
+        if st is None:
+            return
+        if is_bot(self.headers.get("User-Agent", "")):
+            st.hit(f"bot.{kind}")
+            return
+        ref = clean_ref(query.get("ref"))
+        src = referrer_host(self.headers.get("Referer", ""),
+                            self.headers.get("X-Forwarded-Host") or self.headers.get("Host") or "")
+        source = f"{kind}.ref.{ref}" if ref else f"{kind}.from.{src}" if src else f"{kind}.direct"
+        st.hit(kind, f"{kind}.lang.{lang}", source, *extra)
+        st.visitor(client_key(self.headers, self.client_address[0]))
+
+    def do_HEAD(self) -> None:  # noqa: N802
+        self._head_only = True
+        self.do_GET()
+
     def do_GET(self) -> None:  # noqa: N802
+        import re
+
         path = self._route()
         if path in ("/", "/index.html"):
-            html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
+            query = self._query()
+            explicit = normalize_lang(query["lang"]) if query.get("lang") else ""
             # リンクのプレビュー画像(og:image)は絶対URLが必要なので、ここで埋める
-            html = html.replace("{{ORIGIN}}", self._origin())
+            html = render_index(self._origin(), explicit, self.verification)
+            self._count_view("view", guess_lang(explicit, self.headers.get("Accept-Language", "")), query)
             self._send(200, html.encode("utf-8"), "text/html; charset=utf-8")
+        elif path == "/healthz":  # 眠らせないためのアクセス先(集計に入れない)
+            self._send(200, b"ok\n", "text/plain; charset=utf-8")
         elif path == "/og.png":
-            self._send(200, (STATIC_DIR / "og.png").read_bytes(), "image/png")
+            self._send(200, (STATIC_DIR / "og.png").read_bytes(), "image/png", "public, max-age=86400")
+        elif re.fullmatch(r"/og/[a-z]+\.[A-Za-z-]+\.png", path):
+            board_id, lang = path[4:-4].split(".", 1)
+            image = STATIC_DIR / "og" / f"{board_id}.{lang}.png"
+            if lang in LANGS and board_id in load_boards() and image.exists():
+                self._send(200, image.read_bytes(), "image/png", "public, max-age=86400")
+            else:  # 画像がなければ共通の画像を返す
+                self._send(200, (STATIC_DIR / "og.png").read_bytes(), "image/png")
+        elif path.startswith("/b/"):
+            boards = load_boards()
+            board = boards.get(path[3:])
+            if board is None:
+                self._send_json(404, {"error": "not found"})
+                return
+            query = self._query()
+            lang = guess_lang(query.get("lang"), self.headers.get("Accept-Language", ""))
+            feel = parse_feel(query.get("f"))
+            html = render_board_page(board, boards, lang, self._origin(), feel)
+            kind = "shareview" if feel is not None else "boardview"
+            self._count_view(kind, lang, query, f"{kind}.board.{board.id}")
+            self._send(200, html.encode("utf-8"), "text/html; charset=utf-8")
+        elif path == "/robots.txt":
+            self._send(200, robots_txt(self._origin()).encode("utf-8"), "text/plain; charset=utf-8")
+        elif path == "/sitemap.xml":
+            xml = sitemap_xml(self._origin(), list(load_boards()))
+            self._send(200, xml.encode("utf-8"), "application/xml; charset=utf-8")
         elif path == "/api/meta":
-            from urllib.parse import parse_qs, urlsplit
-
-            lang = parse_qs(urlsplit(self.path).query).get("lang", [""])[0]
-            self._send_json(200, meta(self.public, normalize_lang(lang)))
+            self._send_json(200, meta(self.public, normalize_lang(self._query().get("lang"))))
         else:
             self._send_json(404, {"error": "not found"})
 
@@ -256,7 +329,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         path = self._route()
-        if path not in ("/api/propose", "/api/feedback"):
+        if path not in ("/api/propose", "/api/feedback", "/api/event"):
             self._send_json(404, {"error": "not found"})
             return
         try:
@@ -265,18 +338,32 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(413, {"error": "入力が長すぎます"})
                 return
             if self.public:
-                limiter = self.feedback_limiter if path == "/api/feedback" else self.propose_limiter
+                limiter = {"/api/feedback": self.feedback_limiter,
+                           "/api/event": self.event_limiter}.get(path, self.propose_limiter)
                 if not limiter.allow(client_key(self.headers, self.client_address[0])):
                     self._send_json(429, {"error": "短い時間にたくさん送られました。少し待ってからもう一度お試しください"})
                     return
             payload = json.loads(self.rfile.read(length) or b"{}")
             if not isinstance(payload, dict):
                 raise ValueError("入力の形式が不正です")
+            if path == "/api/event":  # シェアボタンが押された回数だけ数える
+                if payload.get("name") != "share" or payload.get("channel") not in SHARE_CHANNELS:
+                    raise ValueError("unknown event")
+                self._count("share", f"share.{payload['channel']}")
+                self._send_json(200, {"ok": True})
+                return
+            ref = clean_ref(payload.get("ref"))
             if path == "/api/feedback":
-                save_feedback(payload, self.feedback_path, store=self.store)
+                record = save_feedback(payload, self.feedback_path, store=self.store)
+                self._count("feedback", f"feedback.{record['verdict']}",
+                            f"feedback.ref.{ref}" if ref else "")
                 self._send_json(200, {"ok": True})
                 return
             result = run_pipeline(payload, offline=self.offline)
+            self._count("propose", f"propose.lang.{result['lang']}",
+                        f"propose.board.{result['primary']['id']}",
+                        "propose.weak" if result["weak_signal"] else "",
+                        f"propose.ref.{ref}" if ref else "")
             self._send_json(200, result)
         except ValueError as exc:
             self._send_json(400, {"error": str(exc)})
@@ -287,6 +374,17 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self._send_json(500, {"error": f"{type(exc).__name__}: {exc}"})
 
+    def _count(self, kind: str, *keys: str) -> None:
+        """操作の回数を数える(公開版のみ)。人以外(点検の curl など)は別枠。"""
+        if self.stats is None:
+            return
+        if is_bot(self.headers.get("User-Agent", "")):
+            self.stats.hit(f"bot.{kind}")
+        elif kind == "share":
+            self.stats.hit(*keys)
+        else:
+            self.stats.hit(kind, *keys)
+
     def log_message(self, fmt: str, *args) -> None:
         print(f"[web] {fmt % args}", file=sys.stderr)
 
@@ -294,11 +392,14 @@ class Handler(BaseHTTPRequestHandler):
 def make_server(
     port: int, offline: bool, feedback_path: Path | None = None, host: str = "127.0.0.1",
     public: bool = False, store: GitHubFeedbackStore | None = None,
+    stats: Stats | None = None, verification: str = "",
 ) -> ThreadingHTTPServer:
-    attrs = {"offline": offline, "feedback_path": feedback_path, "public": public, "store": store}
+    attrs = {"offline": offline, "feedback_path": feedback_path, "public": public, "store": store,
+             "stats": stats, "verification": verification}
     if public:  # サーバーごとに制限のカウントを持つ
         attrs["propose_limiter"] = RateLimiter(30, 600)
         attrs["feedback_limiter"] = RateLimiter(10, 600)
+        attrs["event_limiter"] = RateLimiter(60, 600)
     handler = type("BoundHandler", (Handler,), attrs)
     return ThreadingHTTPServer((host, port), handler)
 
@@ -339,12 +440,26 @@ def main(argv: list[str] | None = None) -> int:
             print(f"公開版の設定が足りません: {exc}", file=sys.stderr)
             return 1
         port = int(os.environ.get("PORT", args.port))
-        server = make_server(port, offline=True, host="0.0.0.0", public=True, store=store)
-        print(f"surf-feel web(公開版): port {port} / フィードバック → {store.repo} の {store.branch} ブランチ")
+        # アクセスの回数(人数・経路・提案数など)を、同じリポジトリの別ブランチに足し込む
+        stats = Stats(store.token, store.repo, os.environ.get("SURF_FEEL_STATS_BRANCH", "stats"))
+        server = make_server(port, offline=True, host="0.0.0.0", public=True, store=store,
+                             stats=stats,
+                             verification=os.environ.get("SURF_FEEL_SITE_VERIFICATION", ""))
+        print(f"surf-feel web(公開版): port {port} / フィードバック → {store.repo} の {store.branch} ブランチ"
+              f" / 集計 → {stats.branch} ブランチ")
+        import signal
+
+        def _stop(signum, frame):  # 再デプロイで止められるときも、集計を保存してから終わる
+            raise KeyboardInterrupt
+
+        signal.signal(signal.SIGTERM, _stop)
+        stats.start()
         try:
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            stats.stop()
         return 0
 
     offline = args.offline

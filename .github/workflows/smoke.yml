@@ -14,6 +14,14 @@ jobs:
     env:
       BASE: https://surf-feel.onrender.com
     steps:
+      - name: Pages
+        run: |
+          for path in "/healthz" "/?lang=ja" "/b/midlength?lang=ja&f=70.50.30.20.60.40" "/og/midlength.ja.png" "/robots.txt" "/sitemap.xml"; do
+            code=$(curl -sS --max-time 90 -o /dev/null -w "%{http_code}" "$BASE$path")
+            echo "$path status=$code"
+            test "$code" = "200"
+          done
+          curl -sS --max-time 30 "$BASE/b/midlength?lang=ja&f=70.50.30.20.60.40" | grep -o '<meta property="og:[a-z]*" content="[^"]*"'
       - name: Propose
         run: |
           code=$(curl -sS --max-time 90 -o propose.json -w "%{http_code}" \

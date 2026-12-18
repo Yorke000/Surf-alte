@@ -9,7 +9,7 @@ services:
     branch: main
     buildCommand: pip install -e .
     startCommand: surf-feel-web --public
-    healthCheckPath: /
+    healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.8"
