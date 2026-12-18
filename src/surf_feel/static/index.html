@@ -145,6 +145,7 @@
     </div>
 
     <button id="submit" type="submit">フィールを言語化してボードを提案</button>
+    <p class="fb-hint" id="privacy" hidden style="margin-top:12px">入力した内容(自由記述・体重・波など)と評価は、提案の精度を上げるために保存します。名前やメールアドレスは集めません。個人が特定できることは書かないでください。</p>
     <p class="error" id="error" hidden></p>
   </form>
 
@@ -187,7 +188,7 @@
     </div>
     <div class="result-card" id="fb-card">
       <h2>この提案、しっくりきましたか？</h2>
-      <p class="fb-hint">あなたの答えが次の提案の精度になります(このPCの data/feedback/ に保存されます)。</p>
+      <p class="fb-hint" id="fb-hint">あなたの答えが次の提案の精度になります(このPCの data/feedback/ に保存されます)。</p>
       <div class="fb-choices" role="group" aria-label="提案の評価">
         <button type="button" data-verdict="good" aria-pressed="false">第1候補がしっくり</button>
         <button type="button" data-verdict="partial" aria-pressed="false">第2候補の方が近い</button>
@@ -210,11 +211,17 @@ const $ = (id) => document.getElementById(id);
 let lastRequest = null;
 let lastResult = null;
 let verdict = null;
+let isPublic = false;
 
 // 板の種類とフィンの選択肢をサーバーから読む
 fetch("/api/meta").then((r) => r.json()).then((m) => {
   for (const b of m.boards) $("current-board").add(new Option(b.name, b.id));
   for (const f of m.fins) $("current-fin").add(new Option(f.name, f.id));
+  if (m.public) {
+    isPublic = true;
+    $("privacy").hidden = false;
+    $("fb-hint").textContent = "あなたの答えが、次の提案の精度になります。";
+  }
 }).catch(() => {});
 
 $("form").addEventListener("submit", async (e) => {
@@ -285,9 +292,9 @@ function renderResult(data) {
   $("secondary-reason").textContent = data.secondary.reason;
   $("usage-note").textContent = data.usage_note;
   renderTwist(data.twist);
-  $("mode-note").textContent = data.offline
-    ? "オフラインモード(簡易翻訳+テンプレート生成)で実行しました"
-    : "";
+  $("mode-note").textContent = isPublic
+    ? "公開版は簡易翻訳で動いています。精度はみなさんの評価で改善中です"
+    : data.offline ? "オフラインモード(簡易翻訳+テンプレート生成)で実行しました" : "";
 
   $("result").style.display = "block";
   $("result").scrollIntoView({ behavior: "smooth" });

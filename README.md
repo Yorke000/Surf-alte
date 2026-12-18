@@ -71,6 +71,29 @@ surf-feel-web --lan        # 同じ Wi-Fi の iPhone からも開く(表示さ�
 自由記述に「ワン+2のミッドレングス」のように書けば読み取る。フィンの代替案は `data/boards.json` の
 `fin_options`(`shift` = フィール軸がどちらに動くか)。
 
+### 公開版(みんなにフィードバックをもらう)
+
+```bash
+surf-feel-web --public   # ホスティング先で動かす。ローカルでは使わない
+```
+
+- 翻訳は常にオフライン(簡易翻訳)。利用されても Claude API の料金はかからない
+- フィードバックは GitHub のこのリポジトリの `feedback` ブランチに、1件1ファイル
+  (`data/feedback/public/*.json`)で保存される。main に書かないので再デプロイも起きない
+- 接続元ごとに 10分あたり 提案30回・フィードバック10回まで。自由記述は2000字まで
+- 画面に「入力内容は改善のために保存する。名前やメールアドレスは集めない」と表示する
+- 設定は `render.yaml`(Render の Blueprint)。必要な環境変数:
+  `SURF_FEEL_GITHUB_TOKEN`(このリポジトリの Contents に書き込めるトークン)、
+  `SURF_FEEL_GITHUB_REPO`、`SURF_FEEL_FEEDBACK_BRANCH`(既定 `feedback`)
+
+集まったフィードバックを取り込んで学習する:
+
+```bash
+git fetch origin feedback
+git checkout FETCH_HEAD -- data/feedback/public
+surf-feel-learn
+```
+
 ### ボードタイプ(11種)
 
 フィッシュ / ツイン / ミッドレングス / パフォーマンスショート / グライダー / シングルフィンログ /
@@ -167,6 +190,7 @@ src/surf_feel/
   textutil.py    否定表現の判定・文字n-gram(オフライン翻訳と波質検出で共有)
   cli.py         CLIエントリポイント
   web.py         Webフォームサーバー(標準ライブラリのみ)+フィードバック保存
+  public.py      公開版: GitHub へのフィードバック保存・アクセス制限
   evaluate.py    評価ハーネス・重みのチューニング(surf-feel-eval)
   learn.py       フィードバックからの学習(surf-feel-learn)
   static/        フォームのHTML

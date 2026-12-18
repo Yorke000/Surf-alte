@@ -30,7 +30,12 @@ from .dictionary import LEARNED_PATH, Board, load_boards, load_vocab
 from .evaluate import EVAL_PATH, FEEDBACK_EVAL_PATH, Report, evaluate
 from .models import FeelVector
 from .translate import translate_heuristic
+from .dictionary import DATA_DIR
+from .public import PUBLIC_FEEDBACK_DIR
 from .web import FEEDBACK_PATH
+
+# 公開版のフィードバック(feedback ブランチから取り込んだもの)
+PUBLIC_DIR = DATA_DIR.parent / PUBLIC_FEEDBACK_DIR
 
 # ボードのフィールを、ユーザー平均へどれだけ寄せるか
 LEARNING_RATE = 0.3
@@ -38,14 +43,18 @@ LEARNING_RATE = 0.3
 MIN_SAMPLES = 3
 
 
-def load_feedback(path: Path = FEEDBACK_PATH) -> list[dict]:
-    if not path.exists():
-        return []
+def load_feedback(path: Path = FEEDBACK_PATH, public_dir: Path | None = PUBLIC_DIR) -> list[dict]:
+    """手元の feedback.jsonl と、公開版のフィードバック(1件1ファイル)を時刻順に読む。"""
     rows = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if line:
-            rows.append(json.loads(line))
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line:
+                rows.append(json.loads(line))
+    if public_dir is not None and public_dir.exists():
+        for f in sorted(public_dir.glob("*.json")):
+            rows.append(json.loads(f.read_text(encoding="utf-8")))
+    rows.sort(key=lambda r: r.get("ts", ""))
     return rows
 
 

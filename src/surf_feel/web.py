@@ -24,17 +24,27 @@ from .match import rank_boards
 from .models import RiderProfile
 from .propose import build_proposal
 from .translate import translate
+from .public import (
+    MAX_BODY_BYTES, MAX_TEXT_CHARS, GitHubFeedbackStore, RateLimiter, client_key,
+)
 from .twist import FIN_LABELS
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 FEEDBACK_PATH = DATA_DIR / "feedback" / "feedback.jsonl"
 
 VERDICTS = {"good", "partial", "bad"}
+SKILLS = {"beginner", "intermediate", "advanced"}
+FREQS = {"weekly", "monthly", "rarely"}
 
 
-def meta() -> dict:
-    """フォームの選択肢(板の種類・フィン)。"""
+def _short(value, limit: int) -> str:
+    return str(value or "").strip()[:limit]
+
+
+def meta(public: bool = False) -> dict:
+    """フォームの選択肢(板の種類・フィン)と、公開版かどうか。"""
     return {
+        "public": public,
         "boards": [{"id": b.id, "name": b.name} for b in load_boards().values()],
         "fins": [{"id": k, "name": v} for k, v in FIN_LABELS.items()],
     }
@@ -45,6 +55,8 @@ def run_pipeline(payload: dict, offline: bool) -> dict:
     text = (payload.get("text") or "").strip()
     if not text:
         raise ValueError("自由記述(text)が空です")
+    if len(text) > MAX_TEXT_CHARS:
+        raise ValueError(f"自由記述は {MAX_TEXT_CHARS} 文字以内で書いてください")
 
     profile = RiderProfile(
         weight_kg=float(payload.get("weight") or 65),
@@ -115,10 +127,15 @@ def _twist_json(proposal, boards) -> dict | None:
     }
 
 
-def save_feedback(payload: dict, path: Path | None = None) -> dict:
-    """提案へのフィードバックを JSONL に1行追記する。surf-feel-learn が読む。"""
+def save_feedback(
+    payload: dict, path: Path | None = None, store: GitHubFeedbackStore | None = None
+) -> dict:
+    """提案へのフィードバックを保存する。surf-feel-learn が読む。
+
+    store を渡すと(公開版)GitHub に、なければ JSONL に1行追記する。
+    """
     path = path or FEEDBACK_PATH
-    text = (payload.get("text") or "").strip()
+    text = _short(payload.get("text"), MAX_TEXT_CHARS)
     verdict = payload.get("verdict")
     if not text:
         raise ValueError("フィードバックに自由記述(text)がありません")
@@ -131,24 +148,36 @@ def save_feedback(payload: dict, path: Path | None = None) -> dict:
     for key in ("primary", "secondary"):
         if payload.get(key) not in boards:
             raise ValueError(f"{key} が不正です")
+    current_board = payload.get("current_board") or ""
+    if current_board and current_board not in boards:
+        raise ValueError(f"未知のボードID: {current_board}")
+    current_fin = payload.get("current_fin") or ""
+    if current_fin and current_fin not in FIN_LABELS:
+        raise ValueError(f"未知のフィン: {current_fin}")
+    raw_feel = payload.get("feel") or {}
+    feel = {k: float(raw_feel[k]) for k in AXIS_KEYS if isinstance(raw_feel, dict) and k in raw_feel}
 
     record = {
         "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "text": text,
-        "wave": payload.get("wave") or "",
-        "skill": payload.get("skill") or "intermediate",
+        "wave": _short(payload.get("wave"), 200),
+        "skill": payload.get("skill") if payload.get("skill") in SKILLS else "intermediate",
         "weight": float(payload.get("weight") or 65),
-        "freq": payload.get("freq") or "weekly",
-        "feel": payload.get("feel") or {},
+        "freq": payload.get("freq") if payload.get("freq") in FREQS else "weekly",
+        "feel": feel,
         "primary": payload["primary"],
         "secondary": payload["secondary"],
         "verdict": verdict,
         "actual_board": actual,
-        "comment": (payload.get("comment") or "").strip(),
-        "current_board": payload.get("current_board") or "",
-        "current_fin": payload.get("current_fin") or "",
+        "comment": _short(payload.get("comment"), 500),
+        "current_board": current_board,
+        "current_fin": current_fin,
         "offline": bool(payload.get("offline")),
     }
+    if store is not None:
+        record["source"] = "public"
+        store.save(record)
+        return record
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
@@ -157,6 +186,11 @@ def save_feedback(payload: dict, path: Path | None = None) -> dict:
 
 class Handler(BaseHTTPRequestHandler):
     offline: bool = False
+    public: bool = False
+    store: GitHubFeedbackStore | None = None
+    # 公開版のみ: 接続元ごとに 10分あたり 提案30回 / フィードバック10回まで
+    propose_limiter = RateLimiter(30, 600)
+    feedback_limiter = RateLimiter(10, 600)
 
     def _send(self, code: int, body: bytes, content_type: str) -> None:
         self.send_response(code)
@@ -174,7 +208,7 @@ class Handler(BaseHTTPRequestHandler):
             html = (STATIC_DIR / "index.html").read_bytes()
             self._send(200, html, "text/html; charset=utf-8")
         elif self.path == "/api/meta":
-            self._send_json(200, meta())
+            self._send_json(200, meta(self.public))
         else:
             self._send_json(404, {"error": "not found"})
 
@@ -186,9 +220,19 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             length = int(self.headers.get("Content-Length", 0))
+            if length > MAX_BODY_BYTES:
+                self._send_json(413, {"error": "入力が長すぎます"})
+                return
+            if self.public:
+                limiter = self.feedback_limiter if self.path == "/api/feedback" else self.propose_limiter
+                if not limiter.allow(client_key(self.headers, self.client_address[0])):
+                    self._send_json(429, {"error": "短い時間にたくさん送られました。少し待ってからもう一度お試しください"})
+                    return
             payload = json.loads(self.rfile.read(length) or b"{}")
+            if not isinstance(payload, dict):
+                raise ValueError("入力の形式が不正です")
             if self.path == "/api/feedback":
-                save_feedback(payload, self.feedback_path)
+                save_feedback(payload, self.feedback_path, store=self.store)
                 self._send_json(200, {"ok": True})
                 return
             result = run_pipeline(payload, offline=self.offline)
@@ -196,18 +240,25 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError as exc:
             self._send_json(400, {"error": str(exc)})
         except Exception as exc:  # 予期しない失敗もフォームに返す
-            self._send_json(500, {"error": f"{type(exc).__name__}: {exc}"})
+            print(f"[web] error: {type(exc).__name__}: {exc}", file=sys.stderr)
+            if self.public:  # 公開版では内部の詳細を見せない
+                self._send_json(500, {"error": "サーバーでエラーが起きました。時間をおいてお試しください"})
+            else:
+                self._send_json(500, {"error": f"{type(exc).__name__}: {exc}"})
 
     def log_message(self, fmt: str, *args) -> None:
         print(f"[web] {fmt % args}", file=sys.stderr)
 
 
 def make_server(
-    port: int, offline: bool, feedback_path: Path | None = None, host: str = "127.0.0.1"
+    port: int, offline: bool, feedback_path: Path | None = None, host: str = "127.0.0.1",
+    public: bool = False, store: GitHubFeedbackStore | None = None,
 ) -> ThreadingHTTPServer:
-    handler = type(
-        "BoundHandler", (Handler,), {"offline": offline, "feedback_path": feedback_path}
-    )
+    attrs = {"offline": offline, "feedback_path": feedback_path, "public": public, "store": store}
+    if public:  # サーバーごとに制限のカウントを持つ
+        attrs["propose_limiter"] = RateLimiter(30, 600)
+        attrs["feedback_limiter"] = RateLimiter(10, 600)
+    handler = type("BoundHandler", (Handler,), attrs)
     return ThreadingHTTPServer((host, port), handler)
 
 
@@ -233,7 +284,27 @@ def main(argv: list[str] | None = None) -> int:
                         help="Claude API を使わずに動かす(簡易翻訳+テンプレート生成)")
     parser.add_argument("--lan", action="store_true",
                         help="同じ Wi-Fi の iPhone などからも開けるようにする")
+    parser.add_argument("--public", action="store_true",
+                        help="公開版として起動(常にオフライン翻訳、フィードバックは GitHub に保存、"
+                             "ポートは環境変数 PORT)")
     args = parser.parse_args(argv)
+
+    if args.public:
+        import os
+
+        try:
+            store = GitHubFeedbackStore.from_env()
+        except ValueError as exc:
+            print(f"公開版の設定が足りません: {exc}", file=sys.stderr)
+            return 1
+        port = int(os.environ.get("PORT", args.port))
+        server = make_server(port, offline=True, host="0.0.0.0", public=True, store=store)
+        print(f"surf-feel web(公開版): port {port} / フィードバック → {store.repo} の {store.branch} ブランチ")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        return 0
 
     offline = args.offline
     if not offline and not has_credentials():

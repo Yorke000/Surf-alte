@@ -1,0 +1,21 @@
+# Render(https://render.com)で公開版を動かす設定。
+# Render の「New → Blueprint」でこのリポジトリを選ぶと、この内容でサービスが作られる。
+# SURF_FEEL_GITHUB_TOKEN だけは画面で入力する(sync: false = ここには書かない)。
+services:
+  - type: web
+    name: surf-feel
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -e .
+    startCommand: surf-feel-web --public
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: SURF_FEEL_GITHUB_REPO
+        value: Yorke000/Surf-alte
+      - key: SURF_FEEL_FEEDBACK_BRANCH
+        value: feedback
+      - key: SURF_FEEL_GITHUB_TOKEN
+        sync: false
