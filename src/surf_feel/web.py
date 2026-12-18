@@ -23,7 +23,7 @@ from .dictionary import DATA_DIR, load_boards, load_vocab
 from .match import rank_boards
 from .models import RiderProfile
 from .propose import build_proposal
-from .translate import translate
+from .translate import is_weak_signal, translate
 from .public import (
     MAX_BODY_BYTES, MAX_TEXT_CHARS, GitHubFeedbackStore, RateLimiter, client_key,
 )
@@ -92,6 +92,7 @@ def run_pipeline(payload: dict, offline: bool) -> dict:
             for k in AXIS_KEYS
         ],
         "feel_summary": proposal.feel_summary,
+        "weak_signal": is_weak_signal(proposal.feel_vector),
         "primary": {
             "id": primary.id,
             "name": primary.name,

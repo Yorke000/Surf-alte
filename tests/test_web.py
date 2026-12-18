@@ -70,6 +70,12 @@ def test_propose_endpoint(server_url):
     assert data["offline"] is True
 
 
+def test_propose_flags_weak_signal(server_url):
+    code, data = _post(f"{server_url}/api/propose", {"text": "楽しかった"})
+    assert code == 200
+    assert data["weak_signal"] is True
+
+
 def test_propose_empty_text_returns_400(server_url):
     status, data = _post(f"{server_url}/api/propose", {"text": ""})
     assert status == 400

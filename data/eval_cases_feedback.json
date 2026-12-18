@@ -109,6 +109,19 @@
       "weight": 65.0,
       "freq": "weekly",
       "wave": "ぐちゃぐちゃの腰原風波"
+    },
+    {
+      "id": "fb010",
+      "split": "feedback",
+      "text": "コシハラのサイドオフのなみでいい波を掴んでレフト方向に４回ターンをきめて満足ライド",
+      "accept": [
+        "midlength",
+        "groveler"
+      ],
+      "skill": "intermediate",
+      "weight": 58.0,
+      "freq": "weekly",
+      "wave": "コシはらのサイドオフ待てば面がある"
     }
   ]
 }

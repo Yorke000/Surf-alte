@@ -57,3 +57,19 @@ def test_cli_offline(capsys):
     out = capsys.readouterr().out
     assert "あなたのフィール" in out
     assert "推奨ボリューム" in out
+
+
+def test_heuristic_reads_catch_and_turn_counts():
+    # 公開版の初フィードバック: 以前は6軸すべて0.2(何も読めない)だった
+    from surf_feel.translate import is_weak_signal, translate_heuristic
+
+    feel = translate_heuristic("いい波を掴んでレフト方向に４回ターンをきめて満足ライド")
+    assert feel.glide > 0.4
+    assert feel.flow > 0.4
+    assert not is_weak_signal(feel)
+
+
+def test_weak_signal_when_nothing_readable():
+    from surf_feel.translate import is_weak_signal, translate_heuristic
+
+    assert is_weak_signal(translate_heuristic("楽しかった"))

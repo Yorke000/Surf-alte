@@ -63,6 +63,7 @@
 
   #result { margin-top: 32px; display: none; }
   .result-card { margin-bottom: 20px; }
+  .weak-note { background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; font-size: 0.92em; }
   .result-card h2 {
     font-size: 1.05rem;
     margin: 0 0 16px;
@@ -154,6 +155,7 @@
       <h2>あなたのフィール</h2>
       <div id="axes"></div>
       <p id="feel-summary"></p>
+      <p id="weak-note" class="weak-note" hidden>文章から気持ちよさの手がかりをうまく読み取れなかったので、この提案はおおまかです。「ずっと走り続けた」「ターンがつながった」「レールが噛んだ」「テールが抜けた」のように、<strong>どんなふうに気持ちよかったか</strong>を書き足すと精度が上がります。</p>
     </div>
 
     <div class="result-card">
@@ -280,6 +282,7 @@ function renderResult(data) {
   }
 
   $("feel-summary").textContent = data.feel_summary;
+  $("weak-note").hidden = !data.weak_signal;
   $("primary-name").textContent = data.primary.name;
   $("primary-reason").textContent = data.primary.reason;
   $("fin").textContent = data.primary.fin_setup;
