@@ -33,3 +33,22 @@ def test_propose_board_feels_moves_toward_users():
     assert out["log"]["flow"] < boards["log"].feel.flow
     # 件数不足なら補正しない
     assert propose_board_feels(rows[:2], boards, vocab, min_samples=3) == {}
+
+
+def test_accepted_includes_endorsed_suggestion():
+    from surf_feel.learn import accepted_of
+
+    # 乗っていた板と違う提案でも「しっくりきた」なら正解に含める
+    assert accepted_of({"verdict": "good", "primary": "groveler", "secondary": "fish",
+                        "actual_board": "performance"}) == ["performance", "groveler"]
+    assert accepted_of({"verdict": "partial", "primary": "a", "secondary": "egg"}) == ["egg"]
+    assert accepted_of({"verdict": "bad", "primary": "a", "secondary": "b"}) == []
+
+
+def test_wave_text_wins_over_conflicting_note():
+    from surf_feel.match import detect_waves_with_note
+
+    # 本文は頭オーバー、メモ(ホームポイント)は膝 → その日の波=本文
+    assert detect_waves_with_note("頭オーバーの速い波", "膝波ジャンク") == {"big"}
+    # 食い違わなければ両方を使う
+    assert detect_waves_with_note("たるい波", "腰〜胸のビーチ") >= {"small", "medium"}

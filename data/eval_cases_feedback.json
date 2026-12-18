@@ -30,7 +30,8 @@
       "split": "feedback",
       "text": "腰セットでショルダーがあり、遅く割れる波でカットバックを重ねながらリップを三発当てた時",
       "accept": [
-        "performance"
+        "performance",
+        "twin"
       ],
       "skill": "intermediate",
       "weight": 58.0,
@@ -76,7 +77,8 @@
       "split": "feedback",
       "text": "頭オーバーの波で非常に早い。オフショアの条件でめちゃくちゃ空いてる。波のグリーンボールを最速で駆け抜けて、グリーントンネルを抜けた時",
       "accept": [
-        "midlength"
+        "midlength",
+        "singlepin"
       ],
       "skill": "intermediate",
       "weight": 58.0,
@@ -88,7 +90,8 @@
       "split": "feedback",
       "text": "完璧に決まったビーチと岩のポイントで、腰前後の綿の綺麗な波をバチバチのパフォーマンス。ショートボードでクイックに立方決めながらロングライド4発",
       "accept": [
-        "performance"
+        "performance",
+        "groveler"
       ],
       "skill": "intermediate",
       "weight": 65.0,

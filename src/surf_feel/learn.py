@@ -27,7 +27,9 @@ from pathlib import Path
 
 from .axes import AXIS_KEYS
 from .dictionary import LEARNED_PATH, Board, load_boards, load_vocab
-from .evaluate import EVAL_PATH, FEEDBACK_EVAL_PATH, Report, evaluate
+from .evaluate import (
+    EVAL_PATH, FEEDBACK_EVAL_PATH, Report, evaluate, load_online_cache, save_online_cache,
+)
 from .models import FeelVector
 from .translate import translate_heuristic
 from .dictionary import DATA_DIR
@@ -69,17 +71,32 @@ def label_of(fb: dict) -> str | None:
     return None
 
 
+def accepted_of(fb: dict) -> list[str]:
+    """評価ケースで正解とみなす板。乗っていた板に加えて、本人が認めた提案も正解にする。
+
+    「実際の板」はその日乗っていた板で、提案が別の板でも「しっくりきた」なら
+    その提案も外れではない(例: 腰の波でショートに乗っていた人に小波用ハイブリッド → good)。
+    """
+    accept = []
+    if fb.get("actual_board"):
+        accept.append(fb["actual_board"])
+    endorsed = {"good": fb.get("primary"), "partial": fb.get("secondary")}.get(fb.get("verdict"))
+    if endorsed and endorsed not in accept:
+        accept.append(endorsed)
+    return accept
+
+
 def feedback_to_cases(rows: list[dict]) -> list[dict]:
     cases = []
     for i, fb in enumerate(rows):
-        label = label_of(fb)
-        if not label:
+        accept = accepted_of(fb)
+        if not accept:
             continue
         case = {
             "id": f"fb{i + 1:03d}",
             "split": "feedback",
             "text": fb["text"],
-            "accept": [label],
+            "accept": accept,
             "skill": fb.get("skill", "intermediate"),
             "weight": fb.get("weight", 65),
             "freq": fb.get("freq", "weekly"),
@@ -96,6 +113,18 @@ def _feel_of(fb: dict, vocab) -> FeelVector:
     if all(k in feel for k in AXIS_KEYS):
         return FeelVector(**{k: feel[k] for k in AXIS_KEYS})
     return translate_heuristic(fb["text"], vocab=vocab)
+
+
+def add_online_feels(rows: list[dict], cache: dict[str, FeelVector]) -> int:
+    """Claude 翻訳で提案したときのフィールを、評価用の保存結果に足す(API を呼ばずに済む)。"""
+    added = 0
+    for fb in rows:
+        feel = fb.get("feel") or {}
+        if fb.get("offline") or fb["text"] in cache or not all(k in feel for k in AXIS_KEYS):
+            continue
+        cache[fb["text"]] = FeelVector(**{k: feel[k] for k in AXIS_KEYS})
+        added += 1
+    return added
 
 
 def propose_board_feels(
@@ -130,7 +159,7 @@ def confusion(rows: list[dict], boards: dict[str, Board]) -> list[tuple[str, int
     c: Counter[str] = Counter()
     for fb in rows:
         label = label_of(fb)
-        if label and label != fb.get("primary"):
+        if label and fb.get("primary") not in accepted_of(fb):
             got = boards[fb["primary"]].name if fb.get("primary") in boards else fb.get("primary")
             want = boards[label].name if label in boards else label
             c[f"{got} → {want}"] += 1
@@ -166,6 +195,10 @@ def main(argv: list[str] | None = None) -> int:
                        ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
+    cache = load_online_cache()
+    if add_online_feels(rows, cache) and not args.dry_run:
+        from .translate import DEFAULT_MODEL
+        save_online_cache(cache, DEFAULT_MODEL)
     dest = "(--dry-run のため未保存)" if args.dry_run else f"→ {FEEDBACK_EVAL_PATH.name}"
     print(f"  正解つきの評価ケース: {len(cases_fb)} 件 {dest}")
 

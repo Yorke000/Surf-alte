@@ -97,11 +97,23 @@ def detect_waves(*texts: str) -> set[str]:
 
 
 def detect_waves_with_note(text: str, wave_note: str) -> set[str]:
-    """波質メモは波のことしか書かない欄なので、「腰」単独などの短い語も拾う。"""
-    found = detect_waves(text, wave_note)
-    if wave_note and term_hits(wave_note, "腰")[0] > 0 and "big" not in found:
-        found.add("small")
-    return _resolve(found)
+    """自由記述に波のことが書いてあればそれを優先し、なければ波質メモを使う。
+
+    波質メモは「ホームポイントの波」なので、気持ちよかった日の波とは違うことが多い
+    (例: 本文「頭オーバーの速い波」、メモ「膝波ジャンク」)。両方を混ぜると、
+    その日の波に合わない板が選ばれる。
+    メモは波のことしか書かない欄なので、「腰」単独などの短い語も拾う。
+    """
+    from_text = detect_waves(text)
+    from_note = detect_waves(wave_note)
+    if wave_note and term_hits(wave_note, "腰")[0] > 0 and "big" not in from_note:
+        from_note.add("small")
+    sizes = {"small", "medium", "big"}
+    text_sizes, note_sizes = from_text & sizes, from_note & sizes
+    if text_sizes and note_sizes and not (text_sizes & note_sizes):
+        # サイズが食い違う(本文は頭オーバー、メモは膝など)→ その日の波=本文を信じる
+        return from_text
+    return _resolve(from_text | from_note)
 
 
 def _resolve(found: set[str]) -> set[str]:
