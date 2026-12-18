@@ -48,6 +48,13 @@ def test_index_served(server_url):
         assert "気持ちよかった瞬間" in body
 
 
+def test_index_served_with_query(server_url):
+    # SNS で共有すると ?fbclid=... などが付く。それでもページを返す
+    with urllib.request.urlopen(f"{server_url}/?fbclid=abc") as res:
+        assert res.status == 200
+        assert "surf-feel" in res.read().decode("utf-8")
+
+
 def test_propose_endpoint(server_url):
     status, data = _post(f"{server_url}/api/propose", {
         "text": "頭サイズのハイラインをただ走ってるだけで最高だった",

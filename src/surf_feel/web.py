@@ -203,11 +203,16 @@ class Handler(BaseHTTPRequestHandler):
         self._send(code, json.dumps(obj, ensure_ascii=False).encode("utf-8"),
                    "application/json; charset=utf-8")
 
+    def _route(self) -> str:
+        """クエリ(?以降)を除いたパス。SNS で共有すると ?fbclid=... などが付くため。"""
+        return self.path.split("?", 1)[0].split("#", 1)[0]
+
     def do_GET(self) -> None:  # noqa: N802
-        if self.path in ("/", "/index.html"):
+        path = self._route()
+        if path in ("/", "/index.html"):
             html = (STATIC_DIR / "index.html").read_bytes()
             self._send(200, html, "text/html; charset=utf-8")
-        elif self.path == "/api/meta":
+        elif path == "/api/meta":
             self._send_json(200, meta(self.public))
         else:
             self._send_json(404, {"error": "not found"})
@@ -215,7 +220,8 @@ class Handler(BaseHTTPRequestHandler):
     feedback_path: Path | None = None
 
     def do_POST(self) -> None:  # noqa: N802
-        if self.path not in ("/api/propose", "/api/feedback"):
+        path = self._route()
+        if path not in ("/api/propose", "/api/feedback"):
             self._send_json(404, {"error": "not found"})
             return
         try:
@@ -224,14 +230,14 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(413, {"error": "入力が長すぎます"})
                 return
             if self.public:
-                limiter = self.feedback_limiter if self.path == "/api/feedback" else self.propose_limiter
+                limiter = self.feedback_limiter if path == "/api/feedback" else self.propose_limiter
                 if not limiter.allow(client_key(self.headers, self.client_address[0])):
                     self._send_json(429, {"error": "短い時間にたくさん送られました。少し待ってからもう一度お試しください"})
                     return
             payload = json.loads(self.rfile.read(length) or b"{}")
             if not isinstance(payload, dict):
                 raise ValueError("入力の形式が不正です")
-            if self.path == "/api/feedback":
+            if path == "/api/feedback":
                 save_feedback(payload, self.feedback_path, store=self.store)
                 self._send_json(200, {"ok": True})
                 return
