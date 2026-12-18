@@ -241,7 +241,15 @@ def main(argv: list[str] | None = None) -> int:
         offline = True
 
     host = "0.0.0.0" if args.lan else "127.0.0.1"
-    server = make_server(args.port, offline, host=host)
+    try:
+        server = make_server(args.port, offline, host=host)
+    except OSError as exc:
+        if exc.errno in (48, 98):  # macOS / Linux の Address already in use
+            print(f"ポート {args.port} はすでに使われています。前に起動した surf-feel-web が別のターミナルで"
+                  "動いていませんか？ そのターミナルで Ctrl+C を押して止めるか、"
+                  f"--port {args.port + 1} のように別の番号で起動してください。", file=sys.stderr)
+            return 1
+        raise
     mode = "offline" if offline else "Claude API"
     print(f"surf-feel web: http://localhost:{args.port}  (モード: {mode})")
     if args.lan:

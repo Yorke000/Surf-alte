@@ -129,3 +129,11 @@ def test_lan_address_is_ip_or_none():
 
     ip = lan_address()
     assert ip is None or ip.count(".") == 3
+
+
+def test_port_in_use_message(server_url, capsys):
+    from surf_feel.web import main
+
+    port = int(server_url.rsplit(":", 1)[1])
+    assert main(["--offline", "--port", str(port)]) == 1
+    assert "すでに使われています" in capsys.readouterr().err
