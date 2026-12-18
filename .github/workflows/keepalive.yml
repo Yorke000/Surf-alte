@@ -1,6 +1,11 @@
-# 公開版(Render の無料プラン)は15分アクセスがないと眠り、次の人が30秒〜1分待たされる。
+# 公開版(Render の無料プラン)は15分アクセスがないと眠り、次の人が待たされる。
 # 5分おきにアクセスして、眠らないようにする(/healthz はアクセス集計に入らない)。
-# 注意: GitHub の定期実行は混雑時に遅れることがあるので、たまに眠ることはある。
+#
+# 注意: GitHub の定期実行(schedule)は当てにならない。2026-12-18 の実測では、5分おきの設定で
+# 10時間に2回しか動かなかった。確実に起こしておくには、外部の死活監視サービスから
+# /healthz を5分おきに叩く(README の「公開版」を参照)。これはその予備。
+#
+# 眠っている間は 502 が返ることがあるので、200 が返るまで最長3分ほど粘り、経過を記録する。
 name: keepalive
 
 on:
@@ -13,10 +18,29 @@ permissions: {}
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 6
+    env:
+      URL: https://surf-feel.onrender.com/healthz
     steps:
       - name: Wake the public app
-        run: >
-          curl -fsS --retry 3 --retry-delay 20 --max-time 90
-          -o /dev/null -w "status=%{http_code} time=%{time_total}s\n"
-          https://surf-feel.onrender.com/healthz
+        run: |
+          for i in $(seq 1 12); do
+            out=$(curl -sS --max-time 90 -o body.txt -D head.txt \
+              -H "User-Agent: Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1" \
+              -H "Accept: text/html,application/xhtml+xml" \
+              -w "%{http_code} %{time_total}s" "$URL" || true)
+            echo "try $i ($(date -u +%H:%M:%S)): $out"
+            if [ "${out%% *}" = "200" ]; then
+              exit 0
+            fi
+            if [ "$i" = "1" ]; then
+              echo "--- 眠っているときに返ってきたもの(先頭だけ) ---"
+              head -n 15 head.txt || true
+              head -c 600 body.txt || true
+              echo
+              echo "---"
+            fi
+            sleep 15
+          done
+          echo "3分たっても起きませんでした"
+          exit 1
