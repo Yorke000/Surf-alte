@@ -1,0 +1,41 @@
+# 公開版の点検(手動で実行)。提案とフィードバックの保存が動くかを、外から確かめる。
+# 送ったテストのフィードバックには comment に "smoke test" と入る(あとで消してよい)。
+name: smoke
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BASE: https://surf-feel.onrender.com
+    steps:
+      - name: Propose
+        run: |
+          code=$(curl -sS --max-time 90 -o propose.json -w "%{http_code}" \
+            -H "Content-Type: application/json" \
+            -d '{"text":"Kept gliding down the line and my turns linked together smoothly","lang":"en"}' \
+            "$BASE/api/propose")
+          echo "propose status=$code"
+          python3 -c "import json; d=json.load(open('propose.json')); print('primary=', d.get('primary',{}).get('id'), 'error=', d.get('error'))"
+          test "$code" = "200"
+      - name: Feedback
+        run: |
+          python3 - <<'PY' > fb.json
+          import json
+          d = json.load(open("propose.json"))
+          print(json.dumps({
+              "text": "Kept gliding down the line and my turns linked together smoothly",
+              "lang": "en", "feel": d["feel"], "primary": d["primary"]["id"],
+              "secondary": d["secondary"]["id"], "offline": d["offline"],
+              "verdict": "good", "comment": "smoke test (automated)",
+          }))
+          PY
+          code=$(curl -sS --max-time 90 -o out.json -w "%{http_code}" \
+            -H "Content-Type: application/json" -d @fb.json "$BASE/api/feedback")
+          echo "feedback status=$code body=$(cat out.json)"
+          test "$code" = "200"
