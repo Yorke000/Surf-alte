@@ -36,6 +36,76 @@
       "weight": 58.0,
       "freq": "weekly",
       "wave": "膝なみ面がある"
+    },
+    {
+      "id": "fb004",
+      "split": "feedback",
+      "text": "面のある腰腹なみをハイラインでスピーディに抜けてカットバックでノートリムでつなぐ",
+      "accept": [
+        "midlength"
+      ],
+      "skill": "intermediate",
+      "weight": 58.0,
+      "freq": "weekly",
+      "wave": "肩くらいのビーチブレイクでグチャグチャ"
+    },
+    {
+      "id": "fb005",
+      "split": "feedback",
+      "text": "面の整った小波でロングボードでノーズライディングをしている瞬間",
+      "accept": [
+        "log"
+      ],
+      "skill": "intermediate",
+      "weight": 58.0,
+      "freq": "weekly"
+    },
+    {
+      "id": "fb006",
+      "split": "feedback",
+      "text": "フィンレスのスポンジボードでゆっくり割れる面があまり良くないなみをテールドリフトや回りながらセクションを超えていく",
+      "accept": [
+        "egg"
+      ],
+      "skill": "intermediate",
+      "weight": 65.0,
+      "freq": "weekly"
+    },
+    {
+      "id": "fb007",
+      "split": "feedback",
+      "text": "頭オーバーの波で非常に早い。オフショアの条件でめちゃくちゃ空いてる。波のグリーンボールを最速で駆け抜けて、グリーントンネルを抜けた時",
+      "accept": [
+        "midlength"
+      ],
+      "skill": "intermediate",
+      "weight": 58.0,
+      "freq": "weekly",
+      "wave": "膝波ジャンク"
+    },
+    {
+      "id": "fb008",
+      "split": "feedback",
+      "text": "完璧に決まったビーチと岩のポイントで、腰前後の綿の綺麗な波をバチバチのパフォーマンス。ショートボードでクイックに立方決めながらロングライド4発",
+      "accept": [
+        "performance"
+      ],
+      "skill": "intermediate",
+      "weight": 65.0,
+      "freq": "weekly",
+      "wave": "頭OVERの木綿の綺麗な周期の長い波"
+    },
+    {
+      "id": "fb009",
+      "split": "feedback",
+      "text": "ショートボーダーとは全く違うエリアからレフト並みにテイクオフしてそのままノートリムでシングルフィンのミッドレングスで岸ギリギリまで乗り切った時",
+      "accept": [
+        "egg"
+      ],
+      "skill": "intermediate",
+      "weight": 65.0,
+      "freq": "weekly",
+      "wave": "ぐちゃぐちゃの腰原風波"
     }
   ]
 }
