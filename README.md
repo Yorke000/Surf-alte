@@ -87,6 +87,11 @@ surf-feel-web --public   # ホスティング先で動かす。ローカルで�
   `SURF_FEEL_GITHUB_TOKEN`(保存先リポジトリの Contents に書き込めるトークン)、
   `SURF_FEEL_GITHUB_REPO`(保存先)、`SURF_FEEL_FEEDBACK_BRANCH`(保存先のブランチ)、
   任意で `SURF_FEEL_STATS_BRANCH`(集計のブランチ、既定 `stats`)
+- **眠りについて**: Render の無料プランは、15分アクセスがないと眠る。眠っているときに人が来ると、
+  Render の「Application loading」という画面が出て、15秒ほどで開く(2026-12-18 実測。エラーにはならない)。
+  眠らせないには、外部の死活監視サービス(UptimeRobot など)から `/healthz` を5分おきに叩くか、
+  Render を有料プランにする。`.github/workflows/keepalive.yml` は予備で、GitHub の定期実行は
+  5分おきの設定でも10時間に2回しか動かなかったので、当てにしない
 
 集まったフィードバックを取り込んで学習する(保存先は非公開リポジトリにする。下記):
 
