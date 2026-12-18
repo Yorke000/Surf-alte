@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 
 from .axes import AXIS_INFO, AXIS_KEYS
 from .dictionary import Board
+from .i18n import DEFAULT_LANG, axis_label, board_text, message
 from .models import BoardMatch, FeelVector, Proposal, RiderProfile
 from .twist import suggest_twist
 from .volume import recommend_dimensions
@@ -83,14 +84,21 @@ def _build_context(
     return json.dumps(context, ensure_ascii=False, indent=2)
 
 
-def _narrative_with_claude(context: str, user_text: str, model: str) -> _Narrative:
+def _narrative_with_claude(
+    context: str, user_text: str, model: str, lang: str = DEFAULT_LANG
+) -> _Narrative:
     import anthropic
 
+    system = PROPOSE_SYSTEM
+    hint = message(lang, "language_hint")
+    if hint:  # 日本語以外の画面では、その言語で書かせる
+        system = system.replace("- 日本語で、押し付けがましくない文体で書く",
+                                f"- 押し付けがましくない文体で書く\n- {hint}")
     client = anthropic.Anthropic()
     response = client.messages.parse(
         model=model,
         max_tokens=16000,
-        system=PROPOSE_SYSTEM,
+        system=system,
         messages=[
             {
                 "role": "user",
@@ -113,8 +121,11 @@ def _narrative_offline(
     primary: BoardMatch,
     secondary: BoardMatch,
     boards: dict[str, Board],
+    lang: str = DEFAULT_LANG,
 ) -> _Narrative:
     """テンプレートベースの組み立て。辞書語彙 + ボードカタログの記述を使う。"""
+    if lang != DEFAULT_LANG:
+        return _narrative_offline_i18n(feel, primary, secondary, boards, lang)
     p, s = boards[primary.board_id], boards[secondary.board_id]
     dom = [AXIS_INFO[k]["label"] for k in feel.dominant_axes(2)]
     hits = [e.expression for e in primary.matched_expressions[:2]]
@@ -137,6 +148,26 @@ def _narrative_offline(
     )
 
 
+def _narrative_offline_i18n(
+    feel: FeelVector,
+    primary: BoardMatch,
+    secondary: BoardMatch,
+    boards: dict[str, Board],
+    lang: str,
+) -> _Narrative:
+    """日本語以外のテンプレート。語彙辞書の表現は日本語なので引用しない。"""
+    p = board_text(boards[primary.board_id], lang)
+    s = board_text(boards[secondary.board_id], lang)
+    a, b = (axis_label(k, lang) for k in feel.dominant_axes(2))
+    return _Narrative(
+        feel_summary=message(lang, "feel_summary", a=a, b=b),
+        primary_reason=message(lang, "primary_reason", **p),
+        secondary_reason=message(lang, "secondary_reason", name=s["name"],
+                                 character=s["character"]),
+        usage_note=message(lang, "usage_note", p=p["name"], s=s["name"]),
+    )
+
+
 def build_proposal(
     user_text: str,
     feel: FeelVector,
@@ -147,13 +178,14 @@ def build_proposal(
     model: str = DEFAULT_MODEL,
     current_board: str | None = None,
     current_fin: str | None = None,
+    lang: str = DEFAULT_LANG,
 ) -> Proposal:
     primary, secondary = ranked[0], ranked[1]
     if offline:
-        narrative = _narrative_offline(feel, primary, secondary, boards)
+        narrative = _narrative_offline(feel, primary, secondary, boards, lang)
     else:
         context = _build_context(feel, primary, secondary, boards, profile)
-        narrative = _narrative_with_claude(context, user_text, model)
+        narrative = _narrative_with_claude(context, user_text, model, lang)
 
     board = boards[primary.board_id]
     return Proposal(
@@ -161,11 +193,12 @@ def build_proposal(
         feel_summary=narrative.feel_summary,
         primary_board_id=primary.board_id,
         primary_reason=narrative.primary_reason,
-        fin_setup=board.fin_setup,
+        fin_setup=board_text(board, lang)["fin_setup"],
         dimensions=recommend_dimensions(profile, board),
         secondary_board_id=secondary.board_id,
         secondary_reason=narrative.secondary_reason,
         usage_note=narrative.usage_note,
         twist=suggest_twist(feel, ranked, boards, text=user_text,
-                            current_board=current_board, current_fin=current_fin),
+                            current_board=current_board, current_fin=current_fin,
+                            lang=lang),
     )

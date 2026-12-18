@@ -1,0 +1,121 @@
+{
+  "_note": "English text for boards.json. Keys are board ids; fin_options are keyed by fin option key. Numbers (feel, dims, fit) live only in boards.json.",
+  "fish": {
+    "name": "Fish",
+    "fin_setup": "Twin keel",
+    "character": "A board that pairs the drive to run through thick, fast waves with a tail that lets go when you want it to. Even in small surf it never runs short of speed",
+    "fin_reason": "The wide tail and keel fins let the tail slide without killing your speed",
+    "fin_options": {
+      "twin_stab": {"setup": "Keels + small stabilizer (trailer)", "note": "For days when the tail lets go too easily. Keeps the keel speed but delays the release at the top just enough to stay in control"},
+      "quad": {"setup": "Quad", "note": "Same wide tail, more forward drive. Holds speed better in thicker waves"},
+      "twin": {"setup": "Upright twin (smaller than keels)", "note": "Shorter-base fins make direction changes quicker. For surfers who like to work tight in the pocket"}
+    }
+  },
+  "twin": {
+    "name": "Twin (performance twin)",
+    "fin_setup": "Upright twin (small trailer optional)",
+    "character": "A board for surfing in one unbroken line, with no seams between turns. Its looseness is lively without ever feeling out of control",
+    "fin_reason": "Upright twin fins smooth the start of each turn so one turn flows straight into the next",
+    "fin_options": {
+      "keel": {"setup": "Twin keel", "note": "The long base adds speed and carry. Less about hitting the lip, more about enjoying the pace of the line itself"},
+      "thruster": {"setup": "Tri (thruster)", "note": "The center fin becomes a pivot, letting you hit the lip at a steeper angle. Closer to a shortboard feel"},
+      "quad": {"setup": "Quad", "note": "Front fins drive, rear fins hold. For days you want to run long, fast faces"}
+    }
+  },
+  "midlength": {
+    "name": "Midlength",
+    "fin_setup": "Single or 2+1",
+    "character": "A board that turns spare volume into glide. One stroke and you're in; the joy is the time spent running a high line",
+    "fin_reason": "A larger single fin supports long turns that draw a line across the face, and gives you confidence when you set the rail",
+    "fin_options": {
+      "single": {"setup": "Single (bigger center, sides out)", "note": "Turns come a beat later, but the floating feeling on a high line gets deeper. For days you want more time in trim"},
+      "2+1": {"setup": "2+1 (center + side bites)", "note": "Side bites engage the rail, so it holds even when you stack turns"},
+      "twin_stab": {"setup": "Twin + stabilizer", "note": "Keeps the mid's length but lightens the tail, making snaps on the shoulder and cutbacks feel crisp"},
+      "thruster": {"setup": "Tri (thruster)", "note": "For clean, head-high days when you want to set the rail and link turns. Holds through the return of a cutback"},
+      "bonzer": {"setup": "Bonzer (center + runner fins)", "note": "The side runners organize water under the bottom, so speed stays alive even in messy surf"}
+    }
+  },
+  "performance": {
+    "name": "Performance shortboard",
+    "fin_setup": "Thruster",
+    "character": "A board for snap: it changes direction the instant you ask. Built to keep attacking the wave's power zone",
+    "fin_reason": "The three-fin pivot responds instantly to your feet and makes sharp vertical direction changes possible",
+    "fin_options": {
+      "quad": {"setup": "Quad", "note": "More speed down the face and a longer run-up to the lip. Suits fast, hollow waves"},
+      "twin_stab": {"setup": "Twin + stabilizer", "note": "Your everyday shortboard suddenly feels light. Swinging the tail through stacked cutbacks becomes fun"},
+      "thruster_small": {"setup": "Thruster (rears one size smaller)", "note": "Same board, quicker tail release at the top. Easier to hit the lip in soft waist-to-chest waves"}
+    }
+  },
+  "glider": {
+    "name": "Glider",
+    "fin_setup": "Single (flex fin)",
+    "character": "A board whose extra volume becomes pure glide. You're in earlier and quieter than anyone else; doing nothing becomes the skill",
+    "fin_reason": "A long rail line and a big single fin create a quiet push that gets you going while the wave is still a swell",
+    "fin_options": {
+      "2+1": {"setup": "2+1 (add side bites)", "note": "Adds hold across the face, so even a long board can adjust a little to the sections"},
+      "single_pos": {"setup": "Move the single forward in the box", "note": "Same fin, lighter pivot when it sits further forward. The easiest change you can make without buying anything"}
+    }
+  },
+  "log": {
+    "name": "Single-fin log",
+    "fin_setup": "Single (pivot fin)",
+    "character": "The peak of not having to do anything on the board. Once the trim is set, the wave and the board do the work",
+    "fin_reason": "A well-planted pivot fin keeps the board stable even with your weight on the nose, leaving room to walk the board",
+    "fin_options": {
+      "2+1": {"setup": "2+1 (add side bites)", "note": "The rail engages, so you can play with turns when you're not on the nose"},
+      "single_pos": {"setup": "Move the single forward in the box", "note": "Pivot turns get lighter. Slide it back to regain nose stability, so you can adjust to the day's waves"}
+    }
+  },
+  "egg": {
+    "name": "Egg",
+    "fin_setup": "2+1 or quad",
+    "character": "Round nose and tail for linking unhurried carves in smooth arcs. Easier to handle than a mid, and the spare volume becomes ease",
+    "fin_reason": "A modest fin layout matched to the round outline links big arcs naturally, with the rail laid over",
+    "fin_options": {
+      "single": {"setup": "Single", "note": "With the round outline, a single brings out big drawn-out arcs and the calm of trim"},
+      "twin_stab": {"setup": "Twin + stabilizer", "note": "The tail gets lighter, so you can swing the board around for fun even in smaller waves"},
+      "thruster": {"setup": "Tri (thruster)", "note": "For days with a bit of size. The board stays composed when you turn off the bottom"}
+    }
+  },
+  "groveler": {
+    "name": "Small-wave hybrid (groveler)",
+    "fin_setup": "Quad or 5-fin (thruster option)",
+    "character": "Short, wide, low rocker and flat. It makes its own speed in weak waves and brings shortboard moves to small surf",
+    "fin_reason": "Quad fins set near the rail create drive even in small waves, adding speed with every pump",
+    "fin_options": {
+      "twin_stab": {"setup": "Twin + stabilizer", "note": "The tail swings around easily, so you can play in shin-to-waist waves without losing speed"},
+      "keel": {"setup": "Twin keel", "note": "Picks up speed faster in weak waves. A more fish-like run"}
+    }
+  },
+  "stepup": {
+    "name": "Step-up (big-wave shortboard)",
+    "fin_setup": "Thruster (quad on reefs too)",
+    "character": "A board for staying on your line when there's size. A longer, narrower outline and pintail buy you security at speed",
+    "fin_reason": "Longer rails and upright fins keep the rail biting into the face even after a fast drop",
+    "fin_options": {
+      "thruster_big": {"setup": "Thruster (fins one size bigger)", "note": "The tail is less likely to slip on big-wave bottom turns. Insurance for days when it gets bigger"},
+      "quad": {"setup": "Quad", "note": "More forward speed in barrels and on long faces"}
+    }
+  },
+  "singlepin": {
+    "name": "Single-fin pintail (70s style)",
+    "fin_setup": "Single (box, set slightly back)",
+    "character": "A slim pintail for setting the rail and drawing long lines. Less about turning, more about slicing across the face",
+    "fin_reason": "A long pivot around one fin draws big, extended lines instead of abrupt direction changes",
+    "fin_options": {
+      "single_pos": {"setup": "Move the single forward in the box", "note": "Keeps the pintail's hold but makes it lighter to start a turn"},
+      "2+1": {"setup": "2+1 (if the board has side plugs)", "note": "Side bites let you make small corrections to your line"}
+    }
+  },
+  "hplongboard": {
+    "name": "Performance longboard",
+    "fin_setup": "2+1 (single with side bites)",
+    "character": "A board with longboard glide that can still be turned from bottom to top. Nose-rides and turns: the best of both",
+    "fin_reason": "The center fin plus side bites keep the longboard's glide while giving you snap in your turns",
+    "fin_options": {
+      "single": {"setup": "Single (sides out)", "note": "Longer time on the nose and a calmer, more log-like feel"},
+      "thruster": {"setup": "Tri (thruster)", "note": "Lets you set the rail and head for the lip even on a longboard. A setup for active days"},
+      "single_pos": {"setup": "Move the center fin forward in the box", "note": "A lighter pivot. The easiest change you can make without buying anything"}
+    }
+  }
+}

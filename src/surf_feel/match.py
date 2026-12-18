@@ -39,12 +39,25 @@ CLASS_TERMS: dict[str, list[str]] = {
     "mid": ["ミッドレングス", "7フィート"],
     "short": ["ショートボード", "ショートで", "長めのショート", "短い板", "短くて"],
 }
+# 英語・繁体字中国語の言い方
+_CLASS_TERMS_I18N: dict[str, list[str]] = {
+    "long": ["longboard", "log", "9ft", "9 ft", "9 foot", "noserid", "nose rid", "hang five",
+             "hang ten", "長板", "掛五", "掛十", "9呎", "9 呎", "九呎"],
+    "mid": ["midlength", "mid-length", "mid length", "7ft", "7 ft", "7'", "中長板", "中板"],
+    "short": ["shortboard", "short board", "step up", "step-up", "短板"],
+}
+
+
+def _zh_alias(text: str) -> str:
+    # 「中長板」(ミッドレングス)の中の「長板」(ロングボード)を数えないため
+    return text.replace("中長板", "中板")
 
 
 def length_classes(text: str) -> set[str]:
+    text = _zh_alias(text)
     return {
         c for c, terms in CLASS_TERMS.items()
-        if any(term_hits(text, t)[0] > 0 for t in terms)
+        if any(term_hits(text, t)[0] > 0 for t in terms + _CLASS_TERMS_I18N.get(c, []))
     }
 
 
@@ -66,11 +79,29 @@ BOARD_TERMS: dict[str, list[str]] = {
 }
 
 
+_BOARD_TERMS_I18N: dict[str, list[str]] = {
+    "log": ["longboard", "log", "noserid", "nose rid", "hang five", "hang ten", "cross step",
+            "cross-step", "9ft", "9 ft", "長板", "掛五", "掛十", "走板", "交叉步", "站板頭",
+            "9呎", "9 呎", "九呎"],
+    "hplongboard": ["longboard", "9ft", "9 ft", "長板", "9呎", "9 呎", "九呎"],
+    "twin": ["twin", "雙舵", "雙鰭"],
+    "fish": ["fish", "keel", "魚板", "龍骨"],
+    "singlepin": ["single fin", "single-fin", "pintail", "pin tail", "70s", "單舵", "尖尾", "70年代"],
+    "midlength": ["midlength", "mid-length", "mid length", "7ft", "7 ft", "7'", "中板"],
+    "egg": ["egg", "蛋板"],
+    "performance": ["shortboard", "short board", "thruster", "短板", "三舵"],
+    "stepup": ["step up", "step-up", "stepup", "gun", "大浪板"],
+    "groveler": ["groveler", "groveller", "grovel", "small wave board", "small-wave board", "小浪板"],
+    "glider": ["glider", "10ft", "11ft", "10'", "11'", "滑翔板"],
+}
+
+
 def board_hints(text: str) -> set[str]:
     """自由記述で(否定されずに)言及された板の種類。"""
+    text = _zh_alias(text)
     return {
         bid for bid, terms in BOARD_TERMS.items()
-        if any(term_hits(text, t)[0] > 0 for t in terms)
+        if any(term_hits(text, t)[0] > 0 for t in terms + _BOARD_TERMS_I18N.get(bid, []))
     }
 
 
@@ -84,6 +115,20 @@ WAVE_TERMS: dict[str, list[str]] = {
             "サイズのある", "サイズアップ", "大きい波"],
     "hollow": ["掘れ", "チューブ", "バレル", "リーフ", "パワフル", "ショアブレイク", "速いドロップ"],
 }
+# 英語・繁体字中国語。板の長さ(6ft のショートなど)と紛れる「◯ft」単独は入れない
+_WAVE_TERMS_I18N: dict[str, list[str]] = {
+    "small": ["knee", "waist", "thigh", "ankle", "shin", "small wave", "small surf", "small day",
+              "tiny", "weak", "gutless", "mushy", "mush", "1-2ft", "2-3ft", "1-2 ft", "2-3 ft",
+              "小浪", "及膝", "及腰", "到腰", "腰高", "大腿", "軟浪", "浪很小", "沒什麼浪", "無力"],
+    "medium": ["chest", "shoulder", "head high", "head-high", "3-4ft", "4-5ft", "3-4 ft", "4-5 ft",
+               "及胸", "及頭", "一人高"],
+    "big": ["overhead", "over head", "big wave", "big surf", "big day", "huge", "massive",
+            "6-8ft", "6-8 ft", "過頭", "大浪", "兩倍", "浪很大", "巨浪"],
+    "hollow": ["hollow", "barrel", "tube", "reef", "powerful", "shorebreak", "shore break", "slab",
+               "pitching", "sucky", "管浪", "捲管", "礁", "有力", "強勁", "岸邊浪"],
+}
+for _kind, _terms in _WAVE_TERMS_I18N.items():
+    WAVE_TERMS[_kind] = WAVE_TERMS[_kind] + _terms
 
 
 def detect_waves(*texts: str) -> set[str]:

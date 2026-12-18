@@ -7,27 +7,71 @@
 
 from __future__ import annotations
 
+import re
+
 # 語の直後に来たら否定とみなす表現
 _NEG_AFTER = (
     "ない", "なく", "なかっ", "ません", "ずに", "ず、", "ず。", "いらな", "要らな", "不要",
     "じゃな", "ではな", "より", "よりも",
     "が苦手", "は苦手", "は求めてな", "はなく", "は必要な", "は別に",
+    # 繁体字中国語(「速度不夠」=スピードが足りない)
+    "不夠", "不足", "不太", "不好", "不行",
 )
 # 「Aより B」のように A を退ける比較表現は直後に来るので _NEG_AFTER に含めている。
-# 語の直前に来たら否定とみなす表現
-_NEG_BEFORE = ("ノー", "脱", "非")
+# 語の直前に来たら否定とみなす表現(中国語の「不/沒」も直前に来る: 「不穩定」「沒有速度」)
+_NEG_BEFORE = ("ノー", "脱", "非", "不", "沒", "没", "沒有", "不太", "不夠")
 
 _AFTER_WINDOW = 6
 
+# 英語: 直前の数語にこれがあれば否定(「not loose」「didn't need speed」「no hold」)
+_EN_NEG_WORDS = {
+    "not", "no", "never", "without", "less", "lack", "lacked", "lacking",
+    "don't", "didn't", "doesn't", "isn't", "wasn't", "won't", "can't", "couldn't",
+    "dont", "didnt", "doesnt", "isnt", "wasnt", "cant", "couldnt",
+}
+_EN_NEG_LOOKBACK = 3
+# 英語で、語の途中の一致を避けたい短い語(log が blog/logged に当たらないように)
+_EN_WHOLE_WORDS = {"log", "logs", "egg", "gun", "mid", "air", "fun", "fin", "fins", "run", "arc"}
+
+
+def _is_ascii_word(term: str) -> bool:
+    return term.isascii() and any(c.isalpha() for c in term)
+
+
+def _en_negated(text: str, i: int) -> bool:
+    words = re.findall(r"[a-z']+", text[max(0, i - 40): i])
+    return any(w in _EN_NEG_WORDS for w in words[-_EN_NEG_LOOKBACK:])
+
 
 def term_hits(text: str, term: str) -> tuple[int, int]:
-    """text 中の term の出現を (肯定の数, 否定の数) で返す。"""
+    """text 中の term の出現を (肯定の数, 否定の数) で返す。
+
+    英語の語は大文字小文字を区別せず、単語の頭からの一致だけを数える
+    (rail が trail に当たらない)。glid のような語幹は glide/gliding にも当たる。
+    """
     pos = neg = 0
     start = 0
+    english = _is_ascii_word(term)
+    if english:
+        text, term = text.lower(), term.lower()
     while True:
         i = text.find(term, start)
         if i < 0:
             break
+        if english:
+            prev = text[i - 1] if i > 0 else ""
+            nxt = text[i + len(term): i + len(term) + 1]
+            if (prev.isascii() and prev.isalnum()) or (
+                term in _EN_WHOLE_WORDS and nxt.isascii() and nxt.isalpha() and nxt != "s"
+            ):
+                start = i + len(term)
+                continue
+            if _en_negated(text, i):
+                neg += 1
+            else:
+                pos += 1
+            start = i + len(term)
+            continue
         after = text[i + len(term): i + len(term) + _AFTER_WINDOW]
         before = text[max(0, i - 2): i]
         # 直後の助詞(は/が/を/も)を1文字だけ読み飛ばして否定表現を探す

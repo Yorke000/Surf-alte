@@ -17,8 +17,11 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .axes import AXIS_INFO, AXIS_KEYS
+from .axes import AXIS_KEYS
 from .credentials import has_credentials
+from .i18n import (
+    DEFAULT_LANG, axis_label, board_text, fin_label, localize_range, message, normalize_lang,
+)
 from .dictionary import DATA_DIR, load_boards, load_vocab
 from .match import rank_boards
 from .models import RiderProfile
@@ -41,22 +44,30 @@ def _short(value, limit: int) -> str:
     return str(value or "").strip()[:limit]
 
 
-def meta(public: bool = False) -> dict:
+def meta(public: bool = False, lang: str = DEFAULT_LANG) -> dict:
     """フォームの選択肢(板の種類・フィン)と、公開版かどうか。"""
     return {
         "public": public,
-        "boards": [{"id": b.id, "name": b.name} for b in load_boards().values()],
-        "fins": [{"id": k, "name": v} for k, v in FIN_LABELS.items()],
+        "lang": lang,
+        "boards": [{"id": b.id, "name": board_text(b, lang)["name"]}
+                   for b in load_boards().values()],
+        "fins": [{"id": k, "name": fin_label(k, lang)} for k in FIN_LABELS],
     }
+
+
+def _err(lang: str, key: str, ja: str, **kwargs) -> ValueError:
+    return ValueError(message(lang, key, **kwargs) or ja)
 
 
 def run_pipeline(payload: dict, offline: bool) -> dict:
     """フォーム入力 → 提案 JSON。CLI と同じ流れ。"""
+    lang = normalize_lang(payload.get("lang"))
     text = (payload.get("text") or "").strip()
     if not text:
-        raise ValueError("自由記述(text)が空です")
+        raise _err(lang, "err_empty", "自由記述(text)が空です")
     if len(text) > MAX_TEXT_CHARS:
-        raise ValueError(f"自由記述は {MAX_TEXT_CHARS} 文字以内で書いてください")
+        raise _err(lang, "err_too_long", f"自由記述は {MAX_TEXT_CHARS} 文字以内で書いてください",
+                   n=MAX_TEXT_CHARS)
 
     profile = RiderProfile(
         weight_kg=float(payload.get("weight") or 65),
@@ -71,22 +82,26 @@ def run_pipeline(payload: dict, offline: bool) -> dict:
     ranked = rank_boards(feel, boards, vocab, profile=profile, text=text)
     current_board = payload.get("current_board") or None
     if current_board and current_board not in boards:
-        raise ValueError(f"未知のボードID: {current_board}")
+        raise _err(lang, "err_board", f"未知のボードID: {current_board}")
     current_fin = payload.get("current_fin") or None
     if current_fin and current_fin not in FIN_LABELS:
-        raise ValueError(f"未知のフィン: {current_fin}")
+        raise _err(lang, "err_fin", f"未知のフィン: {current_fin}")
     proposal = build_proposal(text, feel, ranked, boards, profile, offline=offline,
-                              current_board=current_board, current_fin=current_fin)
+                              current_board=current_board, current_fin=current_fin, lang=lang)
 
     primary = boards[proposal.primary_board_id]
     secondary = boards[proposal.secondary_board_id]
+    dims = proposal.dimensions.model_dump()
+    for k in ("length_range", "width_range", "thickness_range"):
+        dims[k] = localize_range(dims[k], lang)
     return {
+        "lang": lang,
         "feel": proposal.feel_vector.model_dump(),
-        "boards": [{"id": b.id, "name": b.name} for b in boards.values()],
+        "boards": [{"id": b.id, "name": board_text(b, lang)["name"]} for b in boards.values()],
         "axes": [
             {
                 "key": k,
-                "label": AXIS_INFO[k]["label"],
+                "label": axis_label(k, lang),
                 "value": round(getattr(proposal.feel_vector, k), 2),
             }
             for k in AXIS_KEYS
@@ -95,32 +110,33 @@ def run_pipeline(payload: dict, offline: bool) -> dict:
         "weak_signal": is_weak_signal(proposal.feel_vector),
         "primary": {
             "id": primary.id,
-            "name": primary.name,
+            "name": board_text(primary, lang)["name"],
             "reason": proposal.primary_reason,
             "fin_setup": proposal.fin_setup,
-            "dimensions": proposal.dimensions.model_dump(),
+            "dimensions": dims,
         },
         "secondary": {
             "id": secondary.id,
-            "name": secondary.name,
+            "name": board_text(secondary, lang)["name"],
             "reason": proposal.secondary_reason,
         },
         "usage_note": proposal.usage_note,
-        "twist": _twist_json(proposal, boards),
+        "twist": _twist_json(proposal, boards, lang),
         "offline": offline,
     }
 
 
-def _twist_json(proposal, boards) -> dict | None:
+def _twist_json(proposal, boards, lang: str = DEFAULT_LANG) -> dict | None:
     t = proposal.twist
     if t is None:
         return None
     nxt = None
     if t.next_board:
-        nxt = {"id": t.next_board.board_id, "name": boards[t.next_board.board_id].name,
+        nxt = {"id": t.next_board.board_id,
+               "name": board_text(boards[t.next_board.board_id], lang)["name"],
                "note": t.next_board.note}
     return {
-        "base": {"id": t.base_board_id, "name": boards[t.base_board_id].name},
+        "base": {"id": t.base_board_id, "name": board_text(boards[t.base_board_id], lang)["name"]},
         "base_is_current": t.base_is_current,
         "headline": t.headline,
         "fin_ideas": [i.model_dump() for i in t.fin_ideas],
@@ -174,6 +190,7 @@ def save_feedback(
         "current_board": current_board,
         "current_fin": current_fin,
         "offline": bool(payload.get("offline")),
+        "lang": normalize_lang(payload.get("lang")),
     }
     if store is not None:
         record["source"] = "public"
@@ -214,7 +231,10 @@ class Handler(BaseHTTPRequestHandler):
             html = (STATIC_DIR / "index.html").read_bytes()
             self._send(200, html, "text/html; charset=utf-8")
         elif path == "/api/meta":
-            self._send_json(200, meta(self.public))
+            from urllib.parse import parse_qs, urlsplit
+
+            lang = parse_qs(urlsplit(self.path).query).get("lang", [""])[0]
+            self._send_json(200, meta(self.public, normalize_lang(lang)))
         else:
             self._send_json(404, {"error": "not found"})
 

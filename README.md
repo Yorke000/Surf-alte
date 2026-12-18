@@ -94,6 +94,17 @@ git checkout FETCH_HEAD -- data/feedback/public
 surf-feel-learn
 ```
 
+### 言語(日本語・英語・繁体字中国語)
+
+- 画面はブラウザの言語で自動的に切り替わる(日本語 / English / 繁體中文)。右上で変更でき、
+  `?lang=en` `?lang=zh-TW` を付けたURLで共有もできる。日本語・中国語以外の人には英語で表示
+- 自由記述は英語・繁体字中国語でも読める(`translate.py` の `_KEYWORDS_EN` / `_KEYWORDS_ZH`、
+  波・板の種類・フィンの言い方は `match.py` / `twist.py`)
+- 判断(ランキング・一捻り)は言語によらず同じ。表示する文字だけを `i18n.py` と
+  `data/i18n/boards.<lang>.json` で差し替える
+- 評価: `data/eval_cases_i18n.json`(test の25件を英語・中国語のサーファーの書き方で訳したもの)。
+  `surf-feel-eval` の `en` / `zh` 行に出る
+
 ### ボードタイプ(11種)
 
 フィッシュ / ツイン / ミッドレングス / パフォーマンスショート / グライダー / シングルフィンログ /

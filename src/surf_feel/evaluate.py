@@ -26,6 +26,8 @@ from .translate import translate
 
 EVAL_PATH = DATA_DIR / "eval_cases.json"
 FEEDBACK_EVAL_PATH = DATA_DIR / "eval_cases_feedback.json"
+# 英語・繁体字中国語の評価ケース(split が en / zh)
+I18N_EVAL_PATH = DATA_DIR / "eval_cases_i18n.json"
 # Claude 翻訳の結果(文章 → フィール)。一度払った翻訳を使い回し、API のない環境でも
 # オンライン翻訳での精度を再現・チューニングできるようにコミットしておく
 ONLINE_CACHE_PATH = DATA_DIR / "eval_feel_online.json"
@@ -93,7 +95,7 @@ class Report:
 
     def summary(self) -> dict[str, dict[str, float]]:
         out = {}
-        for name in ("dev", "test", "feedback"):
+        for name in ("dev", "test", "feedback", "en", "zh"):
             rs = self.split(name)
             if rs:
                 out[name] = {
@@ -110,7 +112,7 @@ class Report:
 
 
 def load_cases(paths: list[Path] | None = None) -> list[dict]:
-    paths = paths or [EVAL_PATH, FEEDBACK_EVAL_PATH]
+    paths = paths or [EVAL_PATH, FEEDBACK_EVAL_PATH, I18N_EVAL_PATH]
     cases: list[dict] = []
     for p in paths:
         if p.exists():

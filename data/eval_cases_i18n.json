@@ -1,0 +1,541 @@
+{
+ "_note": "英語・繁体字中国語の評価ケース。eval_cases.json の test(t01〜t25)を、それぞれの言語のサーファーの書き方で訳したもの。正解(accept)は同じ。",
+ "cases": [
+  {
+   "id": "en_t01",
+   "split": "en",
+   "lang": "en",
+   "text": "My favorite is that quiet time when I barely have to move and the wave's power just carries me along",
+   "accept": [
+    "log",
+    "glider"
+   ]
+  },
+  {
+   "id": "zh_t01",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "最喜歡幾乎不用動、只靠浪的力量往前走的那段安靜時光",
+   "accept": [
+    "log",
+    "glider"
+   ]
+  },
+  {
+   "id": "en_t02",
+   "split": "en",
+   "lang": "en",
+   "text": "On big hollow waves I want a board with enough snap that I could go for an air",
+   "accept": [
+    "performance",
+    "stepup"
+   ],
+   "wave": "Head to 1.5x overhead, hollow beach break"
+  },
+  {
+   "id": "zh_t02",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "在有尺寸的管浪，想要一塊反應俐落到可以試騰空的板",
+   "accept": [
+    "performance",
+    "stepup"
+   ],
+   "wave": "一人高到超過頭的管浪沙灘"
+  },
+  {
+   "id": "en_t03",
+   "split": "en",
+   "lang": "en",
+   "text": "On my twin I slid sideways while linking turns, then spun it around at the top of the wave. So fun",
+   "accept": [
+    "twin",
+    "fish"
+   ]
+  },
+  {
+   "id": "zh_t03",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "用雙舵板側滑著把轉彎連起來，在浪頂轉一圈，超好玩",
+   "accept": [
+    "twin",
+    "fish"
+   ]
+  },
+  {
+   "id": "en_t04",
+   "split": "en",
+   "lang": "en",
+   "text": "I stayed on the nose for about ten seconds, just noseriding",
+   "accept": [
+    "log"
+   ],
+   "wave": "Waist-high point"
+  },
+  {
+   "id": "zh_t04",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "站板頭大概站了十秒",
+   "accept": [
+    "log"
+   ],
+   "wave": "及腰的定點浪"
+  },
+  {
+   "id": "en_t05",
+   "split": "en",
+   "lang": "en",
+   "text": "I started gliding way out from a distant swell and got waves nobody else could catch",
+   "accept": [
+    "glider"
+   ]
+  },
+  {
+   "id": "zh_t05",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "從很遠的湧就開始滑出去，別人抓不到的浪都變成我的",
+   "accept": [
+    "glider"
+   ]
+  },
+  {
+   "id": "en_t06",
+   "split": "en",
+   "lang": "en",
+   "text": "Even on a shin-to-knee day with almost no waves, I pumped through and rode it all the way",
+   "accept": [
+    "groveler",
+    "fish",
+    "log"
+   ],
+   "wave": "Shin to knee"
+  },
+  {
+   "id": "zh_t06",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "及膝的小浪、幾乎沒什麼浪的日子，也能靠 pump 一路滑到最後",
+   "accept": [
+    "groveler",
+    "fish",
+    "log"
+   ],
+   "wave": "及膝"
+  },
+  {
+   "id": "en_t07",
+   "split": "en",
+   "lang": "en",
+   "text": "Made the drop on an overhead wave and accelerated off the bottom turn with the rail locked in",
+   "accept": [
+    "stepup",
+    "performance"
+   ],
+   "wave": "Overhead"
+  },
+  {
+   "id": "zh_t07",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "過頭的浪成功 drop，板邊穩穩咬住，在底部轉向時加速",
+   "accept": [
+    "stepup",
+    "performance"
+   ],
+   "wave": "過頭"
+  },
+  {
+   "id": "en_t08",
+   "split": "en",
+   "lang": "en",
+   "text": "Linking slow, round, big turns. An easygoing, comfortable way to ride",
+   "accept": [
+    "egg",
+    "midlength",
+    "twin"
+   ]
+  },
+  {
+   "id": "zh_t08",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "把慢慢的、圓圓的大轉彎連起來，輕鬆又舒服的騎法",
+   "accept": [
+    "egg",
+    "midlength",
+    "twin"
+   ]
+  },
+  {
+   "id": "en_t09",
+   "split": "en",
+   "lang": "en",
+   "text": "On a 9ft board I hit the lip hard right off the bottom turn. Best feeling",
+   "accept": [
+    "hplongboard"
+   ]
+  },
+  {
+   "id": "zh_t09",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "用 9 呎的板，從底部轉向直接打到浪頂，超爽",
+   "accept": [
+    "hplongboard"
+   ]
+  },
+  {
+   "id": "en_t10",
+   "split": "en",
+   "lang": "en",
+   "text": "On a slim 70s-style single fin I set the rail and drew a long line",
+   "accept": [
+    "singlepin"
+   ]
+  },
+  {
+   "id": "zh_t10",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "用 70 年代風格的細身單舵板，壓板邊畫出一條長長的走線",
+   "accept": [
+    "singlepin"
+   ]
+  },
+  {
+   "id": "en_t11",
+   "split": "en",
+   "lang": "en",
+   "text": "The tail lets go loose and drifts. I love that. I don't need precise rail work",
+   "accept": [
+    "fish",
+    "twin"
+   ]
+  },
+  {
+   "id": "zh_t11",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "板尾鬆鬆地放掉、漂移著滑，很舒服。不需要很精準的板邊控制",
+   "accept": [
+    "fish",
+    "twin"
+   ]
+  },
+  {
+   "id": "en_t12",
+   "split": "en",
+   "lang": "en",
+   "text": "First time I rode a green wave sideways. A stable board that kept going even when I did nothing",
+   "accept": [
+    "log",
+    "midlength",
+    "egg",
+    "glider"
+   ]
+  },
+  {
+   "id": "zh_t12",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "第一次在綠浪上橫著走。板子很穩，什麼都不用做就會往前",
+   "accept": [
+    "log",
+    "midlength",
+    "egg",
+    "glider"
+   ]
+  },
+  {
+   "id": "en_t13",
+   "split": "en",
+   "lang": "en",
+   "text": "My weight rolled from rail to rail and the turns never broke",
+   "accept": [
+    "twin",
+    "fish",
+    "egg"
+   ]
+  },
+  {
+   "id": "zh_t13",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "重心像滾動一樣從一邊板邊換到另一邊，轉彎一直沒有斷",
+   "accept": [
+    "twin",
+    "fish",
+    "egg"
+   ]
+  },
+  {
+   "id": "en_t14",
+   "split": "en",
+   "lang": "en",
+   "text": "Small, fast waves, making speed by working the board with quick little moves",
+   "accept": [
+    "groveler",
+    "fish",
+    "performance"
+   ],
+   "wave": "Knee-to-waist, fast waves"
+  },
+  {
+   "id": "zh_t14",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "在又小又快的浪，靠細細地動板子做出速度，很好玩",
+   "accept": [
+    "groveler",
+    "fish",
+    "performance"
+   ],
+   "wave": "及膝到及腰的快浪"
+  },
+  {
+   "id": "en_t15",
+   "split": "en",
+   "lang": "en",
+   "text": "Came out of the barrel still on my line. The board didn't wobble and stuck to the wall",
+   "accept": [
+    "stepup",
+    "performance",
+    "singlepin"
+   ],
+   "wave": "Head-high reef"
+  },
+  {
+   "id": "zh_t15",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "在管浪裡維持走線出來。板子完全不晃，貼在浪壁上",
+   "accept": [
+    "stepup",
+    "performance",
+    "singlepin"
+   ],
+   "wave": "一人高的礁岩浪"
+  },
+  {
+   "id": "en_t16",
+   "split": "en",
+   "lang": "en",
+   "text": "I only get in the water about once a month, but it paddled easily, I didn't get left behind, and I had relaxed rides",
+   "accept": [
+    "midlength",
+    "egg",
+    "glider",
+    "log"
+   ]
+  },
+  {
+   "id": "zh_t16",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "一個月只能下水一次左右，但很好划、不會被浪丟下，可以輕鬆地乘浪",
+   "accept": [
+    "midlength",
+    "egg",
+    "glider",
+    "log"
+   ]
+  },
+  {
+   "id": "en_t17",
+   "split": "en",
+   "lang": "en",
+   "text": "Even on a longboard I can really change direction in turns and still get on the nose. Doing both is the fun",
+   "accept": [
+    "hplongboard",
+    "log"
+   ]
+  },
+  {
+   "id": "zh_t17",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "就算是長板也能在轉彎時確實轉向，也能站板頭。兩個都能做很開心",
+   "accept": [
+    "hplongboard",
+    "log"
+   ]
+  },
+  {
+   "id": "en_t18",
+   "split": "en",
+   "lang": "en",
+   "text": "Even on soft waves the board's drive carried me through the sections all the way to the inside",
+   "accept": [
+    "fish",
+    "midlength",
+    "groveler",
+    "egg"
+   ],
+   "wave": "Waist-to-chest, soft beach break"
+  },
+  {
+   "id": "zh_t18",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "就算是軟浪，板子的推進力也能衝過浪段，一路滑到內側",
+   "accept": [
+    "fish",
+    "midlength",
+    "groveler",
+    "egg"
+   ],
+   "wave": "及腰到及胸的軟浪沙灘"
+  },
+  {
+   "id": "en_t19",
+   "split": "en",
+   "lang": "en",
+   "text": "With the security of the rail engaged in the face, I accelerated along a high line that just kept stretching",
+   "accept": [
+    "midlength",
+    "singlepin",
+    "glider"
+   ]
+  },
+  {
+   "id": "zh_t19",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "在板邊咬住浪面的安心感中，沿著高線一路延伸加速",
+   "accept": [
+    "midlength",
+    "singlepin",
+    "glider"
+   ]
+  },
+  {
+   "id": "en_t20",
+   "split": "en",
+   "lang": "en",
+   "text": "The board reacted instantly to tiny inputs from my feet and I snapped sharply off a vertical approach",
+   "accept": [
+    "performance",
+    "groveler"
+   ]
+  },
+  {
+   "id": "zh_t20",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "腳下一點點的輸入板子就立刻反應，垂直切上去俐落地切回",
+   "accept": [
+    "performance",
+    "groveler"
+   ]
+  },
+  {
+   "id": "en_t21",
+   "split": "en",
+   "lang": "en",
+   "text": "In waist-high waves, swinging around a short, wide board is the most fun",
+   "accept": [
+    "groveler",
+    "fish"
+   ],
+   "wave": "Waist"
+  },
+  {
+   "id": "zh_t21",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "及腰的浪，甩著又短又寬的板玩，最開心",
+   "accept": [
+    "groveler",
+    "fish"
+   ],
+   "wave": "及腰"
+  },
+  {
+   "id": "en_t22",
+   "split": "en",
+   "lang": "en",
+   "text": "On a big day I made a fast drop on a step-up and ran the whole wave without losing my line",
+   "accept": [
+    "stepup"
+   ],
+   "wave": "Well overhead to double overhead"
+  },
+  {
+   "id": "zh_t22",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "浪很大的日子，用大浪板成功快速 drop，走線不偏一路滑完",
+   "accept": [
+    "stepup"
+   ],
+   "wave": "過頭到兩倍浪"
+  },
+  {
+   "id": "en_t23",
+   "split": "en",
+   "lang": "en",
+   "text": "No rush, rail laid over, drawing big arcs. Playing with the wave in a mellow rhythm",
+   "accept": [
+    "egg",
+    "midlength",
+    "singlepin"
+   ]
+  },
+  {
+   "id": "zh_t23",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "不急，板子壓著畫出大弧線。用慢慢的節奏跟浪玩",
+   "accept": [
+    "egg",
+    "midlength",
+    "singlepin"
+   ]
+  },
+  {
+   "id": "en_t24",
+   "split": "en",
+   "lang": "en",
+   "text": "Trimming and watching the wave from the board. That stillness is the best",
+   "accept": [
+    "log",
+    "glider",
+    "midlength"
+   ]
+  },
+  {
+   "id": "zh_t24",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "一邊 trim 一邊在板上看著浪，那種寧靜真的受不了",
+   "accept": [
+    "log",
+    "glider",
+    "midlength"
+   ]
+  },
+  {
+   "id": "en_t25",
+   "split": "en",
+   "lang": "en",
+   "text": "I let the tail slide without killing my speed and jumped straight into the next section",
+   "accept": [
+    "fish",
+    "twin"
+   ]
+  },
+  {
+   "id": "zh_t25",
+   "split": "zh",
+   "lang": "zh-TW",
+   "text": "不掉速地讓板尾滑出去，直接衝進下一個浪段",
+   "accept": [
+    "fish",
+    "twin"
+   ]
+  }
+ ]
+}

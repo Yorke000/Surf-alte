@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>surf-feel — フィールからボードを選ぶ</title>
+<title>surf-feel</title>
 <style>
   :root {
     --bg: #f6f4ee;
@@ -17,13 +17,15 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    font-family: -apple-system, "Hiragino Sans", "PingFang TC", "Noto Sans JP", "Noto Sans TC", sans-serif;
     background: var(--bg);
     color: var(--ink);
     line-height: 1.7;
   }
   main { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
   h1 { font-size: 1.5rem; margin: 0 0 4px; letter-spacing: 0.02em; }
+  .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .topbar select { width: auto; padding: 4px 8px; font-size: 0.85rem; }
   .tagline { color: var(--sub); margin: 0 0 32px; font-size: 0.95rem; }
 
   form, .result-card {
@@ -77,9 +79,10 @@
   .axis-value { font-size: 0.8rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--sub); }
 
   .board-name { font-size: 1.25rem; font-weight: 700; margin: 0 0 8px; }
-  .dims { margin: 16px 0 0; padding: 14px 16px; background: var(--bg); border-radius: 8px; font-size: 0.9rem; }
-  .dims dt { float: left; width: 8.5em; color: var(--sub); }
-  .dims dd { margin: 0 0 4px 9em; }
+  .dims { margin: 16px 0 0; padding: 14px 16px; background: var(--bg); border-radius: 8px; font-size: 0.9rem;
+          display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+  .dims dt { color: var(--sub); }
+  .dims dd { margin: 0; }
   .mode-note { font-size: 0.8rem; color: var(--sub); text-align: center; margin-top: 8px; }
   .error { color: #a33; margin-top: 16px; }
 
@@ -102,106 +105,113 @@
 </head>
 <body>
 <main>
-  <h1>surf-feel</h1>
-  <p class="tagline">言語化できないフィーリングを言語化し、それに合うボードを提案する</p>
+  <div class="topbar">
+    <h1>surf-feel</h1>
+    <select id="lang" aria-label="Language">
+      <option value="ja">日本語</option>
+      <option value="en">English</option>
+      <option value="zh-TW">繁體中文</option>
+    </select>
+  </div>
+  <p class="tagline" data-i18n="tagline">言語化できないフィーリングを言語化し、それに合うボードを提案する</p>
 
   <form id="form">
-    <label for="text">波乗り体験の中で「一番気持ちよかった瞬間」を、自由に書いてください</label>
-    <textarea id="text" required
+    <label for="text" data-i18n="text_label">波乗り体験の中で「一番気持ちよかった瞬間」を、自由に書いてください</label>
+    <textarea id="text" required data-i18n-ph="text_ph"
       placeholder="例: 頭サイズの波でハイラインをただ走ってるだけで最高だった。何もしないでトリムが決まる感じ"></textarea>
 
     <div class="aux">
       <div>
-        <label for="weight">体重 (kg)</label>
+        <label for="weight" data-i18n="weight">体重 (kg)</label>
         <input id="weight" type="number" value="65" min="30" max="150" step="0.5">
       </div>
       <div>
-        <label for="skill">スキル</label>
+        <label for="skill" data-i18n="skill">スキル</label>
         <select id="skill">
-          <option value="beginner">ビギナー</option>
-          <option value="intermediate" selected>中級</option>
-          <option value="advanced">上級</option>
+          <option value="beginner" data-i18n="beginner">ビギナー</option>
+          <option value="intermediate" selected data-i18n="intermediate">中級</option>
+          <option value="advanced" data-i18n="advanced">上級</option>
         </select>
       </div>
       <div>
-        <label for="wave">その日の波(任意)</label>
-        <input id="wave" type="text" placeholder="例: 腰〜頭のビーチブレイク">
+        <label for="wave" data-i18n="wave">その日の波(任意)</label>
+        <input id="wave" type="text" data-i18n-ph="wave_ph" placeholder="例: 腰〜頭のビーチブレイク">
       </div>
       <div>
-        <label for="freq">入水頻度</label>
+        <label for="freq" data-i18n="freq">入水頻度</label>
         <select id="freq">
-          <option value="weekly" selected>週1回以上</option>
-          <option value="monthly">月1〜2回</option>
-          <option value="rarely">それ以下</option>
+          <option value="weekly" selected data-i18n="weekly">週1回以上</option>
+          <option value="monthly" data-i18n="monthly">月1〜2回</option>
+          <option value="rarely" data-i18n="rarely">それ以下</option>
         </select>
       </div>
       <div>
-        <label for="current-board">いま乗っている板(任意)</label>
-        <select id="current-board"><option value="">選ばない</option></select>
+        <label for="current-board" data-i18n="current_board">いま乗っている板(任意)</label>
+        <select id="current-board"><option value="" data-i18n="none">選ばない</option></select>
       </div>
       <div>
-        <label for="current-fin">そのフィン(任意)</label>
-        <select id="current-fin"><option value="">選ばない</option></select>
+        <label for="current-fin" data-i18n="current_fin">そのフィン(任意)</label>
+        <select id="current-fin"><option value="" data-i18n="none">選ばない</option></select>
       </div>
     </div>
 
-    <button id="submit" type="submit">フィールを言語化してボードを提案</button>
-    <p class="fb-hint" id="privacy" hidden style="margin-top:12px">入力した内容(自由記述・体重・波など)と評価は、提案の精度を上げるために保存します。名前やメールアドレスは集めません。個人が特定できることは書かないでください。</p>
+    <button id="submit" type="submit" data-i18n="submit">フィールを言語化してボードを提案</button>
+    <p class="fb-hint" id="privacy" hidden style="margin-top:12px" data-i18n="privacy">入力した内容(自由記述・体重・波など)と評価は、提案の精度を上げるために保存します。名前やメールアドレスは集めません。個人が特定できることは書かないでください。</p>
     <p class="error" id="error" hidden></p>
   </form>
 
   <section id="result">
     <div class="result-card">
-      <h2>あなたのフィール</h2>
+      <h2 data-i18n="your_feel">あなたのフィール</h2>
       <div id="axes"></div>
       <p id="feel-summary"></p>
-      <p id="weak-note" class="weak-note" hidden>文章から気持ちよさの手がかりをうまく読み取れなかったので、この提案はおおまかです。「ずっと走り続けた」「ターンがつながった」「レールが噛んだ」「テールが抜けた」のように、<strong>どんなふうに気持ちよかったか</strong>を書き足すと精度が上がります。</p>
+      <p id="weak-note" class="weak-note" hidden data-i18n-html="weak_note">文章から気持ちよさの手がかりをうまく読み取れなかったので、この提案はおおまかです。「ずっと走り続けた」「ターンがつながった」「レールが噛んだ」「テールが抜けた」のように、<strong>どんなふうに気持ちよかったか</strong>を書き足すと精度が上がります。</p>
     </div>
 
     <div class="result-card">
-      <h2>第1候補</h2>
+      <h2 data-i18n="first">第1候補</h2>
       <p class="board-name" id="primary-name"></p>
       <p id="primary-reason"></p>
       <dl class="dims">
-        <dt>フィン</dt><dd id="fin"></dd>
-        <dt>推奨ボリューム</dt><dd id="volume"></dd>
-        <dt>長さ</dt><dd id="length"></dd>
-        <dt>幅</dt><dd id="width"></dd>
-        <dt>厚み</dt><dd id="thickness"></dd>
+        <dt data-i18n="fin">フィン</dt><dd id="fin"></dd>
+        <dt data-i18n="volume">推奨ボリューム</dt><dd id="volume"></dd>
+        <dt data-i18n="length">長さ</dt><dd id="length"></dd>
+        <dt data-i18n="width">幅</dt><dd id="width"></dd>
+        <dt data-i18n="thickness">厚み</dt><dd id="thickness"></dd>
       </dl>
     </div>
 
     <div class="result-card">
-      <h2>第2候補</h2>
+      <h2 data-i18n="second">第2候補</h2>
       <p class="board-name" id="secondary-name"></p>
       <p id="secondary-reason"></p>
     </div>
 
     <div class="result-card">
-      <h2>使い分け</h2>
+      <h2 data-i18n="usage">使い分け</h2>
       <p id="usage-note"></p>
     </div>
 
     <div class="result-card" id="twist-card" hidden>
-      <h2>一捻り</h2>
+      <h2 data-i18n="twist">一捻り</h2>
       <p id="twist-headline"></p>
       <div id="twist-ideas"></div>
       <p class="twist-next" id="twist-next" hidden></p>
     </div>
     <div class="result-card" id="fb-card">
-      <h2>この提案、しっくりきましたか？</h2>
+      <h2 data-i18n="fb_title">この提案、しっくりきましたか？</h2>
       <p class="fb-hint" id="fb-hint">あなたの答えが次の提案の精度になります(このPCの data/feedback/ に保存されます)。</p>
-      <div class="fb-choices" role="group" aria-label="提案の評価">
-        <button type="button" data-verdict="good" aria-pressed="false">第1候補がしっくり</button>
-        <button type="button" data-verdict="partial" aria-pressed="false">第2候補の方が近い</button>
-        <button type="button" data-verdict="bad" aria-pressed="false">どちらも違う</button>
+      <div class="fb-choices" role="group">
+        <button type="button" data-verdict="good" aria-pressed="false" data-i18n="fb_good">第1候補がしっくり</button>
+        <button type="button" data-verdict="partial" aria-pressed="false" data-i18n="fb_partial">第2候補の方が近い</button>
+        <button type="button" data-verdict="bad" aria-pressed="false" data-i18n="fb_bad">どちらも違う</button>
       </div>
-      <label for="fb-actual">実際にその「気持ちよかった瞬間」を生んだ板は？(わかれば)</label>
-      <select id="fb-actual"><option value="">わからない / 該当なし</option></select>
-      <label for="fb-comment">ひとこと(任意): どこがズレていたか、など</label>
-      <input id="fb-comment" type="text" placeholder="例: ログじゃなくて、もっと動ける板が欲しかった">
-      <button type="button" id="fb-send" disabled>フィードバックを送る</button>
-      <p class="fb-thanks" id="fb-thanks" hidden>ありがとうございます。保存しました。</p>
+      <label for="fb-actual" data-i18n="fb_actual">実際にその「気持ちよかった瞬間」を生んだ板は？(わかれば)</label>
+      <select id="fb-actual"><option value="" data-i18n="fb_unknown">わからない / 該当なし</option></select>
+      <label for="fb-comment" data-i18n="fb_comment">ひとこと(任意): どこがズレていたか、など</label>
+      <input id="fb-comment" type="text" data-i18n-ph="fb_comment_ph" placeholder="例: ログじゃなくて、もっと動ける板が欲しかった">
+      <button type="button" id="fb-send" disabled data-i18n="fb_send">フィードバックを送る</button>
+      <p class="fb-thanks" id="fb-thanks" hidden data-i18n="fb_thanks">ありがとうございます。保存しました。</p>
       <p class="error" id="fb-error" hidden></p>
     </div>
     <p class="mode-note" id="mode-note"></p>
@@ -215,22 +225,156 @@ let lastResult = null;
 let verdict = null;
 let isPublic = false;
 
-// 板の種類とフィンの選択肢をサーバーから読む
-fetch("/api/meta").then((r) => r.json()).then((m) => {
-  for (const b of m.boards) $("current-board").add(new Option(b.name, b.id));
-  for (const f of m.fins) $("current-fin").add(new Option(f.name, f.id));
-  if (m.public) {
-    isPublic = true;
-    $("privacy").hidden = false;
-    $("fb-hint").textContent = "あなたの答えが、次の提案の精度になります。";
+// 画面の文字(日本語・英語・繁体字中国語)。提案の本文はサーバーが言語に合わせて返す
+const I18N = {
+  ja: {
+    tagline: "言語化できないフィーリングを言語化し、それに合うボードを提案する",
+    text_label: "波乗り体験の中で「一番気持ちよかった瞬間」を、自由に書いてください",
+    text_ph: "例: 頭サイズの波でハイラインをただ走ってるだけで最高だった。何もしないでトリムが決まる感じ",
+    weight: "体重 (kg)", skill: "スキル", beginner: "ビギナー", intermediate: "中級", advanced: "上級",
+    wave: "その日の波(任意)", wave_ph: "例: 腰〜頭のビーチブレイク",
+    freq: "入水頻度", weekly: "週1回以上", monthly: "月1〜2回", rarely: "それ以下",
+    current_board: "いま乗っている板(任意)", current_fin: "そのフィン(任意)", none: "選ばない",
+    submit: "フィールを言語化してボードを提案", submitting: "言語化しています…",
+    privacy: "入力した内容(自由記述・体重・波など)と評価は、提案の精度を上げるために保存します。名前やメールアドレスは集めません。個人が特定できることは書かないでください。",
+    your_feel: "あなたのフィール",
+    weak_note: "文章から気持ちよさの手がかりをうまく読み取れなかったので、この提案はおおまかです。「ずっと走り続けた」「ターンがつながった」「レールが噛んだ」「テールが抜けた」のように、<strong>どんなふうに気持ちよかったか</strong>を書き足すと精度が上がります。",
+    first: "第1候補", second: "第2候補", usage: "使い分け", twist: "一捻り",
+    fin: "フィン", volume: "推奨ボリューム", length: "長さ", width: "幅", thickness: "厚み",
+    twist_fin: "フィン: ", twist_lean: "に寄る", twist_next: "次の一本: ", sep: "・", range: "〜",
+    fb_title: "この提案、しっくりきましたか？",
+    fb_hint_local: "あなたの答えが次の提案の精度になります(このPCの data/feedback/ に保存されます)。",
+    fb_hint_public: "あなたの答えが、次の提案の精度になります。",
+    fb_good: "第1候補がしっくり", fb_partial: "第2候補の方が近い", fb_bad: "どちらも違う",
+    fb_actual: "実際にその「気持ちよかった瞬間」を生んだ板は？(わかれば)", fb_unknown: "わからない / 該当なし",
+    fb_comment: "ひとこと(任意): どこがズレていたか、など",
+    fb_comment_ph: "例: ログじゃなくて、もっと動ける板が欲しかった",
+    fb_send: "フィードバックを送る", fb_thanks: "ありがとうございます。保存しました。",
+    fb_failed: "保存に失敗しました", server_error: "サーバーエラー",
+    mode_public: "公開版は簡易翻訳で動いています。精度はみなさんの評価で改善中です",
+    mode_offline: "オフラインモード(簡易翻訳+テンプレート生成)で実行しました",
+  },
+  en: {
+    tagline: "Put the feeling you can't quite describe into words, and find the board that fits it",
+    text_label: "Describe the best moment you've had riding a wave, in your own words",
+    text_ph: "e.g. Head-high wave, I was just running a high line and it was perfect. The trim locked in without me doing anything",
+    weight: "Weight (kg)", skill: "Skill", beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced",
+    wave: "Waves that day (optional)", wave_ph: "e.g. Waist-to-head-high beach break",
+    freq: "How often you surf", weekly: "Once a week or more", monthly: "1–2 times a month", rarely: "Less often",
+    current_board: "Board you ride now (optional)", current_fin: "Its fins (optional)", none: "Not selected",
+    submit: "Read my feel and suggest a board", submitting: "Reading your feel…",
+    privacy: "What you enter (your description, weight, waves, etc.) and your rating are stored to improve the suggestions. We don't collect names or email addresses. Please don't write anything that could identify you.",
+    your_feel: "Your feel",
+    weak_note: "We couldn't pick up many clues from your description, so this suggestion is rough. Add <strong>how it felt</strong>, like \"kept gliding\", \"turns connected\", \"the rail locked in\" or \"the tail released\", to make it more accurate.",
+    first: "First pick", second: "Second pick", usage: "How to use them", twist: "A twist",
+    fin: "Fins", volume: "Suggested volume", length: "Length", width: "Width", thickness: "Thickness",
+    twist_fin: "Fins: ", twist_lean: "Leans toward ", twist_next: "Next board: ", sep: " · ", range: "–",
+    fb_title: "Did this suggestion feel right?",
+    fb_hint_local: "Your answer makes the next suggestion more accurate (saved to data/feedback/ on this computer).",
+    fb_hint_public: "Your answer makes the next suggestion more accurate.",
+    fb_good: "First pick fits", fb_partial: "Second pick is closer", fb_bad: "Neither fits",
+    fb_actual: "Which board actually gave you that moment? (if you know)", fb_unknown: "Not sure / none of these",
+    fb_comment: "Comment (optional): what felt off, etc.",
+    fb_comment_ph: "e.g. Not a log, I wanted something I could move around more",
+    fb_send: "Send feedback", fb_thanks: "Thank you! Your feedback was saved.",
+    fb_failed: "Couldn't save your feedback", server_error: "Server error",
+    mode_public: "This public version uses a lightweight reader. It's improving with everyone's ratings.",
+    mode_offline: "Ran in offline mode (lightweight reader + templates)",
+  },
+  "zh-TW": {
+    tagline: "把說不出口的乘浪感覺化為文字，推薦適合你的衝浪板",
+    text_label: "請自由描述你衝浪時「最舒服的那一刻」",
+    text_ph: "例：一人高的浪，只是在高線上一直滑就超棒。什麼都不用做，trim 就自己到位的感覺",
+    weight: "體重 (kg)", skill: "程度", beginner: "初學", intermediate: "中級", advanced: "進階",
+    wave: "當天的浪(選填)", wave_ph: "例：及腰到一人高的沙灘浪",
+    freq: "下水頻率", weekly: "每週一次以上", monthly: "每月 1–2 次", rarely: "更少",
+    current_board: "現在騎的板(選填)", current_fin: "使用的舵(選填)", none: "不選",
+    submit: "解讀我的感覺並推薦衝浪板", submitting: "解讀中…",
+    privacy: "你輸入的內容(描述、體重、浪況等)與評價，會被保存用來提升推薦的準確度。我們不收集姓名或電子郵件。請不要寫下可以辨識個人的資訊。",
+    your_feel: "你的感覺",
+    weak_note: "從你的描述中讀不太到線索，所以這次的推薦比較粗略。補充<strong>是怎樣的舒服</strong>，例如「一直滑下去」「轉彎很流暢」「板邊咬住」「板尾鬆開」，準確度就會提高。",
+    first: "第一推薦", second: "第二推薦", usage: "怎麼搭配", twist: "換個角度",
+    fin: "舵", volume: "建議體積", length: "長度", width: "寬度", thickness: "厚度",
+    twist_fin: "舵：", twist_lean: "偏向", twist_next: "下一塊板：", sep: "・", range: "–",
+    fb_title: "這個推薦符合你的感覺嗎？",
+    fb_hint_local: "你的回答會讓下一次的推薦更準(保存在這台電腦的 data/feedback/)。",
+    fb_hint_public: "你的回答會讓下一次的推薦更準。",
+    fb_good: "第一推薦很對", fb_partial: "第二推薦比較接近", fb_bad: "兩個都不對",
+    fb_actual: "實際上帶給你那一刻的是哪塊板？(知道的話)", fb_unknown: "不知道 / 都不是",
+    fb_comment: "一句話(選填)：哪裡不太對等等",
+    fb_comment_ph: "例：不是 Log，我想要更好動的板",
+    fb_send: "送出回饋", fb_thanks: "謝謝你！已經保存了。",
+    fb_failed: "保存失敗", server_error: "伺服器錯誤",
+    mode_public: "公開版使用簡易解讀運作，準確度正靠大家的評價持續改善中",
+    mode_offline: "以離線模式(簡易解讀+範本)執行",
+  },
+};
+
+function detectLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  let saved = null;
+  try { saved = localStorage.getItem("surf-feel-lang"); } catch (e) {}
+  const prefs = [q, saved, ...(navigator.languages || [navigator.language])];
+  for (const p of prefs) {
+    if (!p) continue;
+    const v = p.toLowerCase();
+    if (v.startsWith("ja")) return "ja";
+    if (v.startsWith("zh")) return "zh-TW";
+    if (v.startsWith("en")) return "en";
   }
-}).catch(() => {});
+  return "en";  // 日本語・中国語以外の人には英語で見せる
+}
+
+let lang = detectLang();
+const t = (key) => (I18N[lang] && I18N[lang][key]) || I18N.ja[key] || key;
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  $("lang").value = lang;
+  for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll("[data-i18n-ph]")) el.placeholder = t(el.dataset.i18nPh);
+  for (const el of document.querySelectorAll("[data-i18n-html]")) el.innerHTML = t(el.dataset.i18nHtml);
+  $("fb-hint").textContent = t(isPublic ? "fb_hint_public" : "fb_hint_local");
+}
+
+// 板の種類とフィンの選択肢をサーバーから読む(名前は言語ごと)
+function loadMeta() {
+  return fetch(`/api/meta?lang=${encodeURIComponent(lang)}`).then((r) => r.json()).then((m) => {
+    for (const [id, items] of [["current-board", m.boards], ["current-fin", m.fins]]) {
+      const sel = $(id);
+      const keep = sel.value;
+      sel.length = 1;
+      for (const x of items) sel.add(new Option(x.name, x.id));
+      sel.value = keep;
+    }
+    if (m.public) {
+      isPublic = true;
+      $("privacy").hidden = false;
+    }
+    applyLang();
+  }).catch(() => {});
+}
+
+$("lang").addEventListener("change", () => {
+  lang = $("lang").value;
+  try { localStorage.setItem("surf-feel-lang", lang); } catch (e) {}
+  const url = new URL(location.href);
+  url.searchParams.set("lang", lang);
+  history.replaceState(null, "", url);
+  $("result").style.display = "none";  // 前の言語の結果は消す
+  lastResult = null;
+  applyLang();
+  loadMeta();
+});
+
+applyLang();
+loadMeta();
 
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = $("submit");
   btn.disabled = true;
-  btn.textContent = "言語化しています…";
+  btn.textContent = t("submitting");
   $("error").hidden = true;
 
   try {
@@ -242,6 +386,7 @@ $("form").addEventListener("submit", async (e) => {
       freq: $("freq").value,
       current_board: $("current-board").value,
       current_fin: $("current-fin").value,
+      lang,
     };
     const res = await fetch("/api/propose", {
       method: "POST",
@@ -249,7 +394,7 @@ $("form").addEventListener("submit", async (e) => {
       body: JSON.stringify(request),
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "サーバーエラー");
+    if (!res.ok) throw new Error(data.error || t("server_error"));
     lastRequest = request;
     lastResult = data;
     renderResult(data);
@@ -259,7 +404,7 @@ $("form").addEventListener("submit", async (e) => {
     $("error").hidden = false;
   } finally {
     btn.disabled = false;
-    btn.textContent = "フィールを言語化してボードを提案";
+    btn.textContent = t("submit");
   }
 });
 
@@ -287,7 +432,7 @@ function renderResult(data) {
   $("primary-reason").textContent = data.primary.reason;
   $("fin").textContent = data.primary.fin_setup;
   const d = data.primary.dimensions;
-  $("volume").textContent = `${d.volume_min_l}〜${d.volume_max_l} L`;
+  $("volume").textContent = `${d.volume_min_l}${t("range")}${d.volume_max_l} L`;
   $("length").textContent = d.length_range;
   $("width").textContent = d.width_range;
   $("thickness").textContent = d.thickness_range;
@@ -295,32 +440,31 @@ function renderResult(data) {
   $("secondary-reason").textContent = data.secondary.reason;
   $("usage-note").textContent = data.usage_note;
   renderTwist(data.twist);
-  $("mode-note").textContent = isPublic
-    ? "公開版は簡易翻訳で動いています。精度はみなさんの評価で改善中です"
-    : data.offline ? "オフラインモード(簡易翻訳+テンプレート生成)で実行しました" : "";
+  $("mode-note").textContent = isPublic ? t("mode_public") : data.offline ? t("mode_offline") : "";
 
   $("result").style.display = "block";
   $("result").scrollIntoView({ behavior: "smooth" });
 }
 
-function renderTwist(t) {
-  $("twist-card").hidden = !t;
-  if (!t) return;
-  $("twist-headline").textContent = t.headline;
+function renderTwist(tw) {
+  $("twist-card").hidden = !tw;
+  if (!tw) return;
+  $("twist-headline").textContent = tw.headline;
   const box = $("twist-ideas");
   box.innerHTML = "";
-  for (const idea of t.fin_ideas) {
+  for (const idea of tw.fin_ideas) {
     const div = document.createElement("div");
     div.className = "twist-idea";
     div.innerHTML = `<strong></strong><span class="twist-lean"></span><p></p>`;
-    div.querySelector("strong").textContent = `フィン: ${idea.setup}`;
-    div.querySelector(".twist-lean").textContent =
-      idea.leans.length ? `${idea.leans.join("・")}に寄る` : "";
+    div.querySelector("strong").textContent = `${t("twist_fin")}${idea.setup}`;
+    const leans = idea.leans.join(t("sep"));
+    div.querySelector(".twist-lean").textContent = !idea.leans.length ? ""
+      : lang === "ja" ? `${leans}${t("twist_lean")}` : `${t("twist_lean")}${leans}`;
     div.querySelector("p").textContent = idea.note;
     box.appendChild(div);
   }
-  $("twist-next").hidden = !t.next;
-  $("twist-next").textContent = t.next ? `次の一本: ${t.next.note}` : "";
+  $("twist-next").hidden = !tw.next;
+  $("twist-next").textContent = tw.next ? `${t("twist_next")}${tw.next.note}` : "";
 }
 
 function resetFeedback(data) {
@@ -367,7 +511,7 @@ $("fb-send").addEventListener("click", async () => {
       }),
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "保存に失敗しました");
+    if (!res.ok) throw new Error(data.error || t("fb_failed"));
     $("fb-send").hidden = true;
     $("fb-thanks").hidden = false;
   } catch (err) {

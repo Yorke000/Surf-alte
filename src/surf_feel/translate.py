@@ -84,6 +84,69 @@ _KEYWORDS: dict[str, list[str]] = {
                   "波の力だけ", "浮遊感", "漂", "動かさず", "動かさな"],
 }
 
+# 英語(語幹で書く: glid → glide/gliding)。term_hits が大文字小文字と単語の頭を扱う
+_KEYWORDS_EN: dict[str, list[str]] = {
+    "glide": ["glid", "speed", "fast", "paddle in", "paddled in", "paddling in", "easy to paddle",
+              "caught it early", "catch waves early", "catching waves early", "early entry",
+              "long ride", "rode forever", "kept going", "kept running", "keep going", "momentum",
+              "carry speed", "carried speed", "carried through", "run down the line",
+              "ran down the line", "made the section", "make sections", "outran", "floaty", "float",
+              "caught a wave", "caught a good wave", "caught the wave", "catching the wave",
+              "accelerat", "picked up speed", "from way out", "out the back", "swell"],
+    "flow": ["flow", "connect", "linked", "linking", "link turns", "smooth", "carv", "arc",
+             "rail to rail", "rhythm", "drawn out", "drawn-out", "fluid", "seamless",
+             "one turn into", "next turn", "turn after turn", "turns in a row", "several turns",
+             "multiple turns", "four turns", "three turns", "string of turns", "strung", "round turn",
+             "round, ", "big turns", "big arc", "drawing arcs", "never broke", "didn't break",
+             "without a break", "unbroken"],
+    "hold": ["hold", "rail engag", "engaged", "locked in", "lock in", "bite", "bit into", "grip",
+             "secure", "confiden", "in control", "high line", "bottom turn", "steep", "late drop",
+             "drop", "planted", "solid", "stable at speed", "held the line", "hold the line",
+             "drive", "driving", "stuck to the wall", "on my line", "on the line", "didn't wobble",
+             "no wobble", "barrel", "tube", "pinned"],
+    "loose": ["loose", "skate", "drift", "slid", "tail release", "tail slid", "released",
+              "layback", "playful", "free", "fins free", "fins out", "spin", "360", "swing the tail",
+              "whip the tail", "snap the tail"],
+    "response": ["respons", "snap", "quick", "sharp", "vertical", "lip", "off the top", "cutback",
+                 "cut back", "pump", "agile", "whip", "react", "pivot", "tight turn", "pocket",
+                 "air", "spray", "punt", "turn on a dime", "change direction", "redirect"],
+    "stillness": ["calm", "stillness", "sit still", "stood still", "standing still", "trim",
+                  "noserid", "nose rid", "nose-rid", "on the nose", "hang five",
+                  "hang ten", "hang 5", "hang 10", "cross step", "cross-step", "walk the board",
+                  "walked the board", "walking the board", "relax", "effortless", "peaceful",
+                  "mellow", "cruis", "do nothing", "did nothing", "doing nothing", "nothing to do",
+                  "quiet", "zen", "slow", "let the board", "just stood", "just standing", "easygoing",
+                  "easy-going"],
+}
+
+# 繁体字中国語(台湾)。簡体字でよく使う字も少し足す
+_KEYWORDS_ZH: dict[str, list[str]] = {
+    "glide": ["滑行", "速度", "好划", "划水輕鬆", "划一下", "起乘", "早起乘", "很早就",
+              "長距離", "一直滑", "一直跑", "滑很遠", "跑很遠", "滑很久", "乘很久", "延伸",
+              "推進", "加速", "浮力", "漂浮", "滑出去", "很遠的湧", "遠方的湧", "湧", "抓浪", "抓到浪", "抓到好浪", "追到浪", "衝過",
+              "滑行感", "速度感"],
+    "flow": ["流暢", "連貫", "連續", "順暢", "順順", "一氣呵成", "行雲流水", "弧線", "畫線",
+             "畫出", "節奏", "接連", "轉彎連", "連續轉彎", "次轉彎", "個轉彎", "carving",
+             "一個接一個", "圓圓", "大轉彎", "圓弧", "大弧線", "換到另一邊", "沒有斷", "沒斷",
+             "不中斷", "沒有中斷", "流暢感", "流畅", "连续", "连贯"],
+    "hold": ["咬住", "咬浪", "咬水", "吃住", "抓得住", "穩定", "安心", "控制", "高線",
+             "底部轉向", "底部轉彎", "陡", "drop", "板邊", "壓板邊", "穩穩咬", "走線",
+             "咬浪感", "稳定"],
+    "loose": ["很鬆", "鬆鬆", "板很鬆", "鬆的", "鬆動", "甩尾", "漂移", "側滑", "尾巴滑", "板尾滑", "板尾放", "放掉", "好甩",
+              "靈活", "好玩", "自由", "轉一圈", "很松"],
+    "response": ["反應", "靈敏", "敏捷", "俐落", "急轉", "垂直", "浪唇", "浪頂", "打浪頂",
+                 "打頂", "切回", "回切", "cutback", "pump", "加壓", "水花", "騰空", "空中",
+                 "切換", "小轉彎", "浪袋", "反應性", "反应", "灵敏"],
+    "stillness": ["靜", "放鬆", "輕鬆", "悠閒", "慢慢", "平穩", "站著", "什麼都不用做",
+                  "不用做什麼", "什麼都不做", "trim", "走板", "走到板頭", "站板頭", "板頭",
+                  "掛五", "掛十", "交叉步", "享受", "從容", "寧靜感", "静", "放松",
+                  "轻松"],
+}
+
+for _extra in (_KEYWORDS_EN, _KEYWORDS_ZH):
+    for _axis, _words in _extra.items():
+        _KEYWORDS[_axis] = _KEYWORDS[_axis] + _words
+
 # 語彙辞書との文字n-gram一致率がこの値以上なら「近い表現」とみなす
 VOCAB_OVERLAP_MIN = 0.3
 # キーワード由来のスコアと語彙辞書由来のスコアの混合比
