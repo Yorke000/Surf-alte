@@ -86,13 +86,19 @@ surf-feel-web --public   # ホスティング先で動かす。ローカルで�
   `SURF_FEEL_GITHUB_TOKEN`(このリポジトリの Contents に書き込めるトークン)、
   `SURF_FEEL_GITHUB_REPO`、`SURF_FEEL_FEEDBACK_BRANCH`(既定 `feedback`)
 
-集まったフィードバックを取り込んで学習する:
+集まったフィードバックを取り込んで学習する(保存先は非公開リポジトリにする。下記):
 
 ```bash
-git fetch origin feedback
-git checkout FETCH_HEAD -- data/feedback/public
+git clone https://github.com/<あなた>/surf-feel-feedback ../surf-feel-feedback   # 初回だけ
+git -C ../surf-feel-feedback pull
+mkdir -p data/feedback/public
+cp ../surf-feel-feedback/data/feedback/public/*.json data/feedback/public/
 surf-feel-learn
 ```
+
+**知らない人の文章は、このリポジトリに入れない。** `data/feedback/public/` と、そこから作る
+`data/eval_cases_public.json` は `.gitignore` 済みで、手元の評価・学習にだけ使う。
+コミットするのは、そこから分かった改善(キーワードや重み)だけ。記録や改善ログにも原文は引用しない。
 
 ### 言語(日本語・英語・繁体字中国語)
 

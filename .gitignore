@@ -13,3 +13,8 @@ distill/chunks/
 distill/batch_results/
 distill/.last_batch
 .env
+
+# 公開版で集めたフィードバック(知らない人の文章)は、このリポジトリに入れない。
+# 非公開リポジトリから取り込んで、手元でだけ使う
+data/feedback/public/
+data/eval_cases_public.json

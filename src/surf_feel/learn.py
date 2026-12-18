@@ -28,7 +28,8 @@ from pathlib import Path
 from .axes import AXIS_KEYS
 from .dictionary import LEARNED_PATH, Board, load_boards, load_vocab
 from .evaluate import (
-    EVAL_PATH, FEEDBACK_EVAL_PATH, Report, evaluate, load_online_cache, save_online_cache,
+    EVAL_PATH, FEEDBACK_EVAL_PATH, PUBLIC_EVAL_PATH, Report, evaluate, load_online_cache,
+    save_online_cache,
 )
 from .models import FeelVector
 from .translate import translate_heuristic
@@ -36,7 +37,7 @@ from .dictionary import DATA_DIR
 from .public import PUBLIC_FEEDBACK_DIR
 from .web import FEEDBACK_PATH
 
-# 公開版のフィードバック(feedback ブランチから取り込んだもの)
+# 公開版のフィードバック(非公開リポジトリから取り込んだもの。git には入れない)
 PUBLIC_DIR = DATA_DIR.parent / PUBLIC_FEEDBACK_DIR
 
 # ボードのフィールを、ユーザー平均へどれだけ寄せるか
@@ -86,15 +87,20 @@ def accepted_of(fb: dict) -> list[str]:
     return accept
 
 
-def feedback_to_cases(rows: list[dict]) -> list[dict]:
+def is_public(fb: dict) -> bool:
+    """公開版で集めた(知らない人の)フィードバックかどうか。"""
+    return fb.get("source") == "public"
+
+
+def feedback_to_cases(rows: list[dict], split: str = "feedback", prefix: str = "fb") -> list[dict]:
     cases = []
     for i, fb in enumerate(rows):
         accept = accepted_of(fb)
         if not accept:
             continue
         case = {
-            "id": f"fb{i + 1:03d}",
-            "split": "feedback",
+            "id": f"{prefix}{i + 1:03d}",
+            "split": split,
             "text": fb["text"],
             "accept": accept,
             "skill": fb.get("skill", "intermediate"),
@@ -120,6 +126,8 @@ def add_online_feels(rows: list[dict], cache: dict[str, FeelVector]) -> int:
     added = 0
     for fb in rows:
         feel = fb.get("feel") or {}
+        if is_public(fb):  # 保存結果は git に入るので、公開版の文章は入れない
+            continue
         if fb.get("offline") or fb["text"] in cache or not all(k in feel for k in AXIS_KEYS):
             continue
         cache[fb["text"]] = FeelVector(**{k: feel[k] for k in AXIS_KEYS})
@@ -187,19 +195,33 @@ def main(argv: list[str] | None = None) -> int:
     current = load_boards()  # 既存の学習結果を含む
     vocab = load_vocab()
 
-    cases_fb = feedback_to_cases(rows)
+    own = [fb for fb in rows if not is_public(fb)]
+    public = [fb for fb in rows if is_public(fb)]
+    cases_own = feedback_to_cases(own)
+    cases_public = feedback_to_cases(public, split="public", prefix="pub")
+    cases_fb = cases_own + cases_public
     unknown = [fb for fb in rows if label_of(fb) is None]
     if not args.dry_run:
         FEEDBACK_EVAL_PATH.write_text(
-            json.dumps({"_note": "surf-feel-learn が feedback.jsonl から自動生成", "cases": cases_fb},
+            json.dumps({"_note": "surf-feel-learn が feedback.jsonl から自動生成", "cases": cases_own},
                        ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
+        if public:  # 知らない人の文章を含むので、git に入れないファイルへ
+            PUBLIC_EVAL_PATH.write_text(
+                json.dumps({"_note": "surf-feel-learn が公開版のフィードバックから自動生成。"
+                                     "git には入れない", "cases": cases_public},
+                           ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+        elif PUBLIC_EVAL_PATH.exists():
+            PUBLIC_EVAL_PATH.unlink()
     cache = load_online_cache()
     if add_online_feels(rows, cache) and not args.dry_run:
         from .translate import DEFAULT_MODEL
         save_online_cache(cache, DEFAULT_MODEL)
     dest = "(--dry-run のため未保存)" if args.dry_run else f"→ {FEEDBACK_EVAL_PATH.name}"
+    print(f"  内訳: 自分 {len(own)} 件 / 公開版 {len(public)} 件")
     print(f"  正解つきの評価ケース: {len(cases_fb)} 件 {dest}")
 
     pairs = confusion(rows, current)

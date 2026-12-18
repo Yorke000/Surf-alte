@@ -26,6 +26,8 @@ from .translate import translate
 
 EVAL_PATH = DATA_DIR / "eval_cases.json"
 FEEDBACK_EVAL_PATH = DATA_DIR / "eval_cases_feedback.json"
+# 公開版のフィードバック由来(split が public)。知らない人の文章なので git には入れない
+PUBLIC_EVAL_PATH = DATA_DIR / "eval_cases_public.json"
 # 英語・繁体字中国語の評価ケース(split が en / zh)
 I18N_EVAL_PATH = DATA_DIR / "eval_cases_i18n.json"
 # Claude 翻訳の結果(文章 → フィール)。一度払った翻訳を使い回し、API のない環境でも
@@ -95,7 +97,7 @@ class Report:
 
     def summary(self) -> dict[str, dict[str, float]]:
         out = {}
-        for name in ("dev", "test", "feedback", "en", "zh"):
+        for name in ("dev", "test", "feedback", "public", "en", "zh"):
             rs = self.split(name)
             if rs:
                 out[name] = {
@@ -112,7 +114,7 @@ class Report:
 
 
 def load_cases(paths: list[Path] | None = None) -> list[dict]:
-    paths = paths or [EVAL_PATH, FEEDBACK_EVAL_PATH, I18N_EVAL_PATH]
+    paths = paths or [EVAL_PATH, FEEDBACK_EVAL_PATH, PUBLIC_EVAL_PATH, I18N_EVAL_PATH]
     cases: list[dict] = []
     for p in paths:
         if p.exists():
@@ -183,7 +185,7 @@ def tune(
 
     grid = grid or TUNE_GRID
     boards, vocab = load_boards(), load_vocab()
-    dev = [c for c in cases if c.get("split") in ("dev", "feedback")]
+    dev = [c for c in cases if c.get("split") in ("dev", "feedback", "public")]
     test = [c for c in cases if c.get("split") == "test"]
     cache: dict[str, FeelVector] = dict(feel_cache or {})
     from . import match as m

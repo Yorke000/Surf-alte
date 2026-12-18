@@ -52,3 +52,26 @@ def test_wave_text_wins_over_conflicting_note():
     assert detect_waves_with_note("頭オーバーの速い波", "膝波ジャンク") == {"big"}
     # 食い違わなければ両方を使う
     assert detect_waves_with_note("たるい波", "腰〜胸のビーチ") >= {"small", "medium"}
+
+
+def test_public_feedback_is_kept_apart():
+    # 公開版(知らない人)の文章は、git に入るファイルへ流さない
+    from surf_feel.learn import add_online_feels, feedback_to_cases, is_public
+
+    own = {"text": "自分の文章", "verdict": "good", "primary": "fish", "secondary": "twin"}
+    pub = {"text": "知らない人の文章", "verdict": "good", "primary": "egg", "secondary": "fish",
+           "source": "public", "offline": False,
+           "feel": {k: 0.5 for k in ("glide", "flow", "hold", "loose", "response", "stillness")}}
+    assert not is_public(own) and is_public(pub)
+    cases = feedback_to_cases([pub], split="public", prefix="pub")
+    assert cases[0]["id"] == "pub001" and cases[0]["split"] == "public"
+    cache = {}
+    assert add_online_feels([pub], cache) == 0 and not cache
+
+
+def test_public_feedback_paths_are_gitignored():
+    from pathlib import Path
+
+    ignore = (Path(__file__).resolve().parents[1] / ".gitignore").read_text(encoding="utf-8")
+    assert "data/feedback/public/" in ignore
+    assert "data/eval_cases_public.json" in ignore
