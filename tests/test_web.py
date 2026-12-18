@@ -55,6 +55,28 @@ def test_index_served_with_query(server_url):
         assert "surf-feel" in res.read().decode("utf-8")
 
 
+def test_link_preview_image_and_absolute_url(server_url):
+    # X や Threads に貼ったときのプレビュー: 画像を返し、HTML には絶対URLを入れる
+    with urllib.request.urlopen(f"{server_url}/og.png") as res:
+        assert res.status == 200
+        assert res.headers["Content-Type"] == "image/png"
+        assert res.read()[:8] == b"\x89PNG\r\n\x1a\n"
+    req = urllib.request.Request(f"{server_url}/", headers={
+        "X-Forwarded-Proto": "https", "X-Forwarded-Host": "surf-feel.example.com"})
+    with urllib.request.urlopen(req) as res:
+        body = res.read().decode("utf-8")
+    assert 'content="https://surf-feel.example.com/og.png"' in body
+    assert "{{ORIGIN}}" not in body
+
+
+def test_origin_ignores_malformed_host(server_url):
+    req = urllib.request.Request(f"{server_url}/", headers={"X-Forwarded-Host": 'x"><script>'})
+    with urllib.request.urlopen(req) as res:
+        body = res.read().decode("utf-8")
+    assert "<script>" not in body.split("<style>")[0]
+    assert 'content="/og.png"' in body
+
+
 def test_propose_endpoint(server_url):
     status, data = _post(f"{server_url}/api/propose", {
         "text": "頭サイズのハイラインをただ走ってるだけで最高だった",

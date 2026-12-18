@@ -221,6 +221,16 @@ class Handler(BaseHTTPRequestHandler):
         self._send(code, json.dumps(obj, ensure_ascii=False).encode("utf-8"),
                    "application/json; charset=utf-8")
 
+    def _origin(self) -> str:
+        """このサーバーの外向きのURL(https://ホスト名)。ヘッダーが変なら空文字。"""
+        import re
+
+        host = self.headers.get("X-Forwarded-Host") or self.headers.get("Host") or ""
+        proto = (self.headers.get("X-Forwarded-Proto") or "http").split(",")[0].strip()
+        if not re.fullmatch(r"[A-Za-z0-9.-]+(:\d+)?", host) or proto not in ("http", "https"):
+            return ""
+        return f"{proto}://{host}"
+
     def _route(self) -> str:
         """クエリ(?以降)を除いたパス。SNS で共有すると ?fbclid=... などが付くため。"""
         return self.path.split("?", 1)[0].split("#", 1)[0]
@@ -228,8 +238,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         path = self._route()
         if path in ("/", "/index.html"):
-            html = (STATIC_DIR / "index.html").read_bytes()
-            self._send(200, html, "text/html; charset=utf-8")
+            html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
+            # リンクのプレビュー画像(og:image)は絶対URLが必要なので、ここで埋める
+            html = html.replace("{{ORIGIN}}", self._origin())
+            self._send(200, html.encode("utf-8"), "text/html; charset=utf-8")
+        elif path == "/og.png":
+            self._send(200, (STATIC_DIR / "og.png").read_bytes(), "image/png")
         elif path == "/api/meta":
             from urllib.parse import parse_qs, urlsplit
 
