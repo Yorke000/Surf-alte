@@ -18,3 +18,6 @@ distill/.last_batch
 # 非公開リポジトリから取り込んで、手元でだけ使う
 data/feedback/public/
 data/eval_cases_public.json
+
+# プレビュー画像を作り直すときの中間ファイル
+tools/.og_build/

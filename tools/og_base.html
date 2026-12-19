@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body { margin:0; width:1200px; height:630px; position:relative; overflow:hidden;
+       background: linear-gradient(180deg, #eeb891 0%, #f3c69f 297px);
+       font-family: "Iowan Old Style", Palatino, "Libre Baskerville", "Noto Serif", "DejaVu Serif", Georgia, serif; }
+.hero { position:absolute; left:0; bottom:0; width:1200px; height:334px; }
+.wave { animation:none; }
+.txt { position:absolute; left:80px; top:70px; color:#24404a; }
+h1 { font-style:italic; font-weight:600; font-size:112px; margin:0; line-height:1.1; }
+p { font-size:40px; margin:14px 0 0 6px; color:#3d5a63; }
+</style></head><body><svg class="hero" viewBox="0 0 720 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f3c69f"/><stop offset=".55" stop-color="#f9dfc2"/><stop offset="1" stop-color="#fdf1dd"/>
+      </linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9fd0c9"/><stop offset="1" stop-color="#5fa9ad"/>
+      </linearGradient>
+    </defs>
+    <rect width="720" height="200" fill="url(#sky)"/>
+    <circle cx="520" cy="118" r="46" fill="#ef9f73"/>
+    <circle cx="520" cy="118" r="62" fill="#ef9f73" opacity=".18"/>
+    <path d="M0 128 V84 C36 74 70 62 112 64 C150 66 172 82 204 96 C232 108 258 120 292 128 Z" fill="#7d9c84"/>
+    <path d="M0 128 V100 C40 92 84 86 124 92 C168 98 204 114 236 128 Z" fill="#5f8169"/>
+    <path d="M107 64 L109 40 H115 L117 64 Z" fill="#fffaf1"/>
+    <rect x="108.5" y="34" width="7" height="6" rx="1" fill="#f6d9a6"/>
+    <path d="M107.5 34 L112 28 L116.5 34 Z" fill="#c8623c"/>
+    <rect y="128" width="720" height="72" fill="url(#sea)"/>
+    <g fill="#fdf1dd" opacity=".7">
+      <rect x="494" y="136" width="52" height="2.5" rx="1.2"/><rect x="504" y="146" width="32" height="2.5" rx="1.2"/>
+      <rect x="511" y="156" width="18" height="2.5" rx="1.2"/>
+    </g>
+    <path class="wave w1" d="M0 150 q30 -7 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V200 H0 Z" fill="#4d9aa0" opacity=".75"/>
+    <path class="wave w2" d="M0 166 q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V200 H0 Z" fill="#3a8790"/>
+    <path class="wave w3" d="M0 183 q30 -7 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V200 H0 Z" fill="#2a6f7a"/>
+  </svg>
+<div class="txt"><h1>surf-feel</h1><p>Find your board by feel.</p></div></body></html>
