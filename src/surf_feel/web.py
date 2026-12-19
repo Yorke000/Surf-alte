@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -38,6 +39,7 @@ from .stats import Stats, clean_ref, is_bot, referrer_host
 from .twist import FIN_LABELS
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+STARTED = time.monotonic()  # このプロセスが起動した時点
 FEEDBACK_PATH = DATA_DIR / "feedback" / "feedback.jsonl"
 
 VERDICTS = {"good", "partial", "bad"}
@@ -292,7 +294,9 @@ class Handler(BaseHTTPRequestHandler):
             self._count_view("view", guess_lang(explicit, self.headers.get("Accept-Language", "")), query)
             self._send(200, html.encode("utf-8"), "text/html; charset=utf-8")
         elif path == "/healthz":  # 眠らせないためのアクセス先(集計に入れない)
-            self._send(200, b"ok\n", "text/plain; charset=utf-8")
+            # 起動してからの秒数も返す。眠らずに動き続けているかを外から確かめるため
+            up = int(time.monotonic() - STARTED)
+            self._send(200, f"ok up={up}s\n".encode("ascii"), "text/plain; charset=utf-8")
         elif path == "/og.png":
             self._send(200, (STATIC_DIR / "og.png").read_bytes(), "image/png", "public, max-age=86400")
         elif re.fullmatch(r"/og/[a-z]+\.[A-Za-z-]+\.png", path):

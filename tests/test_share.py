@@ -120,7 +120,9 @@ def test_robots_sitemap_healthz_and_head(public_server):
     sitemap = _get(f"{url}/sitemap.xml")[2].decode("utf-8")
     assert sitemap.count("<url>") == 4 + len(load_boards()) * len(LANGS)
     assert "/b/log?lang=zh-TW" in sitemap
-    assert _get(f"{url}/healthz")[2] == b"ok\n"
+    import re
+
+    assert re.fullmatch(rb"ok up=\d+s\n", _get(f"{url}/healthz")[2])
     req = urllib.request.Request(f"{url}/", method="HEAD", headers=BROWSER)
     with urllib.request.urlopen(req) as res:
         assert res.status == 200 and res.read() == b""

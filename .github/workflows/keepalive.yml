@@ -31,6 +31,8 @@ jobs:
               -w "%{http_code} %{time_total}s" "$URL" || true)
             echo "try $i ($(date -u +%H:%M:%S)): $out"
             if [ "${out%% *}" = "200" ]; then
+              # up=<秒> は起動してからの時間。15分より十分長ければ、眠らずに動き続けている
+              echo "body: $(head -c 100 body.txt)"
               exit 0
             fi
             if [ "$i" = "1" ]; then
