@@ -133,3 +133,21 @@ def test_i18n_accuracy_guard():
     for split in ("en", "zh"):
         assert summary[split]["top1"] >= 0.85, summary
         assert summary[split]["top2"] >= 0.95, summary
+
+
+def test_placeholder_examples_agree_across_languages():
+    # 入力欄の例文(同じ内容の3言語)。そのまま試す人が多いので、同じ板が出ること
+    from surf_feel.web import run_pipeline
+
+    examples = {
+        "ja": "頭サイズの波でハイラインをただ走ってるだけで最高だった。何もしないでトリムが決まる感じ",
+        "en": "Head-high wave, I was just running a high line and it was perfect. "
+              "The trim locked in without me doing anything",
+        "zh-TW": "一人高的浪，只是在高線上一直滑就超棒。什麼都不用做，trim 就自己到位的感覺",
+    }
+    picks = {}
+    for lang, text in examples.items():
+        result = run_pipeline({"text": text, "lang": lang}, offline=True)
+        picks[lang] = (result["primary"]["id"], result["secondary"]["id"])
+        assert result["weak_signal"] is False
+    assert picks["ja"] == picks["en"] == picks["zh-TW"] == ("glider", "midlength")
