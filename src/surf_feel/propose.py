@@ -179,6 +179,7 @@ def build_proposal(
     current_board: str | None = None,
     current_fin: str | None = None,
     lang: str = DEFAULT_LANG,
+    infer_current: bool = True,
 ) -> Proposal:
     primary, secondary = ranked[0], ranked[1]
     if offline:
@@ -200,5 +201,5 @@ def build_proposal(
         usage_note=narrative.usage_note,
         twist=suggest_twist(feel, ranked, boards, text=user_text,
                             current_board=current_board, current_fin=current_fin,
-                            lang=lang),
+                            lang=lang, infer_current=infer_current),
     )

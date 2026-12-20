@@ -7,7 +7,7 @@ import urllib.error
 
 import pytest
 
-from surf_feel.web import make_server
+from surf_feel.web import load_examples, make_server, run_pipeline
 
 
 @pytest.fixture(scope="module")
@@ -172,3 +172,16 @@ def test_port_in_use_message(server_url, capsys):
     port = int(server_url.rsplit(":", 1)[1])
     assert main(["--offline", "--port", str(port)]) == 1
     assert "すでに使われています" in capsys.readouterr().err
+
+
+def test_example_text_does_not_count_as_your_board():
+    # 例文「ノーズ」(ロングボードでノーズ…)をそのまま送った人は、ログを持っているとは限らない
+    nose = next(e for e in load_examples() if e["key"] == "nose")["ja"]["text"]
+    own = run_pipeline({"text": nose, "lang": "ja"}, offline=True)
+    assert own["twist"]["mode"] == "same" and own["twist"]["discoveries"]
+    example = run_pipeline({"text": nose, "lang": "ja", "example": "nose"}, offline=True)
+    assert example["twist"]["mode"] == "none" and not example["twist"]["discoveries"]
+    # 板を自分で選んでいれば、例文でも発見を出す
+    chosen = run_pipeline({"text": nose, "lang": "ja", "example": "nose", "current_board": "log"},
+                          offline=True)
+    assert chosen["twist"]["mode"] == "same"

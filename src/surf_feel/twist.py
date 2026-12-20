@@ -198,10 +198,17 @@ def suggest_twist(
     current_board: str | None = None,
     current_fin: str | None = None,
     lang: str = DEFAULT_LANG,
+    infer_current: bool = True,
 ) -> Twist:
-    """ランキング結果といまの板・フィンから「一捻り」を組み立てる。"""
+    """ランキング結果といまの板・フィンから「一捻り」を組み立てる。
+
+    infer_current=False なら、文章から「いまの板」を推測しない(例文ボタンの文章は本人の板ではない)。
+    """
     primary = boards[ranked[0].board_id]
-    current = current_board if current_board in boards else detect_current_board(text)
+    if current_board in boards:
+        current = current_board
+    else:
+        current = detect_current_board(text) if infer_current else None
     fins_now = {current_fin} if current_fin in FIN_LABELS else detect_fins(text)
 
     if current == primary.id:

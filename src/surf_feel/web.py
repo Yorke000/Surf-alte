@@ -108,8 +108,10 @@ def run_pipeline(payload: dict, offline: bool) -> dict:
     current_fin = payload.get("current_fin") or None
     if current_fin and current_fin not in FIN_LABELS:
         raise _err(lang, "err_fin", f"未知のフィン: {current_fin}")
+    # 例文ボタンの文章のままなら、文章に出てくる板(ノーズ→ログ)を本人の板とみなさない
     proposal = build_proposal(text, feel, ranked, boards, profile, offline=offline,
-                              current_board=current_board, current_fin=current_fin, lang=lang)
+                              current_board=current_board, current_fin=current_fin, lang=lang,
+                              infer_current=not example_key(payload.get("example")))
 
     primary = boards[proposal.primary_board_id]
     secondary = boards[proposal.secondary_board_id]
