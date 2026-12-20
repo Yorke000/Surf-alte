@@ -124,6 +124,12 @@ surf-feel-learn
 - **経路のタグ**: 投稿に貼るURLに `?ref=x` `?ref=threads` のように付けると、どの投稿が効いたか分かる
   (英小文字・数字・`-`・`_`、24文字まで)。シェアボタンのリンクには自動で `ref=s-x` などが付く
 - `/healthz`: 眠らせないためのアクセス先(集計に入らない)
+- **例文ボタン**: 入力欄の下に「迷ったら、近いものを選んで書き足してください」と5つの例文
+  (グライド・ターンのつながり・テールが抜ける・リップ・ノーズ)。押すと入力欄に入り、書き足せる。
+  例文は `data/examples.json`(3言語、`target` はその文で第1候補になるべき板)。
+  集計では、押された例文 `example.<key>`、例文のまま送った提案 `propose.example.<key>`、
+  自分で書いた提案 `propose.own` を数える。例文のままの評価は本人の言葉ではないので、
+  `surf-feel-learn` は評価セットに入れない。例文を変えたら `pytest tests/test_examples.py` を通す
 
 集計を読む:
 
@@ -248,6 +254,7 @@ data/
   vocab_seed.json      シード語彙辞書
   vocab_distilled.json 蒸留パイプラインの出力(生成される)
   boards.json          ボードタイプカタログ(11種)
+  examples.json        入力欄の下の例文ボタン(3言語)
   eval_cases.json      評価セット(dev / test)
   feedback/            Webフォームのフィードバック(feedback.jsonl)
   eval_cases_feedback.json  フィードバック由来の評価ケース(surf-feel-learn が生成)

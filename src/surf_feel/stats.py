@@ -246,10 +246,14 @@ def report(days: dict[str, dict[str, int]]) -> str:
         ("どこから来たか(?ref=)", "view.ref."), ("どこから来たか(リンク元)", "view.from."),
         ("言語", "view.lang."), ("経路ごとの提案数", "propose.ref."),
         ("出た第1候補", "propose.board."), ("押されたシェア", "share."),
+        ("押された例文", "example."), ("例文のまま提案", "propose.example."),
     ):
         items = breakdown(total, prefix)
         if items:
             lines.append(f"\n{title}: " + ", ".join(f"{k} {n}" for k, n in items[:12]))
+    own = total.get("propose.own", 0)
+    if own:
+        lines.append(f"\n自分の言葉で書いた提案: {own}")
     direct = total.get("view.direct", 0)
     if direct:
         lines.append(f"\nリンク元なし(直接・アプリ内ブラウザなど): {direct}")

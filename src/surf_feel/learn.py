@@ -96,7 +96,7 @@ def feedback_to_cases(rows: list[dict], split: str = "feedback", prefix: str = "
     cases = []
     for i, fb in enumerate(rows):
         accept = accepted_of(fb)
-        if not accept:
+        if not accept or fb.get("example"):  # 例文をそのまま使ったものは本人の言葉ではない
             continue
         case = {
             "id": f"{prefix}{i + 1:03d}",

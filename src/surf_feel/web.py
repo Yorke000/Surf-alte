@@ -44,6 +44,19 @@ FEEDBACK_PATH = DATA_DIR / "feedback" / "feedback.jsonl"
 
 VERDICTS = {"good", "partial", "bad"}
 SHARE_CHANNELS = {"native", "x", "line", "threads", "facebook", "copy"}
+EXAMPLES_PATH = DATA_DIR / "examples.json"
+
+
+def load_examples() -> list[dict]:
+    """入力欄の下の例文(「例から選ぶ」ボタン)。"""
+    return json.loads(EXAMPLES_PATH.read_text(encoding="utf-8"))["examples"]
+
+
+def example_key(value: object) -> str:
+    """送られてきた例文のキー。知らないものは空。"""
+    v = str(value or "")
+    return v if v in {e["key"] for e in load_examples()} else ""
+
 SKILLS = {"beginner", "intermediate", "advanced"}
 FREQS = {"weekly", "monthly", "rarely"}
 
@@ -60,6 +73,7 @@ def meta(public: bool = False, lang: str = DEFAULT_LANG) -> dict:
         "boards": [{"id": b.id, "name": board_text(b, lang)["name"]}
                    for b in load_boards().values()],
         "fins": [{"id": k, "name": fin_label(k, lang)} for k in FIN_LABELS],
+        "examples": [{"key": e["key"], **e.get(lang, e["ja"])} for e in load_examples()],
     }
 
 
@@ -205,6 +219,9 @@ def save_feedback(
     ref = clean_ref(payload.get("ref"))
     if ref:  # どの経路(?ref=)から来た人か
         record["ref"] = ref
+    example = example_key(payload.get("example"))
+    if example:  # 例文をそのまま使った(本人の言葉ではない)
+        record["example"] = example
     if store is not None:
         record["source"] = "public"
         store.save(record)
@@ -350,10 +367,14 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length) or b"{}")
             if not isinstance(payload, dict):
                 raise ValueError("入力の形式が不正です")
-            if path == "/api/event":  # シェアボタンが押された回数だけ数える
-                if payload.get("name") != "share" or payload.get("channel") not in SHARE_CHANNELS:
+            if path == "/api/event":  # シェア・例文のボタンが押された回数だけ数える
+                name, channel = payload.get("name"), payload.get("channel")
+                if name == "share" and channel in SHARE_CHANNELS:
+                    self._count("event", f"share.{channel}")
+                elif name == "example" and example_key(channel):
+                    self._count("event", f"example.{channel}")
+                else:
                     raise ValueError("unknown event")
-                self._count("share", f"share.{payload['channel']}")
                 self._send_json(200, {"ok": True})
                 return
             ref = clean_ref(payload.get("ref"))
@@ -364,7 +385,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(200, {"ok": True})
                 return
             result = run_pipeline(payload, offline=self.offline)
+            example = example_key(payload.get("example"))
             self._count("propose", f"propose.lang.{result['lang']}",
+                        f"propose.example.{example}" if example else "propose.own",
                         f"propose.board.{result['primary']['id']}",
                         "propose.weak" if result["weak_signal"] else "",
                         f"propose.ref.{ref}" if ref else "")
@@ -384,7 +407,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         if is_bot(self.headers.get("User-Agent", "")):
             self.stats.hit(f"bot.{kind}")
-        elif kind == "share":
+        elif kind == "event":
             self.stats.hit(*keys)
         else:
             self.stats.hit(kind, *keys)

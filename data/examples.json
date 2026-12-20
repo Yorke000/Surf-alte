@@ -1,0 +1,85 @@
+{
+ "_note": "入力欄の下の「例から選ぶ」ボタン。target はその文で第1候補になるべき板(テストで確認する)。文を変えたら pytest tests/test_examples.py を通すこと。",
+ "examples": [
+  {
+   "key": "glide",
+   "target": "glider",
+   "ja": {
+    "label": "ただ走るのが最高",
+    "text": "パドル一掻きで早めに滑り出して、ハイラインをどこまでも走っていけた"
+   },
+   "en": {
+    "label": "Just gliding",
+    "text": "One stroke and I was in early, then just kept gliding down a high line forever"
+   },
+   "zh-TW": {
+    "label": "一直滑下去",
+    "text": "划一下就很早起乘，然後在高線上一直滑、滑很遠"
+   }
+  },
+  {
+   "key": "flow",
+   "target": "egg",
+   "ja": {
+    "label": "ターンがつながる",
+    "text": "ターンとターンが途切れずにつながって、波の上に大きな弧を描けた"
+   },
+   "en": {
+    "label": "Linked turns",
+    "text": "Turn after turn, everything connected smoothly and I drew big round arcs across the face"
+   },
+   "zh-TW": {
+    "label": "轉彎連在一起",
+    "text": "轉彎一個接一個，沒有中斷，很流暢地在浪上畫出大大的弧線"
+   }
+  },
+  {
+   "key": "loose",
+   "target": "fish",
+   "ja": {
+    "label": "テールが抜けて遊べた",
+    "text": "スピードに乗ったまま、テールが抜けて横に滑らせて遊べた"
+   },
+   "en": {
+    "label": "Loose and playful",
+    "text": "Kept my speed and the tail released, so I could slide it around and play"
+   },
+   "zh-TW": {
+    "label": "板尾鬆開很好玩",
+    "text": "保持速度，板尾放掉側滑，玩得很開心"
+   }
+  },
+  {
+   "key": "response",
+   "target": "performance",
+   "ja": {
+    "label": "リップに当てられた",
+    "text": "ポケットで鋭く切り返して、リップにバチッと当てられた。足元ですぐ向きが変わった"
+   },
+   "en": {
+    "label": "Hit the lip",
+    "text": "Snapped off the top in the pocket. The board changed direction instantly under my feet"
+   },
+   "zh-TW": {
+    "label": "打到浪唇",
+    "text": "在浪袋裡俐落地切回，打到浪唇，腳下反應超快"
+   }
+  },
+  {
+   "key": "nose",
+   "target": "log",
+   "ja": {
+    "label": "ノーズに乗れた",
+    "text": "クロスステップでノーズまで歩いて、波と一緒にゆっくり静かに進んだ"
+   },
+   "en": {
+    "label": "Noseride",
+    "text": "Cross-stepped up to the nose and just hung there, slow and calm, moving with the wave"
+   },
+   "zh-TW": {
+    "label": "走到板頭",
+    "text": "交叉步走到板頭，跟著浪慢慢地、安靜地前進"
+   }
+  }
+ ]
+}

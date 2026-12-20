@@ -95,6 +95,17 @@
   }
   ::placeholder { color: #a9b3b0; }
   textarea { min-height: 128px; resize: vertical; line-height: 1.7; }
+  .examples { margin-top: 10px; }
+  .examples p { font-size: .8rem; color: var(--sub); margin: 0 0 6px; }
+  .examples .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .examples button {
+    width: auto; margin: 0; padding: 7px 13px; font-weight: 500; font-size: .84rem; line-height: 1.3;
+    color: var(--ink); background: #fffdf9; border: 1.5px solid var(--line); box-shadow: none;
+  }
+  @media (hover: hover) {
+    .examples button:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
+  }
+  .examples button[aria-pressed="true"], .examples button[aria-pressed="true"]:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
   .aux { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
   .aux > div { margin-top: 16px; }
   .aux label { margin-top: 0; }
@@ -230,6 +241,10 @@
     <label for="text" data-i18n="text_label">波乗り体験の中で「一番気持ちよかった瞬間」を、自由に書いてください</label>
     <textarea id="text" required data-i18n-ph="text_ph"
       placeholder="例: 頭サイズの波でハイラインをただ走ってるだけで最高だった。何もしないでトリムが決まる感じ"></textarea>
+    <div class="examples" id="examples" hidden>
+      <p data-i18n="examples_label">迷ったら、近いものを選んで書き足してください</p>
+      <div class="chips" id="example-chips"></div>
+    </div>
 
     <div class="aux">
       <div>
@@ -357,6 +372,7 @@ const I18N = {
     tagline: "言葉にしにくい「あの気持ちよさ」から、<br>あなたに合う一本を。",
     text_label: "波乗り体験の中で「一番気持ちよかった瞬間」を、自由に書いてください",
     text_ph: "例: 頭サイズの波でハイラインをただ走ってるだけで最高だった。何もしないでトリムが決まる感じ",
+    examples_label: "迷ったら、近いものを選んで書き足してください",
     weight: "体重 (kg)", skill: "スキル", beginner: "ビギナー", intermediate: "中級", advanced: "上級",
     wave: "その日の波(任意)", wave_ph: "例: 腰〜頭のビーチブレイク",
     freq: "入水頻度", weekly: "週1回以上", monthly: "月1〜2回", rarely: "それ以下",
@@ -389,6 +405,7 @@ const I18N = {
     tagline: "Tell us about the wave you can't stop thinking about. We'll find the board that feels like it.",
     text_label: "Describe the best moment you've had riding a wave, in your own words",
     text_ph: "e.g. Head-high wave, I was just running a high line and it was perfect. The trim locked in without me doing anything",
+    examples_label: "Hard to put into words? Pick the closest one, then make it your own",
     weight: "Weight (kg)", skill: "Skill", beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced",
     wave: "Waves that day (optional)", wave_ph: "e.g. Waist-to-head-high beach break",
     freq: "How often you surf", weekly: "Once a week or more", monthly: "1–2 times a month", rarely: "Less often",
@@ -421,6 +438,7 @@ const I18N = {
     tagline: "從那道忘不了的浪的感覺，<br>找到適合你的那塊板。",
     text_label: "請自由描述你衝浪時「最舒服的那一刻」",
     text_ph: "例：一人高的浪，只是在高線上一直滑就超棒。什麼都不用做，trim 就自己到位的感覺",
+    examples_label: "不知道怎麼寫？選一個最接近的，再改成你自己的話",
     weight: "體重 (kg)", skill: "程度", beginner: "初學", intermediate: "中級", advanced: "進階",
     wave: "當天的浪(選填)", wave_ph: "例：及腰到一人高的沙灘浪",
     freq: "下水頻率", weekly: "每週一次以上", monthly: "每月 1–2 次", rarely: "更少",
@@ -489,6 +507,38 @@ function applyLang() {
   $("fb-hint").textContent = t(isPublic ? "fb_hint_public" : "fb_hint_local");
 }
 
+// 例文ボタン。押すと入力欄に入る(本人が書き足せるように、そのまま送らない)
+let examples = [];
+function exampleOf(text) {
+  const x = examples.find((e) => e.text === text.trim());
+  return x ? x.key : "";
+}
+function renderExamples() {
+  const box = $("example-chips");
+  box.textContent = "";
+  for (const x of examples) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = x.label;
+    b.setAttribute("aria-pressed", String($("text").value.trim() === x.text));
+    b.addEventListener("click", () => {
+      $("text").value = x.text;
+      for (const o of box.children) o.setAttribute("aria-pressed", String(o === b));
+      $("text").focus();
+      fetch("/api/event", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "example", channel: x.key }),
+      }).catch(() => {});
+    });
+    box.appendChild(b);
+  }
+  $("examples").hidden = !examples.length;
+}
+$("text").addEventListener("input", () => {
+  for (const o of $("example-chips").children) o.setAttribute("aria-pressed", "false");
+});
+
 // 板の種類とフィンの選択肢をサーバーから読む(名前は言語ごと)
 function loadMeta() {
   return fetch(`/api/meta?lang=${encodeURIComponent(lang)}`).then((r) => r.json()).then((m) => {
@@ -499,6 +549,12 @@ function loadMeta() {
       for (const x of items) sel.add(new Option(x.name, x.id));
       sel.value = keep;
     }
+    // 入力欄が前の言語の例文のままなら、新しい言語の同じ例文に入れ替える
+    const before = exampleOf($("text").value);
+    examples = m.examples || [];
+    const now = examples.find((e) => e.key === before);
+    if (before && now) $("text").value = now.text;
+    renderExamples();
     if (m.public) {
       isPublic = true;
       $("privacy").hidden = false;
@@ -540,6 +596,7 @@ $("form").addEventListener("submit", async (e) => {
       current_fin: $("current-fin").value,
       lang,
       ref: visitRef,
+      example: exampleOf($("text").value),
     };
     const res = await fetch("/api/propose", {
       method: "POST",
