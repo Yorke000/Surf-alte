@@ -151,3 +151,33 @@ def test_placeholder_examples_agree_across_languages():
         picks[lang] = (result["primary"]["id"], result["secondary"]["id"])
         assert result["weak_signal"] is False
     assert picks["ja"] == picks["en"] == picks["zh-TW"] == ("glider", "midlength")
+
+
+def test_english_trick_names_in_chinese_count_once():
+    # 中国語の文に英語の技名(cutback など)を混ぜても、2回数えない
+    from surf_feel.translate import _keyword_scores
+
+    assert _keyword_scores("今天做了一個 cutback")["response"] == _keyword_scores("today a cutback")["response"]
+    assert _keyword_scores("今天做了一個 cutback")["response"] < 0.9
+
+
+def test_roundhouse_cutback_is_a_flowing_turn():
+    from surf_feel.translate import _keyword_scores
+
+    for text in ("在板頭待一下，再來一個 round house cutback", "a big roundhouse cutback",
+                 "大きなラウンドハウスカットバック"):
+        assert _keyword_scores(text)["flow"] >= 0.6, text
+    assert _keyword_scores("浪底轉完往上衝")["hold"] >= 0.6
+
+
+def test_logger_who_also_turns_keeps_the_log():
+    # ログに乗っている人が「ノーズにも行くし、大きく回るターンもする」と書いた時、
+    # ログのままでよいと言い、2本目に短いパフォーマンス板を勧めない
+    from surf_feel.web import run_pipeline
+
+    result = run_pipeline({"text": "交叉步到板頭掛五，也會做 roundhouse cutback", "lang": "zh-TW",
+                           "current_board": "log", "current_fin": "single"}, offline=True)
+    assert result["primary"]["id"] == "log"
+    assert result["twist"]["base_is_current"] is True
+    assert "不用換" in result["twist"]["headline"]
+    assert result["secondary"]["id"] != "performance"

@@ -142,8 +142,8 @@ def suggest_twist(
         exclude = fins_now or _default_fins(base)
         nxt = next((m for m in ranked[1:] if m.board_id != current), None)
         headline = message(lang, "twist_same", name=board_text(base, lang)["name"]) or (
-            f"いま乗っている{base.name}は、このフィールにちゃんと合っています(答え合わせ)。"
-            "同じ板のまま一捻りするなら、フィンを変えるのが一番手軽です。"
+            f"いま乗っている{base.name}が、このフィールにいちばん合っています。板もフィンも変える必要はありません。"
+            "同じ板で気分を変えたい日だけ、フィンで遊べます。"
         )
         next_board = None
         if nxt:
@@ -152,7 +152,7 @@ def suggest_twist(
             next_board = NextBoard(
                 board_id=nb.id,
                 note=message(lang, "twist_next", name=nbt["name"], character=nbt["character"])
-                or f"板ごと変えるなら{nb.name}。同じフィールを別の角度から伸ばせます。{nb.character}。",
+                or f"波が違う日のためにもう1本持つなら{nb.name}。{nb.character}。",
             )
     elif current:
         base = boards[current]

@@ -44,7 +44,7 @@ def test_same_board_gives_fin_change_and_next_board():
     primary = ranked[0].board_id
     twist = suggest_twist(FLOAT, ranked, BOARDS, current_board=primary, current_fin="2+1")
     assert twist.base_is_current
-    assert "答え合わせ" in twist.headline
+    assert "変える必要はありません" in twist.headline
     assert twist.fin_ideas
     assert all("2+1" not in i.setup for i in twist.fin_ideas)
     assert twist.next_board and twist.next_board.board_id != primary
