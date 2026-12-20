@@ -56,7 +56,7 @@ def test_same_board_gives_fin_change_and_next_board():
 
 
 def test_log_rider_who_already_found_it_gets_a_different_pleasure():
-    # 公開版の評価(2026-12-20): 「いまの板でできているのに、なぜ替える?」(要約)
+    # 公開版の評価(2026-12-20)がきっかけ。文は評価の原文ではなく、同じ内容をこちらで書いたもの
     # ログ+シングルで満足している人に、隣の板(グライダー)ではなく性格の離れた板を出す
     text = "用交叉步走到板頭，也會做 round house cutback"
     feel = translate_heuristic(text, VOCAB)

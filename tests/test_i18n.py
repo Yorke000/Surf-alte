@@ -61,7 +61,7 @@ def test_chinese_feel():
 
 
 def test_chinese_maneuver_terms():
-    # 公開版の評価(2026-12-20)。以前は反応性しか読めず、ほかの5軸は 0.2 のままだった
+    # 公開版の評価(2026-12-20)がきっかけ(文はこちらで書いたもの)。以前は反応性しか読めなかった
     feel = translate_heuristic("在浪底迴旋時壓縮，再上彈飛起來；另外也喜歡 round house cut back")
     assert feel.hold > 0.5 and feel.flow > 0.5 and feel.response > 0.8
 
@@ -170,3 +170,13 @@ def test_chinese_local_lm_terms():
     for axis, text in cases.items():
         feel = translate(text, offline=True)
         assert feel.dominant_axes(1) == [axis], (axis, feel)
+
+
+def test_english_trick_names_in_chinese_count_once():
+    # 中国語の文に英語の技名(cutback・aerial など)を混ぜても、2回数えない
+    from surf_feel.translate import _keyword_scores
+
+    for zh, en in (("今天做了一個 cutback", "today a cutback"), ("今天做了 aerial", "today an aerial"),
+                   ("就是 trim", "just trim")):
+        assert _keyword_scores(zh) == _keyword_scores(en), zh
+    assert _keyword_scores("大きなラウンドハウスカットバック")["flow"] >= 0.6
