@@ -27,6 +27,9 @@ from datetime import datetime, timezone
 
 # 保存先のパス(リポジトリ内)。surf-feel-learn はここも読む
 PUBLIC_FEEDBACK_DIR = "data/feedback/public"
+# 点検(.github/workflows/smoke.yml)が送るテストの評価の置き場。学習・集計には使わない
+SMOKE_FEEDBACK_DIR = "data/feedback/smoke"
+SMOKE_COMMENT_PREFIX = "smoke test"
 GITHUB_API = "https://api.github.com"
 
 # リクエスト本文の上限(バイト)と自由記述の上限(文字)
@@ -54,7 +57,8 @@ class GitHubFeedbackStore:
 
     def path_for(self, record: dict) -> str:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-        return f"{PUBLIC_FEEDBACK_DIR}/{stamp}-{uuid.uuid4().hex[:8]}.json"
+        folder = SMOKE_FEEDBACK_DIR if is_smoke(record) else PUBLIC_FEEDBACK_DIR
+        return f"{folder}/{stamp}-{uuid.uuid4().hex[:8]}.json"
 
     def save(self, record: dict) -> str:
         path = self.path_for(record)
@@ -84,6 +88,11 @@ class GitHubFeedbackStore:
         except urllib.error.HTTPError as exc:
             raise RuntimeError(f"GitHub への保存に失敗しました({exc.code})") from exc
         return path
+
+
+def is_smoke(record: dict) -> bool:
+    """点検用のテスト送信か(本物の利用者の評価と混ぜない)。"""
+    return str(record.get("comment") or "").startswith(SMOKE_COMMENT_PREFIX)
 
 
 class RateLimiter:

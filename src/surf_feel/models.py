@@ -90,14 +90,28 @@ class NextBoard(BaseModel):
     note: str
 
 
+class Discovery(BaseModel):
+    """答え合わせが済んでいる人に出す「次の発見」の切り口1つ。"""
+
+    kind: Literal["same_moment", "contrast"]
+    title: str
+    body: str
+    board_id: str
+
+
+TwistMode = Literal["same", "current", "none"]
+
+
 class Twist(BaseModel):
     """一捻り: 提案がいまの板と同じだったときの次の一手。"""
 
+    mode: TwistMode = Field("none", description="same=いまの板が第1候補 / current=別の板に乗っている / none=不明")
     base_board_id: str = Field(description="フィンの提案の対象にした板")
     base_is_current: bool = Field(description="いま乗っている板に対する提案か")
     headline: str
     fin_ideas: list[FinIdea] = Field(default_factory=list)
     next_board: Optional[NextBoard] = None
+    discoveries: list[Discovery] = Field(default_factory=list, description="mode=same のときの発見の切り口")
 
 
 class Proposal(BaseModel):

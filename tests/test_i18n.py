@@ -60,6 +60,12 @@ def test_chinese_feel():
     assert relaxed.loose < 0.3 and relaxed.stillness > 0.5
 
 
+def test_chinese_maneuver_terms():
+    # 公開版の評価(2026-12-20)。以前は反応性しか読めず、ほかの5軸は 0.2 のままだった
+    feel = translate_heuristic("在浪底迴旋時壓縮，再上彈飛起來；另外也喜歡 round house cut back")
+    assert feel.hold > 0.5 and feel.flow > 0.5 and feel.response > 0.8
+
+
 def test_waves_and_boards_in_other_languages():
     assert "big" in detect_waves("steep overhead wave")
     assert "small" in detect_waves("knee high mush")

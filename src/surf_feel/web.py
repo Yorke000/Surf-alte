@@ -160,11 +160,17 @@ def _twist_json(proposal, boards, lang: str = DEFAULT_LANG) -> dict | None:
                "name": board_text(boards[t.next_board.board_id], lang)["name"],
                "note": t.next_board.note}
     return {
+        "mode": t.mode,
         "base": {"id": t.base_board_id, "name": board_text(boards[t.base_board_id], lang)["name"]},
         "base_is_current": t.base_is_current,
         "headline": t.headline,
         "fin_ideas": [i.model_dump() for i in t.fin_ideas],
         "next": nxt,
+        "discoveries": [
+            {"kind": d.kind, "title": d.title, "body": d.body,
+             "board": {"id": d.board_id, "name": board_text(boards[d.board_id], lang)["name"]}}
+            for d in t.discoveries
+        ],
     }
 
 

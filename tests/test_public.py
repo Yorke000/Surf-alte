@@ -118,6 +118,13 @@ def test_github_store_request(monkeypatch):
     assert json.loads(base64.b64decode(sent["body"]["content"]))["text"] == "波"
 
 
+def test_smoke_feedback_kept_apart():
+    store = GitHubFeedbackStore(token="tok", repo="o/r")
+    assert store.path_for({"comment": "smoke test (automated)"}).startswith("data/feedback/smoke/")
+    assert store.path_for({"comment": "テスト的に使ってみた"}).startswith("data/feedback/public/")
+    assert store.path_for({}).startswith("data/feedback/public/")
+
+
 def test_store_requires_settings():
     with pytest.raises(ValueError):
         GitHubFeedbackStore(token="", repo="o/r")

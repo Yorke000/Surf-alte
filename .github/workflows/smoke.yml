@@ -1,5 +1,6 @@
 # 公開版の点検(手動で実行)。提案とフィードバックの保存が動くかを、外から確かめる。
-# 送ったテストのフィードバックには comment に "smoke test" と入る(あとで消してよい)。
+# 送ったテストのフィードバックは comment が "smoke test" で始まり、本物の評価(data/feedback/public)
+# ではなく data/feedback/smoke に保存される(学習・集計には入らない)。
 name: smoke
 
 on:

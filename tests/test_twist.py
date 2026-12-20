@@ -4,6 +4,7 @@ from surf_feel.axes import AXIS_KEYS
 from surf_feel.dictionary import load_boards, load_vocab
 from surf_feel.match import rank_boards
 from surf_feel.models import FeelVector
+from surf_feel.translate import translate_heuristic
 from surf_feel.twist import detect_current_board, detect_fins, suggest_twist
 
 BOARDS = load_boards()
@@ -44,10 +45,37 @@ def test_same_board_gives_fin_change_and_next_board():
     primary = ranked[0].board_id
     twist = suggest_twist(FLOAT, ranked, BOARDS, current_board=primary, current_fin="2+1")
     assert twist.base_is_current
-    assert "答え合わせ" in twist.headline
+    assert twist.mode == "same"
+    assert "答え合わせ" in twist.headline and "買い替える必要はありません" in twist.headline
     assert twist.fin_ideas
     assert all("2+1" not in i.setup for i in twist.fin_ideas)
-    assert twist.next_board and twist.next_board.board_id != primary
+    kinds = [d.kind for d in twist.discoveries]
+    assert kinds == ["same_moment", "contrast"]
+    assert all(d.board_id != primary for d in twist.discoveries)
+    assert twist.discoveries[0].board_id != twist.discoveries[1].board_id
+
+
+def test_log_rider_who_already_found_it_gets_a_different_pleasure():
+    # 公開版の評価(2026-12-20): 「いまの板でできているのに、なぜ替える?」(要約)
+    # ログ+シングルで満足している人に、隣の板(グライダー)ではなく性格の離れた板を出す
+    text = "用交叉步走到板頭，也會做 round house cutback"
+    feel = translate_heuristic(text, VOCAB)
+    ranked = _ranked(feel, text)
+    assert ranked[0].board_id == "log"
+    twist = suggest_twist(feel, ranked, BOARDS, text=text, current_board="log",
+                          current_fin="single", lang="zh-TW")
+    assert twist.mode == "same"
+    assert "不需要換板" in twist.headline
+    contrast = next(d for d in twist.discoveries if d.kind == "contrast")
+    assert contrast.board_id not in {"log", "hplongboard", "glider"}
+    assert "還沒認識的舒服" in contrast.title
+
+
+def test_no_discoveries_when_current_board_differs_or_unknown():
+    ranked = _ranked(FLOAT)
+    other = next(b for b in BOARDS if b != ranked[0].board_id)
+    assert suggest_twist(FLOAT, ranked, BOARDS, current_board=other).discoveries == []
+    assert suggest_twist(FLOAT, ranked, BOARDS).mode == "none"
 
 
 def test_floaty_feel_on_midlength_suggests_single():

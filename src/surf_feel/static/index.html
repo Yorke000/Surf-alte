@@ -182,6 +182,7 @@
     border: 1.5px solid var(--line); border-radius: 999px; box-shadow: none; cursor: pointer;
   }
   .share-row [hidden] { display: none; }
+  .dims[hidden], .result-card[hidden], .fb-choices button[hidden] { display: none; }
   .share-row button:hover, .share-row a:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
   .share-row #share-native { grid-column: 1 / -1; color: #fff; background: var(--accent); border-color: var(--accent); font-weight: 600; }
   .share-row #share-native:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
@@ -192,6 +193,10 @@
                 font-size: .76rem; color: var(--accent-deep); background: var(--accent-soft); }
   .twist-lean:empty { display: none; }
   .twist-idea p { margin: 6px 0 0 !important; font-size: .92rem; }
+  .twist-sub { margin: 18px 0 0; font-size: 1rem; }
+  .twist-disc { margin: 18px 0 0; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .twist-disc h3 { margin: 0; font-size: 1rem; }
+  .twist-disc p { margin: 6px 0 0 !important; }
   .twist-next { margin: 16px 0 0 !important; padding-top: 14px; border-top: 1px dashed var(--line); }
 
   footer { text-align: center; margin-top: 40px; font-family: var(--serif); font-style: italic; color: var(--sub); font-size: .95rem; }
@@ -295,10 +300,10 @@
     </div>
 
     <div class="result-card">
-      <h2 data-i18n="first">第1候補</h2>
+      <h2 id="first-title" data-i18n="first">第1候補</h2>
       <p class="board-name" id="primary-name"></p>
       <p id="primary-reason"></p>
-      <dl class="dims">
+      <dl class="dims" id="dims">
         <dt data-i18n="fin">フィン</dt><dd id="fin"></dd>
         <dt data-i18n="volume">推奨ボリューム</dt><dd id="volume"></dd>
         <dt data-i18n="length">長さ</dt><dd id="length"></dd>
@@ -307,21 +312,23 @@
       </dl>
     </div>
 
-    <div class="result-card">
+    <div class="result-card" id="second-card">
       <h2 data-i18n="second">第2候補</h2>
       <p class="board-name" id="secondary-name"></p>
       <p id="secondary-reason"></p>
     </div>
 
-    <div class="result-card">
+    <div class="result-card" id="usage-card">
       <h2 data-i18n="usage">使い分け</h2>
       <p id="usage-note"></p>
     </div>
 
     <div class="result-card" id="twist-card" hidden>
-      <h2 data-i18n="twist">一捻り</h2>
+      <h2 id="twist-title" data-i18n="twist">一捻り</h2>
       <p id="twist-headline"></p>
+      <h3 class="twist-sub" id="twist-fin-title" hidden data-i18n="deepen">同じ板のまま深める</h3>
       <div id="twist-ideas"></div>
+      <div id="twist-disc"></div>
       <p class="twist-next" id="twist-next" hidden></p>
     </div>
     <div class="result-card" id="fb-card">
@@ -382,12 +389,14 @@ const I18N = {
     your_feel: "あなたのフィール",
     weak_note: "文章から気持ちよさの手がかりをうまく読み取れなかったので、この提案はおおまかです。「ずっと走り続けた」「ターンがつながった」「レールが噛んだ」「テールが抜けた」のように、<strong>どんなふうに気持ちよかったか</strong>を書き足すと精度が上がります。",
     first: "第1候補", second: "第2候補", usage: "使い分け", twist: "一捻り",
+    discovery: "次の発見", your_board: "いまの板(答え合わせ済み)", deepen: "同じ板のまま深める",
     fin: "フィン", volume: "推奨ボリューム", length: "長さ", width: "幅", thickness: "厚み",
     twist_fin: "フィン: ", twist_lean: "に寄る", twist_next: "次の一本: ", sep: "・", range: "〜",
     fb_title: "この提案、しっくりきましたか？",
     fb_hint_local: "あなたの答えが次の提案の精度になります(このPCの data/feedback/ に保存されます)。",
     fb_hint_public: "あなたの答えが、次の提案の精度になります。",
     fb_good: "第1候補がしっくり", fb_partial: "第2候補の方が近い", fb_bad: "どちらも違う",
+    fb_good_disc: "発見があった", fb_bad_disc: "ピンとこない",
     fb_actual: "実際にその「気持ちよかった瞬間」を生んだ板は？(わかれば)", fb_unknown: "わからない / 該当なし",
     fb_comment: "ひとこと(任意): どこがズレていたか、など",
     fb_comment_ph: "例: ログじゃなくて、もっと動ける板が欲しかった",
@@ -415,12 +424,14 @@ const I18N = {
     your_feel: "Your feel",
     weak_note: "We couldn't pick up many clues from your description, so this suggestion is rough. Add <strong>how it felt</strong>, like \"kept gliding\", \"turns connected\", \"the rail locked in\" or \"the tail released\", to make it more accurate.",
     first: "First pick", second: "Second pick", usage: "How to use them", twist: "A twist",
+    discovery: "What to explore next", your_board: "Your board (already a match)", deepen: "Go deeper on the same board",
     fin: "Fins", volume: "Suggested volume", length: "Length", width: "Width", thickness: "Thickness",
     twist_fin: "Fins: ", twist_lean: "Leans toward ", twist_next: "Next board: ", sep: " · ", range: "–",
     fb_title: "Did this suggestion feel right?",
     fb_hint_local: "Your answer makes the next suggestion more accurate (saved to data/feedback/ on this computer).",
     fb_hint_public: "Your answer makes the next suggestion more accurate.",
     fb_good: "First pick fits", fb_partial: "Second pick is closer", fb_bad: "Neither fits",
+    fb_good_disc: "Found something new", fb_bad_disc: "Doesn't click",
     fb_actual: "Which board actually gave you that moment? (if you know)", fb_unknown: "Not sure / none of these",
     fb_comment: "Comment (optional): what felt off, etc.",
     fb_comment_ph: "e.g. Not a log, I wanted something I could move around more",
@@ -448,12 +459,14 @@ const I18N = {
     your_feel: "你的感覺",
     weak_note: "從你的描述中讀不太到線索，所以這次的推薦比較粗略。補充<strong>是怎樣的舒服</strong>，例如「一直滑下去」「轉彎很流暢」「板邊咬住」「板尾鬆開」，準確度就會提高。",
     first: "第一推薦", second: "第二推薦", usage: "怎麼搭配", twist: "換個角度",
+    discovery: "下一個發現", your_board: "你現在的板(已經對上)", deepen: "同一塊板，再深一層",
     fin: "舵", volume: "建議體積", length: "長度", width: "寬度", thickness: "厚度",
     twist_fin: "舵：", twist_lean: "偏向", twist_next: "下一塊板：", sep: "・", range: "–",
     fb_title: "這個推薦符合你的感覺嗎？",
     fb_hint_local: "你的回答會讓下一次的推薦更準(保存在這台電腦的 data/feedback/)。",
     fb_hint_public: "你的回答會讓下一次的推薦更準。",
     fb_good: "第一推薦很對", fb_partial: "第二推薦比較接近", fb_bad: "兩個都不對",
+    fb_good_disc: "有新發現", fb_bad_disc: "沒什麼感覺",
     fb_actual: "實際上帶給你那一刻的是哪塊板？(知道的話)", fb_unknown: "不知道 / 都不是",
     fb_comment: "一句話(選填)：哪裡不太對等等",
     fb_comment_ph: "例：不是 Log，我想要更好動的板",
@@ -657,9 +670,41 @@ function renderResult(data) {
   $("result").scrollIntoView({ behavior: "smooth" });
 }
 
+// いまの板が第1候補と同じ人には、答え合わせではなく「次の発見」を主役にする
+function setDiscoveryMode(on) {
+  const card = $("twist-card");
+  if (on) $("result").children[0].after(card);
+  else $("fb-card").before(card);
+  for (const [id, key] of [["first-title", on ? "your_board" : "first"], ["twist-title", on ? "discovery" : "twist"]]) {
+    $(id).dataset.i18n = key;
+    $(id).textContent = t(key);
+  }
+  $("dims").hidden = on;
+  $("second-card").hidden = on;
+  $("usage-card").hidden = on;
+  $("twist-fin-title").hidden = !on;
+  // 評価ボタン: 第2候補を出さないので「第2候補の方が近い」は隠す。good/bad の意味(第1候補=いまの板が合うか)は同じ
+  const fb = (v) => document.querySelector(`.fb-choices [data-verdict="${v}"]`);
+  for (const [v, key] of [["good", on ? "fb_good_disc" : "fb_good"], ["bad", on ? "fb_bad_disc" : "fb_bad"]]) {
+    fb(v).dataset.i18n = key;
+    fb(v).textContent = t(key);
+  }
+  fb("partial").hidden = on;
+}
+
 function renderTwist(tw) {
   $("twist-card").hidden = !tw;
+  setDiscoveryMode(!!tw && tw.mode === "same");
+  $("twist-disc").innerHTML = "";
   if (!tw) return;
+  for (const d of tw.discoveries || []) {
+    const div = document.createElement("div");
+    div.className = "twist-disc";
+    div.innerHTML = `<h3></h3><p></p>`;
+    div.querySelector("h3").textContent = d.title;
+    div.querySelector("p").textContent = d.body;
+    $("twist-disc").appendChild(div);
+  }
   $("twist-headline").textContent = tw.headline;
   const box = $("twist-ideas");
   box.innerHTML = "";

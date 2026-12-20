@@ -7,6 +7,13 @@
 1. フィンで変える: 板の fin_options から、いまのフィンを除き、
    ユーザーのフィールの強い軸に寄せる方向のものを選ぶ
 2. 次の一本: いまの板が第1候補と同じなら、ランキングで次に来る別の板
+
+いまの板が第1候補と同じ人(mode="same")は、自分の板も気持ちいい瞬間も分かっている人。
+その人に答え合わせだけを返しても面白くない(「いまの板でできているのに、なぜ替える?」(要約))。
+買い替えを勧めず、サーフィンがもっと楽しくなる切り口を「発見」として出す:
+  - 同じ板のまま深める(フィン)
+  - 同じ瞬間を別の板で: 同じフィールを別の形で出す板。借りて乗るだけで、いまの板の良さの輪郭が分かる
+  - まだ知らない気持ちよさ: 本人のフィールで一番弱い軸が強い板。味わってから戻ると、得意な感覚が鮮明になる
 """
 
 from __future__ import annotations
@@ -18,7 +25,7 @@ from .axes import AXIS_INFO, AXIS_KEYS
 from .dictionary import Board
 from .i18n import DEFAULT_LANG, axis_label, board_text, fin_option_text, message
 from .match import board_hints
-from .models import BoardMatch, FeelVector, FinIdea, NextBoard, Twist
+from .models import BoardMatch, Discovery, FeelVector, FinIdea, NextBoard, Twist
 from .textutil import term_hits
 
 # フィンの種類 → 自由記述での言い方。上から順に判定し、長い言い方で当たった部分は
@@ -123,6 +130,66 @@ def fin_ideas(
     return ideas
 
 
+# 本人のフィールで「弱い軸」とみなす幅(最小値からこの差まで)
+WEAK_AXIS_MARGIN = 0.05
+
+
+def _contrast_board(
+    feel: FeelVector, boards: dict[str, Board], current: Board, exclude: set[str]
+) -> tuple[Board, str] | None:
+    """本人のフィールで弱い軸が強く出て、しかもいまの板とは性格が離れている板と、その軸。
+    (ログに乗る人にグライダーを出しても「隣の板」で発見にならない)"""
+    low = min(getattr(feel, k) for k in AXIS_KEYS)
+    weak = [k for k in AXIS_KEYS if getattr(feel, k) <= low + WEAK_AXIS_MARGIN]
+    if len(weak) == len(AXIS_KEYS):  # 平ら(読み取れていない)なら出さない
+        return None
+    best = None
+    for b in boards.values():
+        if b.id in exclude:
+            continue
+        axis = max(weak, key=lambda k: getattr(b.feel, k))
+        score = (sum(getattr(b.feel, k) for k in weak) / len(weak) + getattr(b.feel, axis)
+                 - current.feel.cosine(b.feel))
+        if best is None or score > best[0]:
+            best = (score, b, axis)
+    return (best[1], best[2]) if best else None
+
+
+def _discoveries(
+    feel: FeelVector, ranked: list[BoardMatch], boards: dict[str, Board], current: Board, lang: str
+) -> list[Discovery]:
+    dom = axis_label(feel.dominant_axes(1)[0], lang)
+    cur = board_text(current, lang)["name"]
+    found: list[Discovery] = []
+    nxt = next((m for m in ranked[1:] if m.board_id != current.id), None)
+    if nxt:
+        nb = board_text(boards[nxt.board_id], lang)
+        found.append(Discovery(
+            kind="same_moment", board_id=nxt.board_id,
+            title=message(lang, "disc_same_title") or "同じ瞬間を、別の板で",
+            body=message(lang, "disc_same_body", name=nb["name"], dom=dom,
+                         character=nb["character"], cur=cur)
+            or (f"{nb['name']}に乗ると、あなたの{dom}が別の形で現れます。{nb['character']}。"
+                f"買い替えではなく、借りて1ラウンド乗るだけでも、いまの{cur}の良さの輪郭がはっきりします。"),
+        ))
+    exclude = {current.id} | {d.board_id for d in found}
+    contrast = _contrast_board(feel, boards, current, exclude)
+    if contrast:
+        cb, axis = contrast
+        cbt = board_text(cb, lang)
+        weak = axis_label(axis, lang)
+        found.append(Discovery(
+            kind="contrast", board_id=cb.id,
+            title=message(lang, "disc_contrast_title", weak=weak) or f"まだ知らない気持ちよさ: {weak}",
+            body=message(lang, "disc_contrast_body", dom=dom, weak=weak, name=cbt["name"],
+                         character=cbt["character"], cur=cur)
+            or (f"{dom}を知っているあなたが、まだ深く触れていないのが{weak}です。"
+                f"{cbt['name']}は、ちょうどその側にある板。{cbt['character']}。"
+                f"一度味わってから{cur}に戻ると、{dom}がもっと鮮明になります。"),
+        ))
+    return found
+
+
 def suggest_twist(
     feel: FeelVector,
     ranked: list[BoardMatch],
@@ -138,23 +205,18 @@ def suggest_twist(
     fins_now = {current_fin} if current_fin in FIN_LABELS else detect_fins(text)
 
     if current == primary.id:
+        mode = "same"
         base = primary
         exclude = fins_now or _default_fins(base)
-        nxt = next((m for m in ranked[1:] if m.board_id != current), None)
         headline = message(lang, "twist_same", name=board_text(base, lang)["name"]) or (
-            f"いま乗っている{base.name}は、このフィールにちゃんと合っています(答え合わせ)。"
-            "同じ板のまま一捻りするなら、フィンを変えるのが一番手軽です。"
+            f"答え合わせはもう済んでいます。いまの{base.name}が、この瞬間にいちばん合う板です。"
+            "買い替える必要はありません。ここからは、その気持ちよさを深める切り口を。"
         )
         next_board = None
-        if nxt:
-            nb = boards[nxt.board_id]
-            nbt = board_text(nb, lang)
-            next_board = NextBoard(
-                board_id=nb.id,
-                note=message(lang, "twist_next", name=nbt["name"], character=nbt["character"])
-                or f"板ごと変えるなら{nb.name}。同じフィールを別の角度から伸ばせます。{nb.character}。",
-            )
+        discoveries = _discoveries(feel, ranked, boards, base, lang)
     elif current:
+        mode = "current"
+        discoveries = []
         base = boards[current]
         exclude = fins_now or _default_fins(base)
         headline = message(lang, "twist_current", name=board_text(base, lang)["name"],
@@ -164,6 +226,8 @@ def suggest_twist(
         )
         next_board = None
     else:
+        mode = "none"
+        discoveries = []
         base = primary
         exclude = fins_now or _default_fins(base)
         headline = message(lang, "twist_none", name=board_text(primary, lang)["name"]) or (
@@ -172,9 +236,11 @@ def suggest_twist(
         next_board = None
 
     return Twist(
+        mode=mode,
         base_board_id=base.id,
         base_is_current=base.id == current,
         headline=headline,
         fin_ideas=fin_ideas(base, feel, exclude, lang=lang),
         next_board=next_board,
+        discoveries=discoveries,
     )
