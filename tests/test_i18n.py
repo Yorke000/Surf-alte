@@ -157,3 +157,16 @@ def test_placeholder_examples_agree_across_languages():
         picks[lang] = (result["primary"]["id"], result["secondary"]["id"])
         assert result["weak_signal"] is False
     assert picks["ja"] == picks["en"] == picks["zh-TW"] == ("glider", "midlength")
+
+
+def test_chinese_local_lm_terms():
+    """LM Studio (Qwen) で集めた台灣の言い方。評価を下げないものだけ入れた。"""
+    from surf_feel.translate import translate
+    cases = {
+        "glide": "那道浪越滑越遠，一直乘到岸邊",
+        "flow": "轉彎接得很順，一直畫弧",
+        "loose": "板尾很飄，尾很活，一下就甩出去",
+    }
+    for axis, text in cases.items():
+        feel = translate(text, offline=True)
+        assert feel.dominant_axes(1) == [axis], (axis, feel)
