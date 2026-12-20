@@ -141,6 +141,11 @@
     color: var(--sun); margin: 0 0 14px;
   }
   .result-card p { margin: 0 0 10px; }
+  #temper-card { background: linear-gradient(160deg, var(--sun-soft), var(--accent-soft)); }
+  .temper-blend { font-size: .92em; opacity: .85; }
+  .temper-list { margin: 14px 0 0; }
+  .temper-list dt { font-size: .78rem; font-weight: 700; letter-spacing: .08em; color: var(--accent-deep); margin-top: 12px; }
+  .temper-list dd { margin: 4px 0 0; line-height: 1.75; }
   .result-card p:last-child { margin-bottom: 0; }
   .axis-row { display: grid; grid-template-columns: 6.5em 1fr 2.6em; gap: 12px; align-items: center; margin: 10px 0; }
   .axis-label { font-size: .86rem; color: var(--ink); }
@@ -292,6 +297,16 @@
   </form>
 
   <section id="result">
+    <div class="result-card" id="temper-card" hidden>
+      <h2 data-i18n="temper_title">この1本から見える、あなたのサーフ気質</h2>
+      <p class="board-name" id="temper-name"></p>
+      <p id="temper-trait"></p>
+      <p class="temper-blend" id="temper-blend" hidden></p>
+      <dl class="temper-list">
+        <dt data-i18n="temper_when">合う時間と波</dt><dd id="temper-when"></dd>
+        <dt data-i18n="temper_try">次の1本で試すこと</dt><dd id="temper-try"></dd>
+      </dl>
+    </div>
     <div class="result-card">
       <h2 data-i18n="your_feel">あなたのフィール</h2>
       <div id="axes"></div>
@@ -402,6 +417,7 @@ const I18N = {
     fb_comment_ph: "例: ログじゃなくて、もっと動ける板が欲しかった",
     fb_send: "フィードバックを送る", fb_thanks: "ありがとうございます。保存しました。",
     fb_failed: "保存に失敗しました", server_error: "サーバーエラー",
+    temper_title: "この1本から見える、あなたのサーフ気質", temper_when: "合う時間と波", temper_try: "次の1本で試すこと",
     share_title: "この結果をシェア",
     share_hint: "シェアされるのは、板の名前とフィールのグラフだけです。あなたが書いた文章は含まれません。",
     share_native: "共有する", share_copy: "リンクをコピー", share_copied: "コピーしました。",
@@ -437,6 +453,7 @@ const I18N = {
     fb_comment_ph: "e.g. Not a log, I wanted something I could move around more",
     fb_send: "Send feedback", fb_thanks: "Thank you! Your feedback was saved.",
     fb_failed: "Couldn't save your feedback", server_error: "Server error",
+    temper_title: "Your surf temperament, read from this one wave", temper_when: "Your time and waves", temper_try: "Try this on your next wave",
     share_title: "Share this result",
     share_hint: "Only the board name and your feel chart are shared. What you wrote is not included.",
     share_native: "Share", share_copy: "Copy link", share_copied: "Copied.",
@@ -472,6 +489,7 @@ const I18N = {
     fb_comment_ph: "例：不是 Log，我想要更好動的板",
     fb_send: "送出回饋", fb_thanks: "謝謝你！已經保存了。",
     fb_failed: "保存失敗", server_error: "伺服器錯誤",
+    temper_title: "從這一道浪看見的你：衝浪氣質", temper_when: "適合你的時段和浪", temper_try: "下一道浪試試看",
     share_title: "分享這個結果",
     share_hint: "分享出去的只有板型名稱和感覺圖表，不包含你寫的文字。",
     share_native: "分享", share_copy: "複製連結", share_copied: "已複製。",
@@ -650,6 +668,16 @@ function renderResult(data) {
     });
   }
 
+  const tp = data.temperament;
+  $("temper-card").hidden = !tp;
+  if (tp) {
+    $("temper-name").textContent = tp.name;
+    $("temper-trait").textContent = tp.trait;
+    $("temper-blend").textContent = tp.blend;
+    $("temper-blend").hidden = !tp.blend;
+    $("temper-when").textContent = tp.when;
+    $("temper-try").textContent = tp.try;
+  }
   $("feel-summary").textContent = data.feel_summary;
   $("weak-note").hidden = !data.weak_signal;
   $("primary-name").textContent = data.primary.name;
