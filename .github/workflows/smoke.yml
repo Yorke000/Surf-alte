@@ -10,7 +10,7 @@ permissions: {}
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     env:
       BASE: https://surf-feel.onrender.com
     steps:
@@ -22,6 +22,17 @@ jobs:
             test "$code" = "200"
           done
           curl -sS --max-time 30 "$BASE/b/midlength?lang=ja&f=70.50.30.20.60.40" | grep -o '<meta property="og:[a-z]*" content="[^"]*"'
+      - name: Example buttons
+        run: |
+          # デプロイ直後は前の版が返ることがあるので、最大5分待つ
+          for i in $(seq 1 10); do
+            n=$(curl -sS --max-time 90 "$BASE/api/meta?lang=en" | grep -o '"key"' | wc -l)
+            echo "try $i: examples=$n"
+            [ "$n" -ge 5 ] && break
+            sleep 30
+          done
+          test "$n" -ge 5
+          curl -sS --max-time 30 "$BASE/?lang=ja" | grep -c 'id="example-chips"'
       - name: Propose
         run: |
           code=$(curl -sS --max-time 90 -o propose.json -w "%{http_code}" \
