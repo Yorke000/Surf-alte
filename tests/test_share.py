@@ -119,7 +119,7 @@ def test_robots_sitemap_healthz_and_head(public_server):
     url, stats = public_server
     assert b"Sitemap: " in _get(f"{url}/robots.txt")[2]
     sitemap = _get(f"{url}/sitemap.xml")[2].decode("utf-8")
-    assert sitemap.count("<url>") == 4 + len(load_boards()) * len(LANGS)
+    assert sitemap.count("<url>") == 4 + (len(load_boards()) + 1) * len(LANGS)  # 板 + 気質ページ
     assert "/b/log?lang=zh-TW" in sitemap
     import re
 

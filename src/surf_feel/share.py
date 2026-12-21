@@ -232,6 +232,86 @@ def robots_txt(origin: str) -> str:
 def sitemap_xml(origin: str, board_ids: list[str]) -> str:
     urls = [f"{origin}/"] + [f"{origin}/?lang={quote(code)}" for code in LANGS]
     urls += [board_url(origin, bid, code) for bid in board_ids for code in LANGS]
+    urls += [temper_url(origin, code) for code in LANGS]
     body = "".join(f"<url><loc>{escape(u)}</loc></url>" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>'
             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>\n')
+
+
+# ---- 6つのサーフ気質の紹介ページ(/t)。投稿のリンク先と、検索の入口 ----
+
+TEMPER_PAGE_TEXT: dict[str, dict[str, str]] = {
+    "ja": {
+        "title": "6つのサーフ気質 — あなたはどれ？",
+        "eyebrow": "サーフ気質ガイド",
+        "lead": "上達の話ではなく、どんな気持ちよさを求めて海に入っているか。"
+                "「気持ちよかった1本」を書くと、あなたの気質と、合う板・フィンが出てきます。",
+        "when": "合う時間と波",
+        "try": "次の1本で試すこと",
+        "cta": "自分のサーフ気質を見てみる",
+        "cta_lead": "無料・登録なし。1本の感覚を書くだけです。",
+    },
+    "en": {
+        "title": "Six surf temperaments — which one are you?",
+        "eyebrow": "Surf temperament guide",
+        "lead": "Not about getting better, but about the kind of good feeling you paddle out for. "
+                "Describe the best wave you've had and get your temperament, plus the board and fins that fit.",
+        "when": "Your time and waves",
+        "try": "Try this on your next wave",
+        "cta": "Find your surf temperament",
+        "cta_lead": "Free, no sign-up. Just describe one wave.",
+    },
+    "zh-TW": {
+        "title": "六種衝浪氣質 — 你是哪一種？",
+        "eyebrow": "衝浪氣質指南",
+        "lead": "不是在講進步，而是你下水是為了哪一種舒服。"
+                "寫下「最舒服的那一道浪」，就能看到你的氣質，還有適合的板和舵。",
+        "when": "適合你的時段和浪",
+        "try": "下一道浪試試看",
+        "cta": "看看你的衝浪氣質",
+        "cta_lead": "免費、不用註冊。只要寫下一道浪的感覺。",
+    },
+}
+
+
+def temper_url(origin: str, lang: str) -> str:
+    return f"{origin}/t?lang={quote(lang)}"
+
+
+def render_temperament_page(lang: str, origin: str = "") -> str:
+    """6つの気質を並べたページ。見た目はボードページと同じ。"""
+    from .temperament import TYPES
+
+    t = TEMPER_PAGE_TEXT[lang]
+    head = (STATIC_DIR / "board.html").read_text(encoding="utf-8").split("<main>")[0]
+    alternates = "".join(
+        f'<link rel="alternate" hreflang="{code}" href="{escape(temper_url(origin, code))}">'
+        for code in LANGS
+    )
+    fills = {
+        "HTML_LANG": lang, "PAGE_TITLE": f"{t['title']} | surf-feel", "OG_TITLE": t["title"],
+        "DESCRIPTION": t["lead"], "CANONICAL": temper_url(origin, lang),
+        "OG_IMAGE": f"{origin}/og.png",
+    }
+    for key, value in fills.items():
+        head = head.replace("{{" + key + "}}", escape(value))
+    head = head.replace("{{ALTERNATES}}", alternates)
+    cards = "".join(
+        f'<section class="card temper"><h1>{escape(c[lang]["name"])}</h1>'
+        f'<p class="lead">{escape(c[lang]["trait"])}</p>'
+        f'<h2>{escape(t["when"])}</h2><p class="when">{escape(c[lang]["when"])}</p>'
+        f'<h2>{escape(t["try"])}</h2><p class="when">{escape(c[lang]["try_"])}</p></section>'
+        for c in TYPES.values()
+    )
+    cta = escape(f"/?lang={quote(lang)}&ref=temper")
+    return (
+        f'{head}<main><a class="brand" href="/?lang={escape(quote(lang))}">surf-feel</a>'
+        '<div class="banner" aria-hidden="true"></div>'
+        f'<article class="card"><p class="eyebrow">{escape(t["eyebrow"])}</p>'
+        f'<h1>{escape(t["title"])}</h1><p class="lead">{escape(t["lead"])}</p>'
+        f'<a class="cta" href="{cta}">{escape(t["cta"])}</a></article>'
+        f'{cards}'
+        f'<section class="card"><p class="cta-lead">{escape(t["cta_lead"])}</p>'
+        f'<a class="cta" href="{cta}">{escape(t["cta"])}</a></section>'
+        '<footer>surf-feel</footer></main></body></html>\n'
+    )

@@ -53,3 +53,14 @@ def test_shared_page_leads_with_temperament():
     assert html.index(name) < html.index("フィールから見つけた一本")
     guide = render_board_page(boards["log"], boards, "ja", "https://x")
     assert "サーフ気質" not in guide
+
+
+def test_temperament_guide_page_lists_all_six():
+    from surf_feel.share import render_temperament_page, sitemap_xml
+    for lang in LANGS:
+        html = render_temperament_page(lang, "https://x")
+        for axis in AXIS_KEYS:
+            assert TYPES[axis][lang]["name"] in html
+        assert f'href="https://x/t?lang={lang}"' in html
+        assert "{{" not in html
+    assert "https://x/t?lang=zh-TW" in sitemap_xml("https://x", ["log"])

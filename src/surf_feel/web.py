@@ -34,7 +34,8 @@ from .public import (
     MAX_BODY_BYTES, MAX_TEXT_CHARS, GitHubFeedbackStore, RateLimiter, client_key,
 )
 from .share import (
-    encode_feel, parse_feel, render_board_page, render_index, robots_txt, sitemap_xml,
+    encode_feel, parse_feel, render_board_page, render_index, render_temperament_page, robots_txt,
+    sitemap_xml,
 )
 from .stats import Stats, clean_ref, is_bot, referrer_host
 from .twist import FIN_LABELS
@@ -346,6 +347,12 @@ class Handler(BaseHTTPRequestHandler):
             html = render_board_page(board, boards, lang, self._origin(), feel)
             kind = "shareview" if feel is not None else "boardview"
             self._count_view(kind, lang, query, f"{kind}.board.{board.id}")
+            self._send(200, html.encode("utf-8"), "text/html; charset=utf-8")
+        elif path == "/t":  # 6つのサーフ気質の紹介
+            query = self._query()
+            lang = guess_lang(query.get("lang"), self.headers.get("Accept-Language", ""))
+            html = render_temperament_page(lang, self._origin())
+            self._count_view("temperview", lang, query)
             self._send(200, html.encode("utf-8"), "text/html; charset=utf-8")
         elif path == "/robots.txt":
             self._send(200, robots_txt(self._origin()).encode("utf-8"), "text/plain; charset=utf-8")
