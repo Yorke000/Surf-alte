@@ -422,6 +422,7 @@ const I18N = {
     share_hint: "シェアされるのは、板の名前とフィールのグラフだけです。あなたが書いた文章は含まれません。",
     share_native: "共有する", share_copy: "リンクをコピー", share_copied: "コピーしました。",
     share_text: "私のフィールに合う一本は「{name}」でした。あなたは？ #surffeel #サーフィン",
+    share_text_temper: "私のサーフ気質は「{temper}」、合う板は「{name}」でした。あなたは？ #surffeel #サーフィン",
     mode_public: "公開版は簡易翻訳で動いています。精度はみなさんの評価で改善中です",
     mode_offline: "オフラインモード(簡易翻訳+テンプレート生成)で実行しました",
   },
@@ -458,6 +459,7 @@ const I18N = {
     share_hint: "Only the board name and your feel chart are shared. What you wrote is not included.",
     share_native: "Share", share_copy: "Copy link", share_copied: "Copied.",
     share_text: "My feel says: {name}. What's yours? #surffeel #surfing",
+    share_text_temper: "My surf temperament: {temper}. My board: {name}. What's yours? #surffeel #surfing",
     mode_public: "This public version uses a lightweight reader. It's improving with everyone's ratings.",
     mode_offline: "Ran in offline mode (lightweight reader + templates)",
   },
@@ -494,6 +496,7 @@ const I18N = {
     share_hint: "分享出去的只有板型名稱和感覺圖表，不包含你寫的文字。",
     share_native: "分享", share_copy: "複製連結", share_copied: "已複製。",
     share_text: "我的感覺對應的板是「{name}」。你的呢？ #surffeel #衝浪",
+    share_text_temper: "我的衝浪氣質是「{temper}」，適合的板是「{name}」。你的呢？ #surffeel #衝浪",
     mode_public: "公開版使用簡易解讀運作，準確度正靠大家的評價持續改善中",
     mode_offline: "以離線模式(簡易解讀+範本)執行",
   },
@@ -814,7 +817,10 @@ function shareUrl(channel) {
 }
 
 function setupShare(data) {
-  shareInfo = { path: data.share_path, text: t("share_text").replace("{name}", data.primary.name) };
+  const shareText = data.temperament
+    ? t("share_text_temper").replace("{temper}", data.temperament.name).replace("{name}", data.primary.name)
+    : t("share_text").replace("{name}", data.primary.name);
+  shareInfo = { path: data.share_path, text: shareText };
   $("share-copied").hidden = true;
   $("share-native").hidden = !navigator.share;
   const enc = encodeURIComponent;

@@ -49,6 +49,9 @@
   h1 { font-family: var(--serif); font-size: 1.8rem; font-weight: 600; line-height: 1.3; margin: 0 0 12px; text-wrap: balance; }
   h2 { font-size: .82rem; font-weight: 600; color: var(--sub); letter-spacing: .02em; margin: 24px 0 8px; }
   p { margin: 0 0 10px; }
+  .temper { background: linear-gradient(160deg, #fbe3d0, var(--accent-soft)); }
+  .temper h1 { margin-bottom: 8px; }
+  .temper .when { font-size: .92rem; margin: 12px 0 0; }
   .lead { font-family: var(--serif); font-size: 1.04rem; line-height: 1.75; }
   .axis-row { display: grid; grid-template-columns: 6.5em 1fr 2.6em; gap: 12px; align-items: center; margin: 10px 0; }
   .axis-label { font-size: .86rem; }
@@ -77,6 +80,7 @@
   <a class="brand" href="{{HOME_URL}}">surf-feel</a>
   <div class="banner" aria-hidden="true"></div>
 
+  {{TEMPER}}
   <article class="card">
     <p class="eyebrow">{{EYEBROW}}</p>
     <h1>{{NAME}}</h1>

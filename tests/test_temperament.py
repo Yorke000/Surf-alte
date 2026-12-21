@@ -40,3 +40,16 @@ def test_pipeline_returns_card_in_the_page_language():
     zh = run_pipeline({"text": text, "lang": "zh-TW"}, offline=True)["temperament"]
     assert ja and zh and ja["key"] == zh["key"]
     assert zh["name"] == TYPES[zh["key"]]["zh-TW"]["name"] != ja["name"]
+
+
+def test_shared_page_leads_with_temperament():
+    from surf_feel.dictionary import load_boards
+    from surf_feel.share import render_board_page
+    boards = load_boards()
+    feel = [0.4, 0.2, 0.3, 0.1, 0.1, 0.98]  # 静けさがいちばん強い
+    html = render_board_page(boards["log"], boards, "ja", "https://x", feel)
+    name = TYPES["stillness"]["ja"]["name"]
+    assert f"私のサーフ気質は「{name}」" in html
+    assert html.index(name) < html.index("フィールから見つけた一本")
+    guide = render_board_page(boards["log"], boards, "ja", "https://x")
+    assert "サーフ気質" not in guide

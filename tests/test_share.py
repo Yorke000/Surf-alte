@@ -72,8 +72,9 @@ def test_every_board_has_a_preview_image_in_every_language():
 
 def test_board_page_in_each_language():
     boards = load_boards()
-    for lang, word in (("ja", "自分のフィールでも試す"), ("en", "Try it with your own feel"),
-                       ("zh-TW", "用你的感覺試試")):
+    # シェアされた結果のページは、気質を見に来てもらう誘い文句になる
+    for lang, word in (("ja", "自分のサーフ気質も見てみる"), ("en", "Find your own surf temperament"),
+                       ("zh-TW", "看看你的衝浪氣質")):
         html = render_board_page(boards["midlength"], boards, lang, "https://s.example.com",
                                  [0.7, 0.5, 0.3, 0.2, 0.6, 0.4])
         assert word in html
@@ -102,7 +103,7 @@ def test_share_page_routes(public_server):
     url, _ = public_server
     status, headers, body = _get(f"{url}/b/midlength?lang=en&f=70.50.30.20.60.40&ref=s-x")
     html = body.decode("utf-8")
-    assert status == 200 and "My feel says: Midlength" in html
+    assert status == 200 and "My board: Midlength" in html and "My surf temperament:" in html
     status, headers, body = _get(f"{url}/og/midlength.en.png")
     assert headers["Content-Type"] == "image/png" and body[:4] == b"\x89PNG"
     status, headers, body = _get(f"{url}/og/nosuchboard.en.png")  # なければ共通の画像

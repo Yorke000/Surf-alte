@@ -18,12 +18,17 @@ from urllib.parse import quote
 from .axes import AXIS_KEYS
 from .dictionary import Board
 from .i18n import LANGS, axis_label, board_text
+from .models import FeelVector
+from .temperament import read_temperament
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 TEXT: dict[str, dict[str, str]] = {
     "ja": {
         "site": "surf-feel — フィールからボードを選ぶ",
+        "eyebrow_temper": "この人のサーフ気質",
+        "og_temper": "私のサーフ気質は「{temper}」。合う板は「{name}」でした",
+        "cta_temper": "自分のサーフ気質も見てみる",
         "eyebrow_shared": "フィールから見つけた一本",
         "eyebrow_guide": "ボードガイド",
         "feel_shared": "この一本にたどり着いたフィール",
@@ -38,6 +43,9 @@ TEXT: dict[str, dict[str, str]] = {
     },
     "en": {
         "site": "surf-feel — find your board by feel",
+        "eyebrow_temper": "Their surf temperament",
+        "og_temper": "My surf temperament: {temper}. My board: {name}",
+        "cta_temper": "Find your own surf temperament",
         "eyebrow_shared": "A board found by feel",
         "eyebrow_guide": "Board guide",
         "feel_shared": "The feel that led here",
@@ -52,6 +60,9 @@ TEXT: dict[str, dict[str, str]] = {
     },
     "zh-TW": {
         "site": "surf-feel — 用感覺找衝浪板",
+        "eyebrow_temper": "這個人的衝浪氣質",
+        "og_temper": "我的衝浪氣質是「{temper}」，適合的板是「{name}」",
+        "cta_temper": "看看你的衝浪氣質",
         "eyebrow_shared": "用感覺找到的那塊板",
         "eyebrow_guide": "板型指南",
         "feel_shared": "找到這塊板的感覺",
@@ -101,6 +112,10 @@ def render_board_page(
     shared = feel is not None
     values = feel if shared else board.feel.as_list()
     og_title = (t["og_shared"] if shared else t["og_guide"]).format(name=bt["name"])
+    # シェアされた結果なら、板より先に「サーフ気質」を見せる(人は板より自分の話をシェアしたい)
+    temper = read_temperament(FeelVector(**dict(zip(AXIS_KEYS, values))), lang) if shared else None
+    if temper:
+        og_title = t["og_temper"].format(temper=temper["name"], name=bt["name"])
     description = f"{bt['character']}{t['sep']}{t['cta_lead']}"
 
     bars = "".join(
@@ -132,7 +147,7 @@ def render_board_page(
         "FIN_LABEL": t["fin"],
         "FIN_SETUP": bt["fin_setup"],
         "FIN_REASON": bt["fin_reason"],
-        "CTA": t["cta"],
+        "CTA": t["cta_temper"] if temper else t["cta"],
         "CTA_LEAD": t["cta_lead"],
         "CTA_URL": f"/?lang={quote(lang)}&ref={ref}",
         "HOME_URL": f"/?lang={quote(lang)}",
@@ -142,7 +157,14 @@ def render_board_page(
     for key, value in fills.items():
         html = html.replace("{{" + key + "}}", escape(value))
     # ここから下は、上でエスケープ済みの部品を組み立てたもの
-    return (html.replace("{{BARS}}", bars).replace("{{OTHERS}}", others)
+    temper_html = ""
+    if temper:
+        temper_html = (
+            f'<section class="card temper"><p class="eyebrow">{escape(t["eyebrow_temper"])}</p>'
+            f'<h1>{escape(temper["name"])}</h1><p class="lead">{escape(temper["trait"])}</p>'
+            f'<p class="when">{escape(temper["when"])}</p></section>'
+        )
+    return (html.replace("{{BARS}}", bars).replace("{{TEMPER}}", temper_html).replace("{{OTHERS}}", others)
             .replace("{{ALTERNATES}}", alternates))
 
 
