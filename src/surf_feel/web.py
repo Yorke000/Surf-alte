@@ -300,7 +300,8 @@ class Handler(BaseHTTPRequestHandler):
         if is_bot(self.headers.get("User-Agent", "")):
             st.hit(f"bot.{kind}")
             return
-        ref = clean_ref(query.get("ref"))
+        # Threads のプロフィールのリンクには utm_source=threads が付く。?ref= が無ければそれを使う
+        ref = clean_ref(query.get("ref")) or clean_ref(query.get("utm_source"))
         src = referrer_host(self.headers.get("Referer", ""),
                             self.headers.get("X-Forwarded-Host") or self.headers.get("Host") or "")
         source = f"{kind}.ref.{ref}" if ref else f"{kind}.from.{src}" if src else f"{kind}.direct"

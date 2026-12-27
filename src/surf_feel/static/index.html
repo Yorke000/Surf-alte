@@ -518,9 +518,10 @@ function detectLang() {
   return "en";  // 日本語・中国語以外の人には英語で見せる
 }
 
-// どの経路(?ref=...)から来たか。提案や評価と一緒に送り、経路ごとの効果を数える
+// どの経路(?ref=... か ?utm_source=...)から来たか。提案や評価と一緒に送り、経路ごとの効果を数える
 function detectRef() {
-  let ref = new URLSearchParams(location.search).get("ref") || "";
+  const params = new URLSearchParams(location.search);
+  let ref = params.get("ref") || params.get("utm_source") || "";
   try {
     if (ref) sessionStorage.setItem("surf-feel-ref", ref);
     else ref = sessionStorage.getItem("surf-feel-ref") || "";

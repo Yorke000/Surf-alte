@@ -148,6 +148,15 @@ def test_views_are_counted_by_source(public_server):
     assert c["visitor"] == 1  # 同じ接続元は1人
 
 
+def test_utm_source_counts_as_ref(public_server):
+    url, stats = public_server
+    _get(f"{url}/?utm_source=threads")
+    _get(f"{url}/?ref=th-ja&utm_source=threads")
+    _get(f"{url}/?utm_source=%3Cscript%3E")
+    c = _counts(stats)
+    assert c["view.ref.threads"] == 1 and c["view.ref.th-ja"] == 1 and c["view.direct"] == 1
+
+
 def test_actions_are_counted(public_server, monkeypatch):
     url, stats = public_server
     text = "ハイラインをただ走ってるだけで最高だった。トリムが決まる感じ"
