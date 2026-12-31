@@ -43,6 +43,22 @@ def guess_lang(explicit: object = "", accept_language: str = "") -> str:
             return "en"
     return "en"
 
+def detect_lang(text: str) -> str:
+    """自由記述そのものの言語を判定する(CLI の --lang auto 用)。
+
+    ひらがな・カタカナがあれば日本語、漢字だけなら繁体字中国語、英字だけなら英語。
+    どれでもなければ日本語。
+    """
+    s = str(text or "")
+    if any("\u3040" <= c <= "\u30ff" for c in s):
+        return "ja"
+    if any("\u3400" <= c <= "\u9fff" for c in s):
+        return "zh-TW"
+    if any(c.isascii() and c.isalpha() for c in s):
+        return "en"
+    return DEFAULT_LANG
+
+
 AXIS_LABELS: dict[str, dict[str, str]] = {
     "en": {
         "glide": "Glide", "flow": "Flow", "hold": "Hold",
@@ -87,6 +103,18 @@ MESSAGES: dict[str, dict[str, str]] = {
         "err_too_long": "Please keep it under {n} characters.",
         "err_board": "Unknown board.",
         "err_fin": "Unknown fin setup.",
+        "cli_feel_title": "Your feel",
+        "cli_primary": "First pick: {name}",
+        "cli_secondary": "Second pick: {name}",
+        "cli_usage": "Which one, when",
+        "cli_twist": "One more step",
+        "label_fin": "Fins",
+        "label_volume": "Volume",
+        "label_length": "Length",
+        "label_width": "Width",
+        "label_thickness": "Thickness",
+        "label_next_board": "Next board",
+        "label_fin_idea": "Fin",
     },
     "zh-TW": {
         "feel_summary": "你這次乘浪的核心是{a}和{b}。正是這個組合，造就了你最舒服的那一刻。",
@@ -106,6 +134,18 @@ MESSAGES: dict[str, dict[str, str]] = {
         "err_too_long": "請在 {n} 個字以內描述。",
         "err_board": "未知的板型。",
         "err_fin": "未知的舵設定。",
+        "cli_feel_title": "你的衝浪感受",
+        "cli_primary": "第一推薦：{name}",
+        "cli_secondary": "第二推薦：{name}",
+        "cli_usage": "怎麼搭配",
+        "cli_twist": "再往前一步",
+        "label_fin": "舵",
+        "label_volume": "建議浮力",
+        "label_length": "長度",
+        "label_width": "寬度",
+        "label_thickness": "厚度",
+        "label_next_board": "下一塊板",
+        "label_fin_idea": "舵",
     },
 }
 

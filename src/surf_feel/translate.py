@@ -203,13 +203,23 @@ def is_weak_signal(feel: FeelVector) -> bool:
     return max(values) - min(values) < WEAK_SIGNAL_SPREAD
 
 
+def _looks_english(text: str) -> bool:
+    """英字だけで書かれた記述か(辞書の日本語表現と混ぜないための判定)。"""
+    s = str(text or "")
+    if any("\u3040" <= c <= "\u30ff" or "\u3400" <= c <= "\u9fff" for c in s):
+        return False
+    return any(c.isascii() and c.isalpha() for c in s)
+
+
 def translate_heuristic(text: str, vocab: list[VocabEntry] | None = None) -> FeelVector:
     """キーワード + 語彙辞書による簡易翻訳。テスト・オフライン動作用。
 
     語彙辞書が育つほど(蒸留・フィードバック)、オフライン翻訳の精度も上がる。
+    ただし辞書の表現は日本語(と漢字)なので、英語の記述には混ぜない
+    (文字n-gram が意味のない一致になり、フィールが崩れる)。
     """
     scores = _keyword_scores(text)
-    if vocab:
+    if vocab and not _looks_english(text):
         vs = _vocab_scores(text, vocab)
         if vs:
             scores = {

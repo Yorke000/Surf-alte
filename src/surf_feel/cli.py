@@ -13,10 +13,14 @@ from __future__ import annotations
 
 import argparse
 import sys
+import unicodedata
 
-from .axes import AXIS_INFO, AXIS_KEYS
+from .axes import AXIS_KEYS
 from .credentials import has_credentials
 from .dictionary import load_boards, load_vocab
+from .i18n import (
+    DEFAULT_LANG, LANGS, axis_label, board_text, detect_lang, localize_range, message,
+)
 from .match import rank_boards
 from .models import Proposal, RiderProfile
 from .propose import build_proposal
@@ -29,45 +33,70 @@ def _bar(value: float, width: int = 20) -> str:
     return "█" * filled + "░" * (width - filled)
 
 
-def render(proposal: Proposal, boards) -> str:
+def _width(text: str) -> int:
+    """画面に出るときの幅(全角は2桁)を数える。"""
+    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in text)
+
+
+def _pad(text: str, columns: int) -> str:
+    return text + " " * max(0, columns - _width(text))
+
+
+def _row(label: str, value: str) -> str:
+    return f"  {_pad(label, 12)}: {value}"
+
+
+def render(proposal: Proposal, boards, lang: str = DEFAULT_LANG) -> str:
+    def t(key: str, ja: str, **kwargs) -> str:
+        m = message(lang, key, **kwargs)
+        if m:
+            return m
+        return ja.format(**kwargs) if kwargs else ja
+
     p = boards[proposal.primary_board_id]
     s = boards[proposal.secondary_board_id]
+    p_name = board_text(p, lang)["name"]
+    s_name = board_text(s, lang)["name"]
     d = proposal.dimensions
+    sep = "・" if lang == DEFAULT_LANG else ", "
 
     lines = []
     lines.append("")
-    lines.append("━━━ あなたのフィール ━━━")
+    lines.append(f"━━━ {t('cli_feel_title', 'あなたのフィール')} ━━━")
     for k in AXIS_KEYS:
         v = getattr(proposal.feel_vector, k)
-        lines.append(f"  {AXIS_INFO[k]['label']:　<6} {_bar(v)} {v:.2f}")
+        lines.append(f"  {_pad(axis_label(k, lang), 12)} {_bar(v)} {v:.2f}")
     lines.append("")
     lines.append(proposal.feel_summary)
     lines.append("")
-    lines.append(f"━━━ 第1候補: {p.name} ━━━")
+    lines.append(f"━━━ {t('cli_primary', '第1候補: {name}', name=p_name)} ━━━")
     lines.append(proposal.primary_reason)
     lines.append("")
-    lines.append(f"  フィン      : {proposal.fin_setup}")
-    lines.append(f"  推奨ボリューム: {d.volume_min_l}〜{d.volume_max_l} L")
-    lines.append(f"  長さ        : {d.length_range}")
-    lines.append(f"  幅          : {d.width_range}")
-    lines.append(f"  厚み        : {d.thickness_range}")
+    lines.append(_row(t("label_fin", "フィン"), proposal.fin_setup))
+    lines.append(_row(
+        t("label_volume", "推奨ボリューム"),
+        localize_range(f"{d.volume_min_l}〜{d.volume_max_l} L", lang),
+    ))
+    lines.append(_row(t("label_length", "長さ"), localize_range(d.length_range, lang)))
+    lines.append(_row(t("label_width", "幅"), localize_range(d.width_range, lang)))
+    lines.append(_row(t("label_thickness", "厚み"), localize_range(d.thickness_range, lang)))
     lines.append("")
-    lines.append(f"━━━ 第2候補: {s.name} ━━━")
+    lines.append(f"━━━ {t('cli_secondary', '第2候補: {name}', name=s_name)} ━━━")
     lines.append(proposal.secondary_reason)
     lines.append("")
-    lines.append("━━━ 使い分け ━━━")
+    lines.append(f"━━━ {t('cli_usage', '使い分け')} ━━━")
     lines.append(proposal.usage_note)
     lines.append("")
-    t = proposal.twist
-    if t:
-        lines.append("━━━ 一捻り ━━━")
-        lines.append(t.headline)
-        for idea in t.fin_ideas:
-            lean = f"(→ {'・'.join(idea.leans)})" if idea.leans else ""
-            lines.append(f"  フィン: {idea.setup} {lean}")
+    tw = proposal.twist
+    if tw:
+        lines.append(f"━━━ {t('cli_twist', '一捻り')} ━━━")
+        lines.append(tw.headline)
+        for idea in tw.fin_ideas:
+            lean = f"(→ {sep.join(idea.leans)})" if idea.leans else ""
+            lines.append(f"  {t('label_fin_idea', 'フィン')}: {idea.setup} {lean}")
             lines.append(f"    {idea.note}")
-        if t.next_board:
-            lines.append(f"  次の一本: {t.next_board.note}")
+        if tw.next_board:
+            lines.append(f"  {t('label_next_board', '次の一本')}: {tw.next_board.note}")
         lines.append("")
     return "\n".join(lines)
 
@@ -112,6 +141,10 @@ def main(argv: list[str] | None = None) -> int:
         "--offline", action="store_true",
         help="Claude API を使わずに動かす(簡易翻訳+テンプレート生成)",
     )
+    parser.add_argument(
+        "--lang", choices=["auto", *LANGS], default="auto",
+        help="出力の言語。auto は自由記述の言語に合わせる(既定)",
+    )
     args = parser.parse_args(argv)
 
     if args.text:
@@ -131,13 +164,15 @@ def main(argv: list[str] | None = None) -> int:
     boards = load_boards()
     vocab = load_vocab()
 
+    lang = args.lang if args.lang != "auto" else detect_lang(text)
+
     feel = translate(text, offline=offline, vocab=vocab)
     ranked = rank_boards(feel, boards, vocab, profile=profile, text=text)
     proposal = build_proposal(
         text, feel, ranked, boards, profile, offline=offline,
-        current_board=args.board, current_fin=args.fin,
+        current_board=args.board, current_fin=args.fin, lang=lang,
     )
-    print(render(proposal, boards))
+    print(render(proposal, boards, lang))
     return 0
 
 

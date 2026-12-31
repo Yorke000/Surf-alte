@@ -180,3 +180,41 @@ def test_english_trick_names_in_chinese_count_once():
                    ("就是 trim", "just trim")):
         assert _keyword_scores(zh) == _keyword_scores(en), zh
     assert _keyword_scores("大きなラウンドハウスカットバック")["flow"] >= 0.6
+
+
+def test_detect_lang():
+    from surf_feel.i18n import detect_lang
+
+    assert detect_lang("頭サイズでハイラインをただ走ってた") == "ja"
+    assert detect_lang("在底部轉向時加速，板邊穩穩咬住") == "zh-TW"
+    assert detect_lang("ran the high line forever") == "en"
+    assert detect_lang("") == "ja"
+    assert detect_lang("123 456") == "ja"
+
+
+def test_english_text_does_not_blend_japanese_vocab():
+    # 辞書の表現は日本語。英語の記述に文字n-gramで当てると意味のない一致になるので混ぜない
+    from surf_feel.dictionary import load_vocab
+    from surf_feel.translate import translate_heuristic
+
+    text = "The glide off the bottom turn was unreal, I just wanted to run the high line forever"
+    assert translate_heuristic(text, vocab=load_vocab()) == translate_heuristic(text)
+
+
+def test_cli_speaks_the_language_of_the_text(capsys):
+    from surf_feel.cli import main
+
+    code = main(["--text", "Kept gliding down the line, the rail locked in the whole way", "--offline"])
+    assert code == 0
+    out = capsys.readouterr().out
+    assert "Your feel" in out and "First pick" in out
+    assert "「" not in out  # 日本語の語彙は引用しない
+
+
+def test_cli_lang_can_be_forced(capsys):
+    from surf_feel.cli import main
+
+    code = main(["--text", "在底部轉向時加速，板邊穩穩咬住", "--offline", "--lang", "en"])
+    assert code == 0
+    out = capsys.readouterr().out
+    assert "Your feel" in out and "第二推薦" not in out

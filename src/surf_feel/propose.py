@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 
 from .axes import AXIS_INFO, AXIS_KEYS
 from .dictionary import Board
-from .i18n import DEFAULT_LANG, axis_label, board_text, message
+from .i18n import DEFAULT_LANG, axis_label, board_text, detect_lang, message
 from .models import BoardMatch, FeelVector, Proposal, RiderProfile
 from .twist import suggest_twist
 from .volume import recommend_dimensions
@@ -122,13 +122,18 @@ def _narrative_offline(
     secondary: BoardMatch,
     boards: dict[str, Board],
     lang: str = DEFAULT_LANG,
+    text: str = "",
 ) -> _Narrative:
     """テンプレートベースの組み立て。辞書語彙 + ボードカタログの記述を使う。"""
     if lang != DEFAULT_LANG:
         return _narrative_offline_i18n(feel, primary, secondary, boards, lang)
     p, s = boards[primary.board_id], boards[secondary.board_id]
     dom = [AXIS_INFO[k]["label"] for k in feel.dominant_axes(2)]
-    hits = [e.expression for e in primary.matched_expressions[:2]]
+    # 辞書の語彙は日本語。英語・中国語の記述に日本語の表現を引くと意味がずれるので引用しない
+    if detect_lang(text) == "ja":
+        hits = [e.expression for e in primary.matched_expressions[:2]]
+    else:
+        hits = []
     hit_text = "「" + "」「".join(hits) + "」" if hits else "その感覚"
 
     return _Narrative(
@@ -183,7 +188,7 @@ def build_proposal(
 ) -> Proposal:
     primary, secondary = ranked[0], ranked[1]
     if offline:
-        narrative = _narrative_offline(feel, primary, secondary, boards, lang)
+        narrative = _narrative_offline(feel, primary, secondary, boards, lang, text=user_text)
     else:
         context = _build_context(feel, primary, secondary, boards, profile)
         narrative = _narrative_with_claude(context, user_text, model, lang)
