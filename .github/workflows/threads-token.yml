@@ -1,0 +1,30 @@
+# Threads のアクセストークンを、切れる前に更新する(月1回)。
+#
+# 長期トークンは60日で切れる。毎月20日 09:00(JST)に更新して、Secrets を書き換える。
+# Secrets の書き換えには、secrets を編集できる Personal Access Token を GH_PAT として置く。
+# GH_PAT が無いときは、このジョブは何もせずに終わる(その場合はアプリ画面で手で更新する)。
+name: threads-token
+
+on:
+  schedule:
+    - cron: "0 0 20 * *"   # 日本時間 20日 09:00
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PyNaCl を入れる(Secrets の暗号化に使う)
+        run: pip install --quiet pynacl
+
+      - name: トークンを更新する
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 tools/threads/refresh.py

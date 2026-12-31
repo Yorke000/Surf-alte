@@ -1,0 +1,68 @@
+# Threads への定期投稿。queue.json の先頭1本を、1回の実行につき1本だけ出す。
+#
+# 時刻は UTC。日本時間で 08:17 / 12:23 / 21:37。毎時0分は GitHub 側が混むので避けている
+# (定期実行は数分遅れることがあり、混んでいると飛ぶこともある。keepalive.yml の実測メモを参照)。
+#
+# 投稿したら queue.json と log.jsonl をコミットして戻す。次の実行はその続きから出す。
+# 文面はこの公開リポジトリに載る(投稿したあと公開されるものなので同じ)。
+#
+# 必要な Secrets:
+#   THREADS_USER_ID / THREADS_ACCESS_TOKEN
+name: threads-post
+
+on:
+  schedule:
+    - cron: "17 23 * * *"   # 日本時間 08:17
+    - cron: "23 3 * * *"    # 日本時間 12:23
+    - cron: "37 12 * * *"   # 日本時間 21:37
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "投稿せず、検査とプレビューだけする"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 投稿待ちを一覧する
+        run: python3 tools/threads/post.py --list
+
+      - name: 1本出す
+        env:
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          # 手動実行でチェックを入れたときだけ dry-run。定期実行は DRY_RUN が空なので投稿する
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/threads/post.py --dry-run
+          else
+            python3 tools/threads/post.py
+          fi
+
+      - name: 結果を戻す
+        # 投稿に失敗したときも、理由を log.jsonl に残して戻す
+        if: always()
+        run: |
+          touch tools/threads/log.jsonl
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "surf-feel bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add tools/threads/queue.json tools/threads/log.jsonl
+          git commit -m "Threads: 投稿1本(自動)"
+          git push
