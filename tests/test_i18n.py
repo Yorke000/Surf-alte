@@ -218,3 +218,19 @@ def test_cli_lang_can_be_forced(capsys):
     assert code == 0
     out = capsys.readouterr().out
     assert "Your feel" in out and "第二推薦" not in out
+
+
+def test_taiwan_colloquialisms_map_to_the_right_axis():
+    # 台灣的口語(2026-12-31 追加)。訳語ではなく、海で使う言い方のまま軸が決まること
+    from surf_feel.translate import translate_heuristic
+
+    cases = {
+        "glide": "板子很會跑，划兩下就出去，衝很遠",
+        "flow": "換邊很順，轉彎接轉彎，沒有頓點",
+        "hold": "板邊咬得住，貼著浪壁不會晃，穩穩的",
+        "loose": "尾巴很活，甩得開，放得很鬆",
+        "response": "一踩就轉，反應很快，切上去很俐落",
+        "stillness": "交給浪就好，什麼都不用做，很安靜",
+    }
+    for axis, text in cases.items():
+        assert translate_heuristic(text).dominant_axes(1) == [axis], (axis, text)
