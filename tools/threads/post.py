@@ -5,21 +5,27 @@ queue.json の先頭の1本を、Threads API で出す。
 
 API の流れは2段階: コンテナを作る → 公開する。コンテナは24時間で失効する。
 
+同じ文面を2回出さないための決まり:
+  - 出す前に自分の最近の投稿を読み、同じ文面があれば「出せている」とみなす(読めなければ出さない)。
+  - 公開できたか分からないまま終わったら、コンテナの ID を queue に残し、次の回はそれを公開し直す
+    (公開済みのコンテナをもう一度公開しても、同じ投稿の ID が返るだけで増えない)。
+
 使い方:
     python tools/threads/post.py --list          # 投稿待ちを見る(API を叩かない)
     python tools/threads/post.py --dry-run       # 検査とプレビューだけ
     python tools/threads/post.py                 # 1本出す(環境変数が必要)
-    python tools/threads/post.py --add "文面"     # 投稿待ちに足す
+    python tools/threads/post.py --add "文面" --topic サーフィン   # 投稿待ちに足す
     python tools/threads/post.py --check         # 残りの投稿枠を見る
 
 環境変数:
-    THREADS_USER_ID         Threads のユーザーID
+    THREADS_USER_ID         Threads のユーザーID(省略可。無ければトークンから調べる)
     THREADS_ACCESS_TOKEN    アクセストークン(60日で切れる。refresh.py で更新)
 """
 
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import re
@@ -39,6 +45,8 @@ LOG_PATH = HERE / "log.jsonl"
 MAX_CHARS = 500      # 本文は 500 文字まで(絵文字は UTF-8 のバイト数で数える)
 MAX_LINKS = 5        # 1投稿に置けるリンクは5本まで
 DAILY_LIMIT = 250    # 24時間で API から出せる投稿数(プロフィール単位)
+MAX_TOPIC = 50       # トピックは1〜50文字。「.」と「&」は使えない
+RECENT_POSTS = 50    # 同じ文面が出ていないか見るために読む、自分の最近の投稿の数
 CONTAINER_WAIT = 120  # 公開できるようになるまで待つ上限(秒)
 
 
@@ -76,6 +84,13 @@ def validate(post: dict) -> list[str]:
     links = count_links(text)
     if links > MAX_LINKS:
         errors.append(f"リンクが {MAX_LINKS} 本を超えています({links} 本)")
+    topic = post.get("topic")
+    if topic is not None:
+        topic = str(topic).strip()
+        if not 1 <= len(topic) <= MAX_TOPIC:
+            errors.append(f"トピックは 1〜{MAX_TOPIC} 文字です({len(topic)} 文字)")
+        if "." in topic or "&" in topic:
+            errors.append("トピックに「.」と「&」は使えません")
     return errors
 
 
@@ -96,10 +111,25 @@ def _fetch_json(method: str, url: str, params: dict | None = None) -> dict:
         raise ThreadsError(_scrub(f"HTTP {e.code}: {body[:300]}")) from None
     except urllib.error.URLError as e:
         raise ThreadsError(_scrub(f"接続できません: {e.reason}")) from None
+    except (OSError, http.client.HTTPException) as e:
+        # 応答を読む途中の時間切れや切断。相手側では処理が済んでいることがある
+        raise ThreadsError(_scrub(f"応答が途中で切れました: {e}")) from None
     try:
         return json.loads(body)
     except json.JSONDecodeError:
         raise ThreadsError(_scrub(f"JSON ではない応答: {body[:300]}")) from None
+
+
+def resolve_user_id(token: str) -> str:
+    """設定された ID を使う。無ければトークンの持ち主の ID を API で調べる。"""
+    user_id = os.environ.get("THREADS_USER_ID", "").strip()
+    if user_id:
+        return user_id
+    got = _fetch_json("GET", f"{API}/me?" + urllib.parse.urlencode(
+        {"fields": "id,username", "access_token": token}))
+    if not got.get("id"):
+        raise ThreadsError(_scrub(f"ユーザーIDを調べられませんでした: {got}"))
+    return str(got["id"])
 
 
 def quota(user_id: str, token: str) -> dict:
@@ -114,20 +144,45 @@ def quota(user_id: str, token: str) -> dict:
     }
 
 
-def create_container(user_id: str, token: str, text: str) -> str:
-    got = _fetch_json("POST", f"{API}/{user_id}/threads", {
-        "media_type": "TEXT",
-        "text": text,
-        "access_token": token,
-    })
+def _same_text(a: str, b: str) -> bool:
+    return "".join((a or "").split()) == "".join((b or "").split())
+
+
+def find_posted(user_id: str, token: str, text: str) -> str | None:
+    """同じ文面が最近の自分の投稿にあれば、その ID を返す。"""
+    got = _fetch_json("GET", f"{API}/{user_id}/threads?" + urllib.parse.urlencode(
+        {"fields": "id,text", "limit": RECENT_POSTS, "access_token": token}))
+    rows = got.get("data")
+    if not isinstance(rows, list):
+        raise ThreadsError(_scrub(f"最近の投稿を読めませんでした: {got}"))
+    for row in rows:
+        if _same_text(row.get("text", ""), text):
+            return str(row["id"])
+    return None
+
+
+def create_container(user_id: str, token: str, text: str, topic: str | None = None) -> str:
+    params = {"media_type": "TEXT", "text": text, "access_token": token}
+    if topic:
+        params["topic_tag"] = topic
+    got = _fetch_json("POST", f"{API}/{user_id}/threads", params)
     container_id = got.get("id")
     if not container_id:
         raise ThreadsError(_scrub(f"コンテナを作れませんでした: {got}"))
     return str(container_id)
 
 
+def container_status(token: str, container_id: str) -> str:
+    got = _fetch_json("GET", f"{API}/{container_id}?" + urllib.parse.urlencode(
+        {"fields": "status,error_message", "access_token": token}))
+    return str(got.get("status", ""))
+
+
 def publish(user_id: str, token: str, container_id: str) -> str:
-    """コンテナを公開する。すぐ公開できないことがあるので、少し粘る。"""
+    """コンテナを公開する。すぐ公開できないことがあるので、少し粘る。
+
+    同じコンテナなら何度公開しても投稿は1本なので、応答が切れたときもそのまま試し直す。
+    """
     last: Exception | None = None
     waited = 0
     while waited <= CONTAINER_WAIT:
@@ -197,23 +252,39 @@ def post_one(post: dict, *, dry_run: bool = False) -> str | None:
         raise ThreadsError("; ".join(errors))
 
     text = post["text"].strip()
+    topic = str(post.get("topic") or "").strip() or None
     if dry_run:
-        print(f"[dry-run] {post.get('id', '')}: {_effective_len(text)} 文字 / リンク {count_links(text)} 本")
+        print(f"[dry-run] {post.get('id', '')}: {_effective_len(text)} 文字 / リンク {count_links(text)} 本"
+              f" / トピック {topic or 'なし'}")
         print(text)
         return None
 
-    user_id = os.environ.get("THREADS_USER_ID", "").strip()
     token = os.environ.get("THREADS_ACCESS_TOKEN", "").strip()
-    if not user_id or not token:
-        raise ThreadsError("THREADS_USER_ID と THREADS_ACCESS_TOKEN が要ります")
+    if not token:
+        raise ThreadsError("THREADS_ACCESS_TOKEN が要ります")
+    user_id = resolve_user_id(token)
 
     q = quota(user_id, token)
     if q["used"] >= DAILY_LIMIT:
         raise ThreadsError(f"投稿枠が残っていません({q['used']}/{q['total']})")
     print(f"投稿枠: {q['used']}/{q['total']} 使用済み")
 
-    container_id = create_container(user_id, token, text)
-    print(f"コンテナ: {container_id}")
+    already = find_posted(user_id, token, text)
+    if already:
+        print(f"同じ文面がすでに出ています。出さずに済みにします: {already}")
+        return already
+
+    container_id = post.get("container_id")
+    if container_id:
+        # 前の回の続き。失効・失敗がはっきりしているときだけ作り直す
+        status = container_status(token, container_id)
+        print(f"前の回のコンテナ: {container_id} ({status})")
+        if status in ("EXPIRED", "ERROR"):
+            container_id = None
+    if not container_id:
+        container_id = create_container(user_id, token, text, topic)
+        post["container_id"] = container_id  # 失敗しても main が queue に残す
+        print(f"コンテナ: {container_id}")
     thread_id = publish(user_id, token, container_id)
     print(f"公開: {thread_id}")
     return thread_id
@@ -227,6 +298,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--list", action="store_true", help="投稿待ちを一覧する")
     parser.add_argument("--check", action="store_true", help="残りの投稿枠を見る")
     parser.add_argument("--add", metavar="TEXT", help="投稿待ちに1本足す")
+    parser.add_argument("--topic", help="--add と一緒に使う。付けるトピック(1つ)")
     parser.add_argument("--queue", default=str(QUEUE_PATH), help="queue のパス")
     args = parser.parse_args(argv)
 
@@ -239,6 +311,8 @@ def main(argv: list[str] | None = None) -> int:
             print("文面が空です", file=sys.stderr)
             return 2
         post = {"id": _next_id(data), "text": text, "status": "pending"}
+        if args.topic is not None:
+            post["topic"] = args.topic.strip()
         errors = validate(post)
         if errors:
             print("投稿できません: " + "; ".join(errors), file=sys.stderr)
@@ -255,16 +329,22 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         for p in posts:
             text = (p.get("text") or "").replace("\n", " / ")
-            print(f"{p.get('id', '?')}: {_effective_len(p.get('text') or '')}文字 {text[:60]}")
+            print(f"{p.get('id', '?')}: {_effective_len(p.get('text') or '')}文字"
+                  f" [{p.get('topic') or 'トピックなし'}] {text[:60]}")
         return 0
 
     if args.check:
-        user_id = os.environ.get("THREADS_USER_ID", "").strip()
         token = os.environ.get("THREADS_ACCESS_TOKEN", "").strip()
-        if not user_id or not token:
-            print("THREADS_USER_ID と THREADS_ACCESS_TOKEN が要ります", file=sys.stderr)
+        if not token:
+            print("THREADS_ACCESS_TOKEN が要ります", file=sys.stderr)
             return 2
-        q = quota(user_id, token)
+        try:
+            user_id = resolve_user_id(token)
+            q = quota(user_id, token)
+            find_posted(user_id, token, "")  # 最近の投稿を読めるか(読めないと投稿も止まる)
+        except ThreadsError as e:
+            print(f"確認できませんでした: {e}", file=sys.stderr)
+            return 1
         print(f"投稿枠: {q['used']}/{q['total']} 使用済み")
         return 0
 
@@ -276,7 +356,7 @@ def main(argv: list[str] | None = None) -> int:
     post = posts[0]
     # 設定が足りないときは「投稿の失敗」ではなく設定の問題。ログには残さない
     if not args.dry_run:
-        missing = [k for k in ("THREADS_USER_ID", "THREADS_ACCESS_TOKEN")
+        missing = [k for k in ("THREADS_ACCESS_TOKEN",)
                    if not os.environ.get(k, "").strip()]
         if missing:
             print("設定が足りません: " + ", ".join(missing), file=sys.stderr)
@@ -285,6 +365,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         thread_id = post_one(post, dry_run=args.dry_run)
     except ThreadsError as e:
+        if post.get("container_id"):
+            save_queue(data, queue_path)  # 次の回が同じコンテナから続けられるように
         append_log({"id": post.get("id"), "at": _now(), "status": "error", "error": str(e)})
         print(f"失敗しました: {e}", file=sys.stderr)
         return 1
@@ -297,6 +379,7 @@ def main(argv: list[str] | None = None) -> int:
     append_log({
         "id": post.get("id"), "at": _now(), "status": "posted",
         "thread_id": thread_id, "text": post.get("text", ""),
+        "topic": post.get("topic"),
     })
     return 0
 

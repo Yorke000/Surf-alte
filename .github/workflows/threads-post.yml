@@ -7,7 +7,7 @@
 # 文面はこの公開リポジトリに載る(投稿したあと公開されるものなので同じ)。
 #
 # 必要な Secrets:
-#   THREADS_USER_ID / THREADS_ACCESS_TOKEN
+#   THREADS_ACCESS_TOKEN(THREADS_USER_ID は任意。無ければトークンから調べる)
 name: threads-post
 
 on:
@@ -48,6 +48,8 @@ jobs:
           # 手動実行でチェックを入れたときだけ dry-run。定期実行は DRY_RUN が空なので投稿する
           if [ "$DRY_RUN" = "true" ]; then
             python3 tools/threads/post.py --dry-run
+            # 鍵が入っていれば、投稿せずに接続と権限(threads_basic)だけ確かめる
+            if [ -n "$THREADS_ACCESS_TOKEN" ]; then python3 tools/threads/post.py --check; fi
           else
             python3 tools/threads/post.py
           fi
@@ -65,4 +67,9 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add tools/threads/queue.json tools/threads/log.jsonl
           git commit -m "Threads: 投稿1本(自動)"
-          git push
+          # 投稿中に main が進んでいても戻せるよう、取り込み直して何度か試す
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
