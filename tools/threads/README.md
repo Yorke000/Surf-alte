@@ -1,11 +1,11 @@
 # Threads の自動投稿
 
-queue.json に積んだ文面を、GitHub Actions が 1日3回・1本ずつ出す。
+queue.json に日時つきで積んだ文面を、GitHub Actions が時間になったら1本ずつ出す。
 出したら queue から消えて `log.jsonl` に残る。公開リポジトリなら Actions は無料なので、費用は ¥0
 （非公開にすると分数課金になる）。
 
 ```
-queue.json ──(08:17 / 12:23 / 21:37 JST)──▶ Threads API ──▶ log.jsonl
+queue.json ──(at の時刻から4時間以内)──▶ Threads API ──▶ log.jsonl
      ▲                                                        │
      └──────── 1本出すたびに queue と log をコミットして戻す ◀──┘
 ```
@@ -26,11 +26,13 @@ queue.json ──(08:17 / 12:23 / 21:37 JST)──▶ Threads API ──▶ log.
 ```bash
 python3 tools/threads/post.py --list          # 投稿待ちを見る（API を叩かない）
 python3 tools/threads/post.py --dry-run       # 検査とプレビューだけ
-python3 tools/threads/post.py --add "文面" --topic サーフィン   # 投稿待ちに1本足す
+python3 tools/threads/post.py --add "文面" --topic サーフィン --at "2027-01-02 07:10"   # 投稿待ちに1本足す
 python3 tools/threads/post.py --check         # 残りの投稿枠を見る（要トークン）
 ```
 
-- 足したら **commit & push**。次の定期実行が先頭の1本を出す。
+- `--at` は中国時間（日本は+1時間）。**日時の無い文面は出ない**。朝 07:10・昼 11:30・夜 20:30 に合わせると、
+  その直後の回と、予備の3回のどれかが出す。4時間を過ぎたら出さず、`log.jsonl` に `skipped` と残す。
+- 足したら **commit & push**。
 - 手で試すときは Actions → `threads-post` → Run workflow。`dry_run` のチェックは**外すと本当に投稿される**。
 - 同じ文面は2回出さない。出す前に自分の最近の投稿50件を読み、同じ文面があれば出さずに queue から外す。
   読めないときは出さない。公開の応答が切れたら `container_id` を queue に残し、次の回はそこから続ける。

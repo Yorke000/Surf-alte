@@ -1,6 +1,7 @@
 """Threads への自動投稿(GitHub Actions から1回に1本)。
 
-queue.json の先頭の1本を、Threads API で出す。
+queue.json のうち、日時(at)が来ているものを1本だけ Threads API で出す。
+日時の無いものは出さない。予定から4時間を過ぎたものも出さず、log に skipped と残して外す。
 出す前に文面を検査し(500字・リンク5本まで)、出したら queue から外して log.jsonl に残す。
 
 API の流れは2段階: コンテナを作る → 公開する。コンテナは24時間で失効する。
@@ -14,7 +15,7 @@ API の流れは2段階: コンテナを作る → 公開する。コンテナ�
     python tools/threads/post.py --list          # 投稿待ちを見る(API を叩かない)
     python tools/threads/post.py --dry-run       # 検査とプレビューだけ
     python tools/threads/post.py                 # 1本出す(環境変数が必要)
-    python tools/threads/post.py --add "文面" --topic サーフィン   # 投稿待ちに足す
+    python tools/threads/post.py --add "文面" --topic サーフィン --at "2027-01-02 07:10"
     python tools/threads/post.py --check         # 残りの投稿枠を見る
 
 環境変数:
@@ -34,7 +35,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 API = "https://graph.threads.net/v1.0"
@@ -47,6 +48,8 @@ MAX_LINKS = 5        # 1投稿に置けるリンクは5本まで
 DAILY_LIMIT = 250    # 24時間で API から出せる投稿数(プロフィール単位)
 MAX_TOPIC = 50       # トピックは1〜50文字。「.」と「&」は使えない
 RECENT_POSTS = 50    # 同じ文面が出ていないか見るために読む、自分の最近の投稿の数
+LOCAL = timezone(timedelta(hours=8))  # at に時差が書かれていなければ中国時間とみなす
+MAX_LATE = timedelta(hours=4)         # 予定からこれ以上遅れたものは出さない(まとめ出しを防ぐ)
 CONTAINER_WAIT = 120  # 公開できるようになるまで待つ上限(秒)
 
 
@@ -91,7 +94,37 @@ def validate(post: dict) -> list[str]:
             errors.append(f"トピックは 1〜{MAX_TOPIC} 文字です({len(topic)} 文字)")
         if "." in topic or "&" in topic:
             errors.append("トピックに「.」と「&」は使えません")
+    try:
+        parse_at(post.get("at"))
+    except ValueError:
+        errors.append(f"日時が読めません({post.get('at')})。例: 2027-01-02 07:10")
     return errors
+
+
+def parse_at(value: object) -> datetime | None:
+    """at を読む。空なら None、読めなければ ValueError。"""
+    if not value:
+        return None
+    at = datetime.fromisoformat(str(value).strip())
+    return at if at.tzinfo else at.replace(tzinfo=LOCAL)
+
+
+def split_by_time(posts: list[dict], now: datetime) -> tuple[list[dict], list[dict]]:
+    """(いま出してよいもの・予定の早い順, 遅れすぎて出さないもの) に分ける。
+
+    まだ先のもの、日時が無い・読めないものはどちらにも入れない(queue に残る)。
+    """
+    due, late = [], []
+    for p in posts:
+        try:
+            at = parse_at(p.get("at"))
+        except ValueError:
+            continue
+        if at is None or at > now:
+            continue
+        (late if now - at > MAX_LATE else due).append((at, p))
+    due.sort(key=lambda x: x[0])
+    return [p for _, p in due], [p for _, p in late]
 
 
 # --- API ---
@@ -292,13 +325,14 @@ def post_one(post: dict, *, dry_run: bool = False) -> str | None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="threads-post", description="Threads へ queue.json の先頭1本を投稿する",
+        prog="threads-post", description="Threads へ queue.json の、日時が来ている1本を投稿する",
     )
     parser.add_argument("--dry-run", action="store_true", help="検査とプレビューだけ(投稿しない)")
     parser.add_argument("--list", action="store_true", help="投稿待ちを一覧する")
     parser.add_argument("--check", action="store_true", help="残りの投稿枠を見る")
     parser.add_argument("--add", metavar="TEXT", help="投稿待ちに1本足す")
     parser.add_argument("--topic", help="--add と一緒に使う。付けるトピック(1つ)")
+    parser.add_argument("--at", help="--add と一緒に使う。出す日時(中国時間)。例: 2027-01-02 07:10")
     parser.add_argument("--queue", default=str(QUEUE_PATH), help="queue のパス")
     args = parser.parse_args(argv)
 
@@ -313,13 +347,20 @@ def main(argv: list[str] | None = None) -> int:
         post = {"id": _next_id(data), "text": text, "status": "pending"}
         if args.topic is not None:
             post["topic"] = args.topic.strip()
+        if args.at is not None:
+            post["at"] = args.at.strip()
         errors = validate(post)
+        if not errors and post.get("at"):
+            at = parse_at(post["at"])
+            post["at"] = at.isoformat(timespec="minutes")
+            if at <= datetime.now(timezone.utc):
+                errors.append(f"日時が過ぎています({post['at']})")
         if errors:
             print("投稿できません: " + "; ".join(errors), file=sys.stderr)
             return 2
         data.setdefault("posts", []).append(post)
         save_queue(data, queue_path)
-        print(f"追加しました: {post['id']}")
+        print(f"追加しました: {post['id']} ({post.get('at') or '日時なし。付けるまで出ません'})")
         return 0
 
     if args.list:
@@ -329,7 +370,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         for p in posts:
             text = (p.get("text") or "").replace("\n", " / ")
-            print(f"{p.get('id', '?')}: {_effective_len(p.get('text') or '')}文字"
+            print(f"{p.get('id', '?')}: {p.get('at') or '日時なし(出ません)'} {_effective_len(p.get('text') or '')}文字"
                   f" [{p.get('topic') or 'トピックなし'}] {text[:60]}")
         return 0
 
@@ -353,7 +394,22 @@ def main(argv: list[str] | None = None) -> int:
         print("投稿待ちはありません(何もしません)")
         return 0
 
-    post = posts[0]
+    due, late = split_by_time(posts, datetime.now(timezone.utc))
+    for p in late:
+        print(f"予定を過ぎすぎたので出しません: {p.get('id')} ({p.get('at')})")
+    if late and not args.dry_run:
+        gone = {p.get("id") for p in late}
+        data["posts"] = [p for p in data["posts"] if p.get("id") not in gone]
+        save_queue(data, queue_path)
+        for p in late:
+            append_log({"id": p.get("id"), "at": _now(), "status": "skipped",
+                        "planned": p.get("at"), "text": p.get("text", ""),
+                        "container_id": p.get("container_id")})
+    if not due:
+        print("いま出すものはありません")
+        return 0
+
+    post = due[0]
     # 設定が足りないときは「投稿の失敗」ではなく設定の問題。ログには残さない
     if not args.dry_run:
         missing = [k for k in ("THREADS_ACCESS_TOKEN",)
@@ -379,7 +435,7 @@ def main(argv: list[str] | None = None) -> int:
     append_log({
         "id": post.get("id"), "at": _now(), "status": "posted",
         "thread_id": thread_id, "text": post.get("text", ""),
-        "topic": post.get("topic"),
+        "topic": post.get("topic"), "planned": post.get("at"),
     })
     return 0
 

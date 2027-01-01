@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -19,10 +20,14 @@ def _load(name: str, filename: str):
 post = _load("threads_post", "post.py")
 
 
+def _ago(**kw) -> str:
+    return (datetime.now(timezone.utc) - timedelta(**kw)).isoformat()
+
+
 def _queue(tmp_path: Path, *texts: str) -> Path:
     path = tmp_path / "queue.json"
     path.write_text(json.dumps({
-        "posts": [{"id": f"p{i+1:03d}", "text": t, "status": "pending"} for i, t in enumerate(texts)]
+        "posts": [{"id": f"p{i+1:03d}", "text": t, "status": "pending", "at": _ago(minutes=30 - i)} for i, t in enumerate(texts)]
     }, ensure_ascii=False), encoding="utf-8")
     return path
 
@@ -250,6 +255,9 @@ def test_topic_is_sent_and_checked(tmp_path, monkeypatch):
     assert post.main(["--add", "海の話", "--topic", "サーフィン", "--queue", str(queue)]) == 0
     assert post.main(["--add", "海の話", "--topic", "a.b", "--queue", str(queue)]) == 2
     assert post.main(["--add", "海の話", "--topic", "あ" * 51, "--queue", str(queue)]) == 2
+    data = json.loads(queue.read_text(encoding="utf-8"))
+    data["posts"][0]["at"] = _ago(minutes=5)
+    queue.write_text(json.dumps(data), encoding="utf-8")
     assert post.main(["--queue", str(queue)]) == 0
     assert fake.containers["c1"]["topic_tag"] == "サーフィン"
 
@@ -261,3 +269,43 @@ def test_user_id_is_looked_up_from_the_token(tmp_path, monkeypatch):
     assert post.main(["--queue", str(queue)]) == 0
     assert any(u.endswith("/777/threads_publish") for u in fake.urls)
     assert post.main(["--check"]) == 0
+
+
+def _set_at(queue, *ats):
+    data = json.loads(queue.read_text(encoding="utf-8"))
+    for p, at in zip(data["posts"], ats):
+        p["at"] = at
+    queue.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+
+def test_only_posts_whose_time_has_come(tmp_path, monkeypatch):
+    fake = _fake(tmp_path, monkeypatch)
+    queue = _queue(tmp_path, "先の分", "日時なし", "来ている分", "読めない日時")
+    _set_at(queue, _ago(hours=-2), None, _ago(minutes=10), "あした")
+    assert post.main(["--queue", str(queue)]) == 0
+    assert [p["text"] for p in fake.live.values()] == ["来ている分"]
+    assert post.main(["--queue", str(queue)]) == 0
+    assert len(fake.live) == 1
+    assert [p["text"] for p in _posts(queue)] == ["先の分", "日時なし", "読めない日時"]
+
+
+def test_too_late_posts_are_skipped_not_piled_up(tmp_path, monkeypatch):
+    fake = _fake(tmp_path, monkeypatch)
+    queue = _queue(tmp_path, "朝の分", "昼の分")
+    _set_at(queue, _ago(hours=5), _ago(minutes=20))
+    before = queue.read_text(encoding="utf-8")
+    assert post.main(["--dry-run", "--queue", str(queue)]) == 0
+    assert queue.read_text(encoding="utf-8") == before
+    assert post.main(["--queue", str(queue)]) == 0
+    assert [p["text"] for p in fake.live.values()] == ["昼の分"] and _posts(queue) == []
+    log = [json.loads(x) for x in (tmp_path / "log.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [(x["status"], x["text"]) for x in log] == [("skipped", "朝の分"), ("posted", "昼の分")]
+
+
+def test_add_reads_the_time_as_china_time(tmp_path):
+    queue = _queue(tmp_path)
+    assert post.main(["--add", "海の話", "--at", "2099-01-02 07:10", "--queue", str(queue)]) == 0
+    assert _posts(queue)[0]["at"] == "2099-01-02T07:10+08:00"
+    assert post.main(["--add", "海の話", "--at", "2020-01-02 07:10", "--queue", str(queue)]) == 2
+    assert post.main(["--add", "海の話", "--at", "あした", "--queue", str(queue)]) == 2
+    assert len(_posts(queue)) == 1
